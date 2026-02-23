@@ -1,12 +1,19 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:spotiflac_android/services/download_request_payload.dart';
+import 'package:spotiflac_android/services/stream_request_payload.dart';
 import 'package:spotiflac_android/utils/logger.dart';
 
 final _log = AppLogger('PlatformBridge');
 
 class PlatformBridge {
   static const _channel = MethodChannel('com.zarz.spotiflac/backend');
+  static const _downloadProgressEvents = EventChannel(
+    'com.zarz.spotiflac/download_progress_stream',
+  );
+  static const _libraryScanProgressEvents = EventChannel(
+    'com.zarz.spotiflac/library_scan_progress_stream',
+  );
 
   static Future<Map<String, dynamic>> parseSpotifyUrl(String url) async {
     _log.d('parseSpotifyUrl: $url');
@@ -44,6 +51,17 @@ class PlatformBridge {
       'query': query,
       'track_limit': trackLimit,
       'artist_limit': artistLimit,
+    });
+    return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
+  static Future<Map<String, dynamic>> getSpotifyRelatedArtists(
+    String artistId, {
+    int limit = 12,
+  }) async {
+    final result = await _channel.invokeMethod('getSpotifyRelatedArtists', {
+      'artist_id': artistId,
+      'limit': limit,
     });
     return jsonDecode(result as String) as Map<String, dynamic>;
   }
@@ -103,6 +121,17 @@ class PlatformBridge {
     return response;
   }
 
+  static Future<Map<String, dynamic>> resolveStreamByStrategy(
+    StreamRequestPayload payload,
+  ) async {
+    final request = jsonEncode(payload.toJson());
+    final result = await _channel.invokeMethod(
+      'resolveStreamByStrategy',
+      request,
+    );
+    return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
   static Future<Map<String, dynamic>> getDownloadProgress() async {
     final result = await _channel.invokeMethod('getDownloadProgress');
     return jsonDecode(result as String) as Map<String, dynamic>;
@@ -111,6 +140,18 @@ class PlatformBridge {
   static Future<Map<String, dynamic>> getAllDownloadProgress() async {
     final result = await _channel.invokeMethod('getAllDownloadProgress');
     return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
+  static Stream<Map<String, dynamic>> downloadProgressStream() {
+    return _downloadProgressEvents.receiveBroadcastStream().map((event) {
+      if (event is String) {
+        return jsonDecode(event) as Map<String, dynamic>;
+      }
+      if (event is Map) {
+        return Map<String, dynamic>.from(event);
+      }
+      return const <String, dynamic>{};
+    });
   }
 
   static Future<void> initItemProgress(String itemId) async {
@@ -131,6 +172,16 @@ class PlatformBridge {
 
   static Future<void> setDownloadDirectory(String path) async {
     await _channel.invokeMethod('setDownloadDirectory', {'path': path});
+  }
+
+  static Future<void> setNetworkCompatibilityOptions({
+    required bool allowHttp,
+    required bool insecureTls,
+  }) async {
+    await _channel.invokeMethod('setNetworkCompatibilityOptions', {
+      'allow_http': allowHttp,
+      'insecure_tls': insecureTls,
+    });
   }
 
   static Future<Map<String, dynamic>> checkDuplicate(
@@ -244,6 +295,17 @@ class PlatformBridge {
     return result as bool? ?? false;
   }
 
+  static Future<bool> shareMultipleContentUris(
+    List<String> uris, {
+    String title = '',
+  }) async {
+    final result = await _channel.invokeMethod('shareMultipleContentUris', {
+      'uris': uris,
+      'title': title,
+    });
+    return result as bool? ?? false;
+  }
+
   static Future<Map<String, dynamic>> fetchLyrics(
     String spotifyId,
     String trackName,
@@ -274,6 +336,23 @@ class PlatformBridge {
       'duration_ms': durationMs,
     });
     return result as String;
+  }
+
+  static Future<Map<String, dynamic>> getLyricsLRCWithSource(
+    String spotifyId,
+    String trackName,
+    String artistName, {
+    String? filePath,
+    int durationMs = 0,
+  }) async {
+    final result = await _channel.invokeMethod('getLyricsLRCWithSource', {
+      'spotify_id': spotifyId,
+      'track_name': trackName,
+      'artist_name': artistName,
+      'file_path': filePath ?? '',
+      'duration_ms': durationMs,
+    });
+    return jsonDecode(result as String) as Map<String, dynamic>;
   }
 
   static Future<Map<String, dynamic>> embedLyricsToFile(
@@ -329,6 +408,47 @@ class PlatformBridge {
       'duration_ms': durationMs,
       'output_path': outputPath,
     });
+    return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
+  // ==================== LYRICS PROVIDER SETTINGS ====================
+
+  /// Sets the lyrics provider order. Providers not in the list are disabled.
+  static Future<void> setLyricsProviders(List<String> providers) async {
+    final providersJSON = jsonEncode(providers);
+    await _channel.invokeMethod('setLyricsProviders', {
+      'providers_json': providersJSON,
+    });
+  }
+
+  /// Returns the current lyrics provider order.
+  static Future<List<String>> getLyricsProviders() async {
+    final result = await _channel.invokeMethod('getLyricsProviders');
+    final List<dynamic> decoded = jsonDecode(result as String) as List<dynamic>;
+    return decoded.cast<String>();
+  }
+
+  /// Returns metadata about all available lyrics providers.
+  static Future<List<Map<String, dynamic>>>
+  getAvailableLyricsProviders() async {
+    final result = await _channel.invokeMethod('getAvailableLyricsProviders');
+    final List<dynamic> decoded = jsonDecode(result as String) as List<dynamic>;
+    return decoded.cast<Map<String, dynamic>>();
+  }
+
+  /// Sets advanced lyrics fetch options used by provider-specific integrations.
+  static Future<void> setLyricsFetchOptions(
+    Map<String, dynamic> options,
+  ) async {
+    final optionsJSON = jsonEncode(options);
+    await _channel.invokeMethod('setLyricsFetchOptions', {
+      'options_json': optionsJSON,
+    });
+  }
+
+  /// Returns current advanced lyrics fetch options.
+  static Future<Map<String, dynamic>> getLyricsFetchOptions() async {
+    final result = await _channel.invokeMethod('getLyricsFetchOptions');
     return jsonDecode(result as String) as Map<String, dynamic>;
   }
 
@@ -449,6 +569,17 @@ class PlatformBridge {
       'track_limit': trackLimit,
       'artist_limit': artistLimit,
       'filter': filter ?? '',
+    });
+    return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
+  static Future<Map<String, dynamic>> getDeezerRelatedArtists(
+    String artistId, {
+    int limit = 12,
+  }) async {
+    final result = await _channel.invokeMethod('getDeezerRelatedArtists', {
+      'artist_id': artistId,
+      'limit': limit,
     });
     return jsonDecode(result as String) as Map<String, dynamic>;
   }
@@ -1017,6 +1148,18 @@ class PlatformBridge {
   static Future<Map<String, dynamic>> getLibraryScanProgress() async {
     final result = await _channel.invokeMethod('getLibraryScanProgress');
     return jsonDecode(result as String) as Map<String, dynamic>;
+  }
+
+  static Stream<Map<String, dynamic>> libraryScanProgressStream() {
+    return _libraryScanProgressEvents.receiveBroadcastStream().map((event) {
+      if (event is String) {
+        return jsonDecode(event) as Map<String, dynamic>;
+      }
+      if (event is Map) {
+        return Map<String, dynamic>.from(event);
+      }
+      return const <String, dynamic>{};
+    });
   }
 
   /// Cancel ongoing library scan

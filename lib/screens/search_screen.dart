@@ -5,7 +5,9 @@ import 'package:spotiflac_android/services/cover_cache_manager.dart';
 import 'package:spotiflac_android/models/track.dart';
 import 'package:spotiflac_android/providers/track_provider.dart';
 import 'package:spotiflac_android/providers/download_queue_provider.dart';
+import 'package:spotiflac_android/providers/playback_provider.dart';
 import 'package:spotiflac_android/providers/settings_provider.dart';
+import 'package:spotiflac_android/widgets/track_collection_quick_actions.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
   final String query;
@@ -51,6 +53,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   void _downloadTrack(Track track) {
     final settings = ref.read(settingsProvider);
+
+    if (settings.isStreamingMode) {
+      _playTrack(track);
+      return;
+    }
+
     ref
         .read(downloadQueueProvider.notifier)
         .addToQueue(track, settings.defaultService);
@@ -59,11 +67,34 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     ).showSnackBar(SnackBar(content: Text('Added "${track.name}" to queue')));
   }
 
+  Future<void> _playTrack(Track track) async {
+    try {
+      // Play the track and set the entire search result as the queue
+      final tracks = ref.read(trackProvider).tracks;
+      await ref
+          .read(playbackProvider.notifier)
+          .playTrackStreamAndSetQueue(track, tracks);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Cannot play stream: $e')));
+    }
+  }
+
+  void _addToStreamQueue(Track track) {
+    ref.read(playbackProvider.notifier).addToQueue(track);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Added "${track.name}" to play queue')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final trackState = ref.watch(trackProvider);
+    final tracks = ref.watch(trackProvider.select((s) => s.tracks));
+    final isLoading = ref.watch(trackProvider.select((s) => s.isLoading));
+    final error = ref.watch(trackProvider.select((s) => s.error));
     final colorScheme = Theme.of(context).colorScheme;
-    final tracks = trackState.tracks;
 
     return Scaffold(
       appBar: AppBar(
@@ -86,15 +117,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ),
       body: Column(
         children: [
-          if (trackState.isLoading)
-            LinearProgressIndicator(color: colorScheme.primary),
-          if (trackState.error != null)
+          if (isLoading) LinearProgressIndicator(color: colorScheme.primary),
+          if (error != null)
             Padding(
               padding: const EdgeInsets.all(16.0),
-              child: Text(
-                trackState.error!,
-                style: TextStyle(color: colorScheme.error),
-              ),
+              child: Text(error, style: TextStyle(color: colorScheme.error)),
             ),
           Expanded(
             child: tracks.isEmpty
@@ -175,9 +202,25 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
         ],
       ),
-      trailing: IconButton(
-        icon: Icon(Icons.download, color: colorScheme.primary),
-        onPressed: () => _downloadTrack(track),
+      onLongPress: () => TrackCollectionQuickActions.showTrackOptionsSheet(
+        context,
+        ref,
+        track,
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            icon: const Icon(Icons.play_arrow_rounded),
+            tooltip: 'Play stream',
+            onPressed: () => _playTrack(track),
+          ),
+          IconButton(
+            icon: const Icon(Icons.playlist_add_rounded, size: 20),
+            tooltip: 'Add to play queue',
+            onPressed: () => _addToStreamQueue(track),
+          ),
+        ],
       ),
       onTap: () => _downloadTrack(track),
     );

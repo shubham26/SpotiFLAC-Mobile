@@ -249,6 +249,33 @@ class AppLocalizationsEs extends AppLocalizations {
       'Try other services if download fails';
 
   @override
+  String get optionsAutoSkipUnavailableTracks => 'Auto Skip Unavailable Tracks';
+
+  @override
+  String get optionsAutoSkipUnavailableTracksSubtitleOn =>
+      'Automatically skip to the next queue track when a stream cannot be resolved.';
+
+  @override
+  String get optionsAutoSkipUnavailableTracksSubtitleOff =>
+      'Stop on failed track resolution and show an error.';
+
+  @override
+  String get optionsInteractionMode => 'Interaction Mode';
+
+  @override
+  String get modeDownloader => 'Downloader Mode';
+
+  @override
+  String get modeDownloaderSubtitle =>
+      'Tap tracks to add them to download queue';
+
+  @override
+  String get modeStreaming => 'Streaming Mode';
+
+  @override
+  String get modeStreamingSubtitle => 'Tap tracks to play instantly';
+
+  @override
   String get optionsUseExtensionProviders => 'Use Extension Providers';
 
   @override
@@ -1042,6 +1069,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorNoTracksFound => 'No tracks found';
 
   @override
+  String get errorSeekNotSupported =>
+      'Seeking is not supported for this live stream';
+
+  @override
   String errorMissingExtensionSource(String item) {
     return 'Cannot load $item: missing extension source';
   }
@@ -1181,6 +1212,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String filenameHint(Object artist, Object title) {
     return '$artist - $title';
   }
+
+  @override
+  String get filenameShowAdvancedTags => 'Show advanced tags';
+
+  @override
+  String get filenameShowAdvancedTagsDescription =>
+      'Enable formatted tags for track padding and date patterns';
 
   @override
   String get folderOrganization => 'Folder Organization';
@@ -1551,6 +1589,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String playAllCount(int count) {
+    return 'Play All ($count)';
+  }
+
+  @override
   String tracksCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1917,6 +1960,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'YouTube provides lossy audio only. Not part of lossless fallback.';
 
   @override
+  String get youtubeOpusBitrateTitle => 'YouTube Opus Bitrate';
+
+  @override
+  String get youtubeMp3BitrateTitle => 'YouTube MP3 Bitrate';
+
+  @override
+  String youtubeBitrateSubtitle(int bitrate, int min, int max) {
+    return '${bitrate}kbps ($min-$max)';
+  }
+
+  @override
+  String youtubeBitrateInputHelp(int min, int max) {
+    return 'Enter custom bitrate ($min-$max kbps)';
+  }
+
+  @override
+  String get youtubeBitrateFieldLabel => 'Bitrate (kbps)';
+
+  @override
+  String youtubeBitrateValidationError(int min, int max) {
+    return 'Bitrate must be between $min and $max kbps';
+  }
+
+  @override
   String get downloadAskBeforeDownload => 'Ask Before Download';
 
   @override
@@ -2205,7 +2272,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get discographyDownload => 'Download Discography';
 
   @override
+  String get discographyPlay => 'Play Discography';
+
+  @override
   String get discographyDownloadAll => 'Download All';
+
+  @override
+  String get discographyPlayAll => 'Play All';
 
   @override
   String discographyDownloadAllSubtitle(int count, int albumCount) {
@@ -2222,6 +2295,3404 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discographySinglesOnly => 'Singles & EPs Only';
+
+  @override
+  String discographySinglesOnlySubtitle(int count, int albumCount) {
+    return '$count tracks from $albumCount singles';
+  }
+
+  @override
+  String get discographySelectAlbums => 'Select Albums...';
+
+  @override
+  String get discographySelectAlbumsSubtitle =>
+      'Choose specific albums or singles';
+
+  @override
+  String get discographyFetchingTracks => 'Fetching tracks...';
+
+  @override
+  String discographyFetchingAlbum(int current, int total) {
+    return 'Fetching $current of $total...';
+  }
+
+  @override
+  String discographySelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get discographyDownloadSelected => 'Download Selected';
+
+  @override
+  String get discographyPlaySelected => 'Play Selected';
+
+  @override
+  String discographyAddedToQueue(int count) {
+    return 'Added $count tracks to queue';
+  }
+
+  @override
+  String discographySkippedDownloaded(int added, int skipped) {
+    return '$added added, $skipped already downloaded';
+  }
+
+  @override
+  String get discographyNoAlbums => 'No albums available';
+
+  @override
+  String get discographyFailedToFetch => 'Failed to fetch some albums';
+
+  @override
+  String get sectionStorageAccess => 'Storage Access';
+
+  @override
+  String get allFilesAccess => 'All Files Access';
+
+  @override
+  String get allFilesAccessEnabledSubtitle => 'Can write to any folder';
+
+  @override
+  String get allFilesAccessDisabledSubtitle => 'Limited to media folders only';
+
+  @override
+  String get allFilesAccessDescription =>
+      'Enable this if you encounter write errors when saving to custom folders. Android 13+ restricts access to certain directories by default.';
+
+  @override
+  String get allFilesAccessDeniedMessage =>
+      'Permission was denied. Please enable \'All files access\' manually in system settings.';
+
+  @override
+  String get allFilesAccessDisabledMessage =>
+      'All Files Access disabled. The app will use limited storage access.';
+
+  @override
+  String get settingsLocalLibrary => 'Local Library';
+
+  @override
+  String get settingsLocalLibrarySubtitle => 'Scan music & detect duplicates';
+
+  @override
+  String get settingsCache => 'Storage & Cache';
+
+  @override
+  String get settingsCacheSubtitle => 'View size and clear cached data';
+
+  @override
+  String get libraryTitle => 'Local Library';
+
+  @override
+  String get libraryStatus => 'Library Status';
+
+  @override
+  String get libraryScanSettings => 'Scan Settings';
+
+  @override
+  String get libraryEnableLocalLibrary => 'Enable Local Library';
+
+  @override
+  String get libraryEnableLocalLibrarySubtitle =>
+      'Scan and track your existing music';
+
+  @override
+  String get libraryFolder => 'Library Folder';
+
+  @override
+  String get libraryFolderHint => 'Tap to select folder';
+
+  @override
+  String get libraryShowDuplicateIndicator => 'Show Duplicate Indicator';
+
+  @override
+  String get libraryShowDuplicateIndicatorSubtitle =>
+      'Show when searching for existing tracks';
+
+  @override
+  String get libraryActions => 'Actions';
+
+  @override
+  String get libraryScan => 'Scan Library';
+
+  @override
+  String get libraryScanSubtitle => 'Scan for audio files';
+
+  @override
+  String get libraryScanSelectFolderFirst => 'Select a folder first';
+
+  @override
+  String get libraryCleanupMissingFiles => 'Cleanup Missing Files';
+
+  @override
+  String get libraryCleanupMissingFilesSubtitle =>
+      'Remove entries for files that no longer exist';
+
+  @override
+  String get libraryClear => 'Clear Library';
+
+  @override
+  String get libraryClearSubtitle => 'Remove all scanned tracks';
+
+  @override
+  String get libraryClearConfirmTitle => 'Clear Library';
+
+  @override
+  String get libraryClearConfirmMessage =>
+      'This will remove all scanned tracks from your library. Your actual music files will not be deleted.';
+
+  @override
+  String get libraryAbout => 'About Local Library';
+
+  @override
+  String get libraryAboutDescription =>
+      'Scans your existing music collection to detect duplicates when downloading. Supports FLAC, M4A, MP3, Opus, and OGG formats. Metadata is read from file tags when available.';
+
+  @override
+  String libraryTracksCount(int count) {
+    return '$count tracks';
+  }
+
+  @override
+  String libraryTracksUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tracks',
+      one: 'track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryLastScanned(String time) {
+    return 'Last scanned: $time';
+  }
+
+  @override
+  String get libraryLastScannedNever => 'Never';
+
+  @override
+  String get libraryScanning => 'Scanning...';
+
+  @override
+  String libraryScanProgress(String progress, int total) {
+    return '$progress% of $total files';
+  }
+
+  @override
+  String get libraryInLibrary => 'In Library';
+
+  @override
+  String libraryRemovedMissingFiles(int count) {
+    return 'Removed $count missing files from library';
+  }
+
+  @override
+  String get libraryCleared => 'Library cleared';
+
+  @override
+  String get libraryStorageAccessRequired => 'Storage Access Required';
+
+  @override
+  String get libraryStorageAccessMessage =>
+      'SpotiFLAC needs storage access to scan your music library. Please grant permission in settings.';
+
+  @override
+  String get libraryFolderNotExist => 'Selected folder does not exist';
+
+  @override
+  String get librarySourceDownloaded => 'Downloaded';
+
+  @override
+  String get librarySourceLocal => 'Local';
+
+  @override
+  String get libraryFilterAll => 'All';
+
+  @override
+  String get libraryFilterDownloaded => 'Downloaded';
+
+  @override
+  String get libraryFilterLocal => 'Local';
+
+  @override
+  String get libraryFilterTitle => 'Filters';
+
+  @override
+  String get libraryFilterReset => 'Reset';
+
+  @override
+  String get libraryFilterApply => 'Apply';
+
+  @override
+  String get libraryFilterSource => 'Source';
+
+  @override
+  String get libraryFilterQuality => 'Quality';
+
+  @override
+  String get libraryFilterQualityHiRes => 'Hi-Res (24bit)';
+
+  @override
+  String get libraryFilterQualityCD => 'CD (16bit)';
+
+  @override
+  String get libraryFilterQualityLossy => 'Lossy';
+
+  @override
+  String get libraryFilterFormat => 'Format';
+
+  @override
+  String get libraryFilterDate => 'Date Added';
+
+  @override
+  String get libraryFilterDateToday => 'Today';
+
+  @override
+  String get libraryFilterDateWeek => 'This Week';
+
+  @override
+  String get libraryFilterDateMonth => 'This Month';
+
+  @override
+  String get libraryFilterDateYear => 'This Year';
+
+  @override
+  String get libraryFilterSort => 'Sort';
+
+  @override
+  String get libraryFilterSortLatest => 'Latest';
+
+  @override
+  String get libraryFilterSortOldest => 'Oldest';
+
+  @override
+  String libraryFilterActive(int count) {
+    return '$count filter(s) active';
+  }
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageSwitchTitle => 'Switch Storage Mode';
+
+  @override
+  String get storageSwitchToSafTitle => 'Switch to SAF Storage?';
+
+  @override
+  String get storageSwitchToAppTitle => 'Switch to App Storage?';
+
+  @override
+  String get storageSwitchToSafMessage =>
+      'Your existing downloads will remain in the current location and stay accessible.\n\nNew downloads will be saved to your selected SAF folder.';
+
+  @override
+  String get storageSwitchToAppMessage =>
+      'Your existing downloads will remain in the current SAF location and stay accessible.\n\nNew downloads will be saved to Music/SpotiFLAC folder.';
+
+  @override
+  String get storageSwitchExistingDownloads => 'Existing Downloads';
+
+  @override
+  String storageSwitchExistingDownloadsInfo(int count, String mode) {
+    return '$count tracks in $mode storage';
+  }
+
+  @override
+  String get storageSwitchNewDownloads => 'New Downloads';
+
+  @override
+  String storageSwitchNewDownloadsLocation(String location) {
+    return 'Will be saved to: $location';
+  }
+
+  @override
+  String get storageSwitchContinue => 'Continue';
+
+  @override
+  String get storageSwitchSelectFolder => 'Select SAF Folder';
+
+  @override
+  String get storageAppStorage => 'App Storage';
+
+  @override
+  String get storageSafStorage => 'SAF Storage';
+
+  @override
+  String storageModeBadge(String mode) {
+    return 'Storage: $mode';
+  }
+
+  @override
+  String get storageStatsTitle => 'Storage Statistics';
+
+  @override
+  String storageStatsAppCount(int count) {
+    return '$count tracks in App Storage';
+  }
+
+  @override
+  String storageStatsSafCount(int count) {
+    return '$count tracks in SAF Storage';
+  }
+
+  @override
+  String get storageModeInfo => 'Your files are stored in multiple locations';
+
+  @override
+  String get tutorialWelcomeTitle => 'Welcome to SpotiFLAC!';
+
+  @override
+  String get tutorialWelcomeDesc =>
+      'Let\'s learn how to download your favorite music in lossless quality. This quick tutorial will show you the basics.';
+
+  @override
+  String get tutorialWelcomeTip1 =>
+      'Download music from Spotify, Deezer, or paste any supported URL';
+
+  @override
+  String get tutorialWelcomeTip2 =>
+      'Get FLAC quality audio from Tidal, Qobuz, or Amazon Music';
+
+  @override
+  String get tutorialWelcomeTip3 =>
+      'Automatic metadata, cover art, and lyrics embedding';
+
+  @override
+  String get tutorialSearchTitle => 'Finding Music';
+
+  @override
+  String get tutorialSearchDesc =>
+      'There are two easy ways to find music you want to download.';
+
+  @override
+  String get tutorialSearchTip1 =>
+      'Paste a Spotify or Deezer URL directly in the search box';
+
+  @override
+  String get tutorialSearchTip2 =>
+      'Or type the song name, artist, or album to search';
+
+  @override
+  String get tutorialSearchTip3 =>
+      'Supports tracks, albums, playlists, and artist pages';
+
+  @override
+  String get tutorialDownloadTitle => 'Downloading Music';
+
+  @override
+  String get tutorialDownloadDesc =>
+      'Downloading music is simple and fast. Here\'s how it works.';
+
+  @override
+  String get tutorialDownloadTip1 =>
+      'Tap the download button next to any track to start downloading';
+
+  @override
+  String get tutorialDownloadTip2 =>
+      'Choose your preferred quality (FLAC, Hi-Res, or MP3)';
+
+  @override
+  String get tutorialDownloadTip3 =>
+      'Download entire albums or playlists with one tap';
+
+  @override
+  String get tutorialLibraryTitle => 'Your Library';
+
+  @override
+  String get tutorialLibraryDesc =>
+      'All your downloaded music is organized in the Library tab.';
+
+  @override
+  String get tutorialLibraryTip1 =>
+      'View download progress and queue in the Library tab';
+
+  @override
+  String get tutorialLibraryTip2 =>
+      'Tap any track to play it with your music player';
+
+  @override
+  String get tutorialLibraryTip3 =>
+      'Switch between list and grid view for better browsing';
+
+  @override
+  String get tutorialExtensionsTitle => 'Extensions';
+
+  @override
+  String get tutorialExtensionsDesc =>
+      'Extend the app\'s capabilities with community extensions.';
+
+  @override
+  String get tutorialExtensionsTip1 =>
+      'Browse the Store tab to discover useful extensions';
+
+  @override
+  String get tutorialExtensionsTip2 =>
+      'Add new download providers or search sources';
+
+  @override
+  String get tutorialExtensionsTip3 =>
+      'Get lyrics, enhanced metadata, and more features';
+
+  @override
+  String get tutorialSettingsTitle => 'Customize Your Experience';
+
+  @override
+  String get tutorialSettingsDesc =>
+      'Personalize the app in Settings to match your preferences.';
+
+  @override
+  String get tutorialSettingsTip1 =>
+      'Change download location and folder organization';
+
+  @override
+  String get tutorialSettingsTip2 =>
+      'Set default audio quality and format preferences';
+
+  @override
+  String get tutorialSettingsTip3 => 'Customize app theme and appearance';
+
+  @override
+  String get tutorialReadyMessage =>
+      'You\'re all set! Start downloading your favorite music now.';
+
+  @override
+  String get tutorialExample => 'EXAMPLE';
+
+  @override
+  String get libraryForceFullScan => 'Force Full Scan';
+
+  @override
+  String get libraryForceFullScanSubtitle => 'Rescan all files, ignoring cache';
+
+  @override
+  String get cleanupOrphanedDownloads => 'Cleanup Orphaned Downloads';
+
+  @override
+  String get cleanupOrphanedDownloadsSubtitle =>
+      'Remove history entries for files that no longer exist';
+
+  @override
+  String cleanupOrphanedDownloadsResult(int count) {
+    return 'Removed $count orphaned entries from history';
+  }
+
+  @override
+  String get cleanupOrphanedDownloadsNone => 'No orphaned entries found';
+
+  @override
+  String get cacheTitle => 'Storage & Cache';
+
+  @override
+  String get cacheSummaryTitle => 'Cache overview';
+
+  @override
+  String get cacheSummarySubtitle =>
+      'Clearing cache will not remove downloaded music files.';
+
+  @override
+  String cacheEstimatedTotal(String size) {
+    return 'Estimated cache usage: $size';
+  }
+
+  @override
+  String get cacheSectionStorage => 'Cached Data';
+
+  @override
+  String get cacheSectionMaintenance => 'Maintenance';
+
+  @override
+  String get cacheAppDirectory => 'App cache directory';
+
+  @override
+  String get cacheAppDirectoryDesc =>
+      'HTTP responses, WebView data, and other temporary app data.';
+
+  @override
+  String get cacheTempDirectory => 'Temporary directory';
+
+  @override
+  String get cacheTempDirectoryDesc =>
+      'Temporary files from downloads and audio conversion.';
+
+  @override
+  String get cacheCoverImage => 'Cover image cache';
+
+  @override
+  String get cacheCoverImageDesc =>
+      'Downloaded album and track cover art. Will re-download when viewed.';
+
+  @override
+  String get cacheLibraryCover => 'Library cover cache';
+
+  @override
+  String get cacheLibraryCoverDesc =>
+      'Cover art extracted from local music files. Will re-extract on next scan.';
+
+  @override
+  String get cacheExploreFeed => 'Explore feed cache';
+
+  @override
+  String get cacheExploreFeedDesc =>
+      'Explore tab content (new releases, trending). Will refresh on next visit.';
+
+  @override
+  String get cacheTrackLookup => 'Track lookup cache';
+
+  @override
+  String get cacheTrackLookupDesc =>
+      'Spotify/Deezer track ID lookups. Clearing may slow next few searches.';
+
+  @override
+  String get cacheCleanupUnusedDesc =>
+      'Remove orphaned download history and library entries for missing files.';
+
+  @override
+  String get cacheNoData => 'No cached data';
+
+  @override
+  String cacheSizeWithFiles(String size, int count) {
+    return '$size in $count files';
+  }
+
+  @override
+  String cacheSizeOnly(String size) {
+    return '$size';
+  }
+
+  @override
+  String cacheEntries(int count) {
+    return '$count entries';
+  }
+
+  @override
+  String cacheClearSuccess(String target) {
+    return 'Cleared: $target';
+  }
+
+  @override
+  String get cacheClearConfirmTitle => 'Clear cache?';
+
+  @override
+  String cacheClearConfirmMessage(String target) {
+    return 'This will clear cached data for $target. Downloaded music files will not be deleted.';
+  }
+
+  @override
+  String get cacheClearAllConfirmTitle => 'Clear all cache?';
+
+  @override
+  String get cacheClearAllConfirmMessage =>
+      'This will clear all cache categories on this page. Downloaded music files will not be deleted.';
+
+  @override
+  String get cacheClearAll => 'Clear all cache';
+
+  @override
+  String get cacheCleanupUnused => 'Cleanup unused data';
+
+  @override
+  String get cacheCleanupUnusedSubtitle =>
+      'Remove orphaned download history and missing library entries';
+
+  @override
+  String cacheCleanupResult(int downloadCount, int libraryCount) {
+    return 'Cleanup completed: $downloadCount orphaned downloads, $libraryCount missing library entries';
+  }
+
+  @override
+  String get cacheRefreshStats => 'Refresh stats';
+
+  @override
+  String get trackSaveCoverArt => 'Save Cover Art';
+
+  @override
+  String get trackSaveCoverArtSubtitle => 'Save album art as .jpg file';
+
+  @override
+  String get trackSaveLyrics => 'Save Lyrics (.lrc)';
+
+  @override
+  String get trackSaveLyricsSubtitle => 'Fetch and save lyrics as .lrc file';
+
+  @override
+  String get trackSaveLyricsProgress => 'Saving lyrics...';
+
+  @override
+  String get trackReEnrich => 'Re-enrich';
+
+  @override
+  String get trackReEnrichSubtitle =>
+      'Re-embed metadata without re-downloading';
+
+  @override
+  String get trackReEnrichOnlineSubtitle =>
+      'Search metadata online and embed into file';
+
+  @override
+  String get trackEditMetadata => 'Edit Metadata';
+
+  @override
+  String trackCoverSaved(String fileName) {
+    return 'Cover art saved to $fileName';
+  }
+
+  @override
+  String get trackCoverNoSource => 'No cover art source available';
+
+  @override
+  String trackLyricsSaved(String fileName) {
+    return 'Lyrics saved to $fileName';
+  }
+
+  @override
+  String get trackReEnrichProgress => 'Re-enriching metadata...';
+
+  @override
+  String get trackReEnrichSearching => 'Searching metadata online...';
+
+  @override
+  String get trackReEnrichSuccess => 'Metadata re-enriched successfully';
+
+  @override
+  String get trackReEnrichFfmpegFailed => 'FFmpeg metadata embed failed';
+
+  @override
+  String trackSaveFailed(String error) {
+    return 'Failed: $error';
+  }
+
+  @override
+  String get trackConvertFormat => 'Convert Format';
+
+  @override
+  String get trackConvertFormatSubtitle => 'Convert to MP3 or Opus';
+
+  @override
+  String get trackConvertTitle => 'Convert Audio';
+
+  @override
+  String get trackConvertTargetFormat => 'Target Format';
+
+  @override
+  String get trackConvertBitrate => 'Bitrate';
+
+  @override
+  String get trackConvertConfirmTitle => 'Confirm Conversion';
+
+  @override
+  String trackConvertConfirmMessage(
+    String sourceFormat,
+    String targetFormat,
+    String bitrate,
+  ) {
+    return 'Convert from $sourceFormat to $targetFormat at $bitrate?\n\nThe original file will be deleted after conversion.';
+  }
+
+  @override
+  String get trackConvertConverting => 'Converting audio...';
+
+  @override
+  String trackConvertSuccess(String format) {
+    return 'Converted to $format successfully';
+  }
+
+  @override
+  String get trackConvertFailed => 'Conversion failed';
+
+  @override
+  String get actionCreate => 'Create';
+
+  @override
+  String get collectionFoldersTitle => 'My folders';
+
+  @override
+  String get collectionWishlist => 'Wishlist';
+
+  @override
+  String get collectionLoved => 'Loved';
+
+  @override
+  String get collectionPlaylists => 'Playlists';
+
+  @override
+  String get collectionPlaylist => 'Playlist';
+
+  @override
+  String get collectionAddToPlaylist => 'Add to playlist';
+
+  @override
+  String get collectionCreatePlaylist => 'Create playlist';
+
+  @override
+  String get collectionNoPlaylistsYet => 'No playlists yet';
+
+  @override
+  String get collectionNoPlaylistsSubtitle =>
+      'Create a playlist to start categorizing tracks';
+
+  @override
+  String collectionPlaylistTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionAddedToPlaylist(String playlistName) {
+    return 'Added to \"$playlistName\"';
+  }
+
+  @override
+  String collectionAlreadyInPlaylist(String playlistName) {
+    return 'Already in \"$playlistName\"';
+  }
+
+  @override
+  String get collectionPlaylistCreated => 'Playlist created';
+
+  @override
+  String get collectionPlaylistNameHint => 'Playlist name';
+
+  @override
+  String get collectionPlaylistNameRequired => 'Playlist name is required';
+
+  @override
+  String get collectionRenamePlaylist => 'Rename playlist';
+
+  @override
+  String get collectionDeletePlaylist => 'Delete playlist';
+
+  @override
+  String collectionDeletePlaylistMessage(String playlistName) {
+    return 'Delete \"$playlistName\" and all tracks inside it?';
+  }
+
+  @override
+  String get collectionPlaylistDeleted => 'Playlist deleted';
+
+  @override
+  String get collectionPlaylistRenamed => 'Playlist renamed';
+
+  @override
+  String get collectionWishlistEmptyTitle => 'Wishlist is empty';
+
+  @override
+  String get collectionWishlistEmptySubtitle =>
+      'Tap + on tracks to save what you want to download later';
+
+  @override
+  String get collectionLovedEmptyTitle => 'Loved folder is empty';
+
+  @override
+  String get collectionLovedEmptySubtitle =>
+      'Tap love on tracks to keep your favorites';
+
+  @override
+  String get collectionPlaylistEmptyTitle => 'Playlist is empty';
+
+  @override
+  String get collectionPlaylistEmptySubtitle =>
+      'Long-press + on any track to add it here';
+
+  @override
+  String get collectionRemoveFromPlaylist => 'Remove from playlist';
+
+  @override
+  String get collectionRemoveFromFolder => 'Remove from folder';
+
+  @override
+  String collectionRemoved(String trackName) {
+    return '\"$trackName\" removed';
+  }
+
+  @override
+  String collectionAddedToLoved(String trackName) {
+    return '\"$trackName\" added to Loved';
+  }
+
+  @override
+  String collectionRemovedFromLoved(String trackName) {
+    return '\"$trackName\" removed from Loved';
+  }
+
+  @override
+  String collectionAddedToWishlist(String trackName) {
+    return '\"$trackName\" added to Wishlist';
+  }
+
+  @override
+  String collectionRemovedFromWishlist(String trackName) {
+    return '\"$trackName\" removed from Wishlist';
+  }
+
+  @override
+  String get trackOptionAddToLoved => 'Add to Loved';
+
+  @override
+  String get trackOptionRemoveFromLoved => 'Remove from Loved';
+
+  @override
+  String get trackOptionAddToWishlist => 'Add to Wishlist';
+
+  @override
+  String get trackOptionRemoveFromWishlist => 'Remove from Wishlist';
+
+  @override
+  String get collectionPlaylistChangeCover => 'Change cover image';
+
+  @override
+  String get collectionPlaylistRemoveCover => 'Remove cover image';
+
+  @override
+  String selectionShareCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tracks',
+      one: 'track',
+    );
+    return 'Share $count $_temp0';
+  }
+
+  @override
+  String get selectionShareNoFiles => 'No shareable files found';
+
+  @override
+  String selectionConvertCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tracks',
+      one: 'track',
+    );
+    return 'Convert $count $_temp0';
+  }
+
+  @override
+  String get selectionConvertNoConvertible => 'No convertible tracks selected';
+
+  @override
+  String get selectionBatchConvertConfirmTitle => 'Batch Convert';
+
+  @override
+  String selectionBatchConvertConfirmMessage(
+    int count,
+    String format,
+    String bitrate,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tracks',
+      one: 'track',
+    );
+    return 'Convert $count $_temp0 to $format at $bitrate?\n\nOriginal files will be deleted after conversion.';
+  }
+
+  @override
+  String selectionBatchConvertProgress(int current, int total) {
+    return 'Converting $current of $total...';
+  }
+
+  @override
+  String selectionBatchConvertSuccess(int success, int total, String format) {
+    return 'Converted $success of $total tracks to $format';
+  }
+
+  @override
+  String get setupModeSelectionTitle => 'Elige tu modo';
+
+  @override
+  String get setupModeSelectionDescription =>
+      '¿Cómo te gustaría usar SpotiFLAC? Puedes cambiarlo más tarde en Ajustes.';
+
+  @override
+  String get setupModeDownloaderTitle => 'Descargador';
+
+  @override
+  String get setupModeDownloaderFeature1 =>
+      'Descarga pistas en calidad FLAC sin pérdida';
+
+  @override
+  String get setupModeDownloaderFeature2 =>
+      'Guarda música en tu dispositivo para escuchar sin conexión';
+
+  @override
+  String get setupModeDownloaderFeature3 =>
+      'Gestiona tu biblioteca de música local';
+
+  @override
+  String get setupModeStreamingTitle => 'Streaming';
+
+  @override
+  String get setupModeStreamingFeature1 =>
+      'Transmite pistas al instante sin descargar';
+
+  @override
+  String get setupModeStreamingFeature2 =>
+      'Smart Queue descubre automáticamente nueva música para ti';
+
+  @override
+  String get setupModeStreamingFeature3 =>
+      'Reproduce cualquier pista bajo demanda con controles de reproducción';
+
+  @override
+  String get setupModeChangeableLater =>
+      'Puedes cambiar entre modos en cualquier momento en Ajustes.';
+
+  @override
+  String get settingsSmartQueueTitle => 'Smart Queue';
+
+  @override
+  String get settingsSmartQueueSubtitle =>
+      'Descubre y añade automáticamente pistas similares a tu cola de reproducción';
+
+  @override
+  String get whatsNewTitle => 'What\'s New in 4.0';
+
+  @override
+  String get whatsNewSubtitle =>
+      'SpotiFLAC has evolved — here\'s what changed since 3.x';
+
+  @override
+  String get whatsNewWelcomeTitle => 'SpotiFLAC Mobile 4.0';
+
+  @override
+  String get whatsNewWelcomeDesc =>
+      'Welcome back! This is a major update packed with new features. Swipe through to see what\'s changed.';
+
+  @override
+  String get whatsNewWelcomeTip1 => 'New streaming mode with instant playback';
+
+  @override
+  String get whatsNewWelcomeTip2 => 'Redesigned library and full-screen player';
+
+  @override
+  String get whatsNewWelcomeTip3 => 'Batch tools, performance boosts, and more';
+
+  @override
+  String get whatsNewStreamingTitle => 'Streaming Mode';
+
+  @override
+  String get whatsNewStreamingDesc =>
+      'Tap any track to play instantly — no download needed. Full-screen player with synced lyrics and media controls.';
+
+  @override
+  String get whatsNewSmartQueueTitle => 'Smart Queue';
+
+  @override
+  String get whatsNewSmartQueueDesc =>
+      'Your queue auto-curates with related tracks and artist discovery. Never run out of music.';
+
+  @override
+  String get whatsNewDualModeTitle => 'Dual Mode';
+
+  @override
+  String get whatsNewDualModeDesc =>
+      'Switch between Downloader and Streaming modes anytime. All buttons adapt automatically.';
+
+  @override
+  String get whatsNewLibraryTitle => 'Redesigned Library';
+
+  @override
+  String get whatsNewLibraryDesc =>
+      'Playlist-first layout with drag-and-drop categorization, custom covers, and multi-select batch actions.';
+
+  @override
+  String get whatsNewPlayerTitle => 'Full-Screen Player';
+
+  @override
+  String get whatsNewPlayerDesc =>
+      'Cover art parallax, synced lyrics, playback persistence across restarts, and download button in player.';
+
+  @override
+  String get whatsNewContextMenuTitle => 'Long-Press Menus';
+
+  @override
+  String get whatsNewContextMenuDesc =>
+      'Long-press any track for quick actions — add to playlist, share, convert, or re-enrich metadata.';
+
+  @override
+  String get whatsNewPerformanceTitle => 'Performance';
+
+  @override
+  String get whatsNewPerformanceDesc =>
+      'Faster startup, reduced memory usage, SQLite-backed persistence, and granular UI updates.';
+
+  @override
+  String get whatsNewBatchToolsTitle => 'Batch Tools';
+
+  @override
+  String get whatsNewBatchToolsDesc =>
+      'Multi-select share, batch convert to MP3/Opus, and batch re-enrich metadata across your library.';
+
+  @override
+  String get whatsNewStreamingTip1 =>
+      'Tap any track to start playing instantly';
+
+  @override
+  String get whatsNewStreamingTip2 => 'Synced lyrics in the full-screen player';
+
+  @override
+  String get whatsNewStreamingTip3 =>
+      'Download tracks directly from the player';
+
+  @override
+  String get whatsNewSmartQueueTip1 => 'Queue auto-fills with related tracks';
+
+  @override
+  String get whatsNewSmartQueueTip2 => 'Discover new artists as you listen';
+
+  @override
+  String get whatsNewSmartQueueTip3 => 'Never run out of music to play';
+
+  @override
+  String get whatsNewDualModeTip1 => 'Switch modes anytime in Settings';
+
+  @override
+  String get whatsNewDualModeTip2 => 'UI buttons adapt to your current mode';
+
+  @override
+  String get whatsNewDualModeTip3 =>
+      'Download for offline, stream for instant play';
+
+  @override
+  String get whatsNewLibraryTip1 => 'Drag and drop to organize playlists';
+
+  @override
+  String get whatsNewLibraryTip2 => 'Set custom cover images for playlists';
+
+  @override
+  String get whatsNewLibraryTip3 => 'Multi-select tracks for batch actions';
+
+  @override
+  String get whatsNewPlayerTip1 => 'Cover art with parallax scrolling effect';
+
+  @override
+  String get whatsNewPlayerTip2 => 'Playback persists across app restarts';
+
+  @override
+  String get whatsNewPlayerTip3 => 'Synced lyrics while you listen';
+
+  @override
+  String get whatsNewContextMenuTip1 => 'Add tracks to any playlist instantly';
+
+  @override
+  String get whatsNewContextMenuTip2 => 'Share or convert with one tap';
+
+  @override
+  String get whatsNewContextMenuTip3 => 'Re-enrich metadata when needed';
+
+  @override
+  String get whatsNewBatchToolsTip1 => 'Share multiple tracks at once';
+
+  @override
+  String get whatsNewBatchToolsTip2 => 'Batch convert to MP3 or Opus format';
+
+  @override
+  String get whatsNewBatchToolsTip3 => 'Re-enrich metadata across your library';
+
+  @override
+  String get whatsNewPerformanceTip1 => 'Faster app startup time';
+
+  @override
+  String get whatsNewPerformanceTip2 => 'Reduced memory usage during playback';
+
+  @override
+  String get whatsNewPerformanceTip3 => 'SQLite-backed storage for reliability';
+
+  @override
+  String get whatsNewReadyMessage =>
+      'You\'re all set — enjoy the new SpotiFLAC!';
+
+  @override
+  String get whatsNewGetStarted => 'Let\'s Go';
+
+  @override
+  String whatsNewPageIndicator(int current, int total) {
+    return '$current of $total';
+  }
+}
+
+/// The translations for Spanish Castilian, as used in Spain (`es_ES`).
+class AppLocalizationsEsEs extends AppLocalizationsEs {
+  AppLocalizationsEsEs() : super('es_ES');
+
+  @override
+  String get appName => 'SpotiFLAC';
+
+  @override
+  String get appDescription =>
+      'Descargue pistas de Spotify con calidad sin pérdida de Tidal, Qobuz y Amazon Music.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navLibrary => 'Biblioteca';
+
+  @override
+  String get navHistory => 'Historial';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
+  String get navStore => 'Tienda';
+
+  @override
+  String get homeTitle => 'Inicio';
+
+  @override
+  String get homeSearchHint => 'Pegar URL Spotify o buscar...';
+
+  @override
+  String homeSearchHintExtension(String extensionName) {
+    return 'Buscar con $extensionName...';
+  }
+
+  @override
+  String get homeSubtitle => 'Pegar enlace de Spotify o buscar por nombre';
+
+  @override
+  String get homeSupports =>
+      'Soportes: Pista, Álbum, Lista de reproducción, URLs de Artistas';
+
+  @override
+  String get homeRecent => 'Recientes';
+
+  @override
+  String get historyTitle => 'Historial';
+
+  @override
+  String historyDownloading(int count) {
+    return 'Descargando ($count)';
+  }
+
+  @override
+  String get historyDownloaded => 'Descargado';
+
+  @override
+  String get historyFilterAll => 'Todo';
+
+  @override
+  String get historyFilterAlbums => 'Álbumes';
+
+  @override
+  String get historyFilterSingles => 'Pistas';
+
+  @override
+  String historyTracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pistas',
+      one: '1 pista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyAlbumsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count álbumes',
+      one: '1 álbum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyNoDownloads => 'No hay historial de descargas';
+
+  @override
+  String get historyNoDownloadsSubtitle =>
+      'Las pistas descargadas aparecerán aquí';
+
+  @override
+  String get historyNoAlbums => 'No hay descargas de álbum';
+
+  @override
+  String get historyNoAlbumsSubtitle =>
+      'Descargar múltiples pistas de un álbum para verlas aquí';
+
+  @override
+  String get historyNoSingles => 'No hay descargas';
+
+  @override
+  String get historyNoSinglesSubtitle =>
+      'Las descargas de una sola pista aparecerán aquí';
+
+  @override
+  String get historySearchHint => 'Buscar en historial...';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsDownload => 'Descargar';
+
+  @override
+  String get settingsAppearance => 'Apariencia';
+
+  @override
+  String get settingsOptions => 'Opciones';
+
+  @override
+  String get settingsExtensions => 'Extensiones';
+
+  @override
+  String get settingsAbout => 'Acerca de';
+
+  @override
+  String get downloadTitle => 'Descargar';
+
+  @override
+  String get downloadLocation => 'Ubicación de descarga';
+
+  @override
+  String get downloadLocationSubtitle => 'Elija dónde guardar los archivos';
+
+  @override
+  String get downloadLocationDefault => 'Ubicación predeterminada';
+
+  @override
+  String get downloadDefaultService => 'Servicio por defecto';
+
+  @override
+  String get downloadDefaultServiceSubtitle => 'Servicio usado para descargas';
+
+  @override
+  String get downloadDefaultQuality => 'Calidad por defecto';
+
+  @override
+  String get downloadAskQuality => 'Preguntar calidad antes de descargar';
+
+  @override
+  String get downloadAskQualitySubtitle =>
+      'Mostrar selector de calidad para cada descarga';
+
+  @override
+  String get downloadFilenameFormat => 'Formato del nombre del archivo';
+
+  @override
+  String get downloadFolderOrganization => 'Organización de carpetas';
+
+  @override
+  String get downloadSeparateSingles => 'Separar Pistas';
+
+  @override
+  String get downloadSeparateSinglesSubtitle =>
+      'Colocar pistas individuales en una carpeta separada';
+
+  @override
+  String get qualityBest => 'Mejor disponible';
+
+  @override
+  String get qualityFlac => 'FLAC';
+
+  @override
+  String get quality320 => '320 kbps';
+
+  @override
+  String get quality128 => '128 kbps';
+
+  @override
+  String get appearanceTitle => 'Apariencia';
+
+  @override
+  String get appearanceTheme => 'Tema';
+
+  @override
+  String get appearanceThemeSystem => 'Sistema';
+
+  @override
+  String get appearanceThemeLight => 'Claro';
+
+  @override
+  String get appearanceThemeDark => 'Oscuro';
+
+  @override
+  String get appearanceDynamicColor => 'Color dinámico';
+
+  @override
+  String get appearanceDynamicColorSubtitle =>
+      'Usar colores de tu fondo de pantalla';
+
+  @override
+  String get appearanceAccentColor => 'Color Secundario';
+
+  @override
+  String get appearanceHistoryView => 'Vista de Historial';
+
+  @override
+  String get appearanceHistoryViewList => 'Lista';
+
+  @override
+  String get appearanceHistoryViewGrid => 'Cuadrícula';
+
+  @override
+  String get optionsTitle => 'Opciones';
+
+  @override
+  String get optionsSearchSource => 'Buscar Fuente';
+
+  @override
+  String get optionsPrimaryProvider => 'Proveedor Principal';
+
+  @override
+  String get optionsPrimaryProviderSubtitle =>
+      'Servicio usado al buscar por nombre de la pista.';
+
+  @override
+  String optionsUsingExtension(String extensionName) {
+    return 'Usando la extensión: $extensionName';
+  }
+
+  @override
+  String get optionsSwitchBack =>
+      'Toque Deezer o Spotify para volver desde la extensión';
+
+  @override
+  String get optionsAutoFallback => 'Alternativa automática';
+
+  @override
+  String get optionsAutoFallbackSubtitle =>
+      'Pruebe otros servicios si falla la descarga';
+
+  @override
+  String get optionsUseExtensionProviders => 'Usar proveedores de extensiones';
+
+  @override
+  String get optionsUseExtensionProvidersOn =>
+      'Las extensiones serán probadas primero';
+
+  @override
+  String get optionsUseExtensionProvidersOff =>
+      'Utilizando sólo proveedores integrados';
+
+  @override
+  String get optionsEmbedLyrics => 'Incrustar Letras';
+
+  @override
+  String get optionsEmbedLyricsSubtitle =>
+      'Insertar letras sincronizadas en archivos FLAC';
+
+  @override
+  String get optionsMaxQualityCover => 'Carátula de calidad máxima';
+
+  @override
+  String get optionsMaxQualityCoverSubtitle =>
+      'Descargar carátula de resolución máxima';
+
+  @override
+  String get optionsConcurrentDownloads => 'Descargas Simultáneas';
+
+  @override
+  String get optionsConcurrentSequential => 'Secuencial (1 a la vez)';
+
+  @override
+  String optionsConcurrentParallel(int count) {
+    return '$count descargas paralelas';
+  }
+
+  @override
+  String get optionsConcurrentWarning =>
+      'Las descargas paralelas pueden activar la limitación de velocidad';
+
+  @override
+  String get optionsExtensionStore => 'Tienda de extensiones';
+
+  @override
+  String get optionsExtensionStoreSubtitle =>
+      'Mostrar pestaña de tienda en la navegación';
+
+  @override
+  String get optionsCheckUpdates => 'Comprobar actualizaciones';
+
+  @override
+  String get optionsCheckUpdatesSubtitle =>
+      'Notificar cuando una nueva versión esté disponible';
+
+  @override
+  String get optionsUpdateChannel => 'Tipo de actualizaciones';
+
+  @override
+  String get optionsUpdateChannelStable => 'Sólo versiones estables';
+
+  @override
+  String get optionsUpdateChannelPreview => 'Versión preliminar';
+
+  @override
+  String get optionsUpdateChannelWarning =>
+      'La Versión preliminar puede contener errores o características incompletas';
+
+  @override
+  String get optionsClearHistory => 'Borrar el historial de descargas';
+
+  @override
+  String get optionsClearHistorySubtitle =>
+      'Eliminar todas las pistas descargadas del historial';
+
+  @override
+  String get optionsDetailedLogging => 'Registro detallado';
+
+  @override
+  String get optionsDetailedLoggingOn =>
+      'Registros detallados están siendo registrados';
+
+  @override
+  String get optionsDetailedLoggingOff => 'Habilitar para informes de errores';
+
+  @override
+  String get optionsSpotifyCredentials => 'Credenciales de Spotify';
+
+  @override
+  String optionsSpotifyCredentialsConfigured(String clientId) {
+    return 'ID de cliente: $clientId...';
+  }
+
+  @override
+  String get optionsSpotifyCredentialsRequired =>
+      'Requerido - toque para configurar';
+
+  @override
+  String get optionsSpotifyWarning =>
+      'Spotify requiere tus propias credenciales API. Obténgalas gratis de developer.spotify.com';
+
+  @override
+  String get optionsSpotifyDeprecationWarning =>
+      'Spotify search will be deprecated on March 3, 2026 due to Spotify API changes. Please switch to Deezer.';
+
+  @override
+  String get extensionsTitle => 'Extensiones';
+
+  @override
+  String get extensionsInstalled => 'Extensiones instaladas';
+
+  @override
+  String get extensionsNone => 'No hay extensiones instaladas';
+
+  @override
+  String get extensionsNoneSubtitle =>
+      'Instalar extensiones desde la pestaña Tienda';
+
+  @override
+  String get extensionsEnabled => 'Habilitado';
+
+  @override
+  String get extensionsDisabled => 'Deshabilitado';
+
+  @override
+  String extensionsVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String extensionsAuthor(String author) {
+    return 'por $author';
+  }
+
+  @override
+  String get extensionsUninstall => 'Desinstalar';
+
+  @override
+  String get extensionsSetAsSearch => 'Establecer como proveedor de búsqueda';
+
+  @override
+  String get storeTitle => 'Tienda de extensiones';
+
+  @override
+  String get storeSearch => 'Buscar extensiones...';
+
+  @override
+  String get storeInstall => 'Instalar';
+
+  @override
+  String get storeInstalled => 'Instalada';
+
+  @override
+  String get storeUpdate => 'Actualizar';
+
+  @override
+  String get aboutTitle => 'Acerca de';
+
+  @override
+  String get aboutContributors => 'Colaboradores';
+
+  @override
+  String get aboutMobileDeveloper => 'Desarrollador de versiones móviles';
+
+  @override
+  String get aboutOriginalCreator => 'Creador original de SpotiFLAC';
+
+  @override
+  String get aboutLogoArtist =>
+      '¡El talentoso artista que creó nuestro hermoso logo!';
+
+  @override
+  String get aboutTranslators => 'Traductores';
+
+  @override
+  String get aboutSpecialThanks => 'Agradecimientos especiales';
+
+  @override
+  String get aboutLinks => 'Enlaces';
+
+  @override
+  String get aboutMobileSource => 'Código fuente móvil';
+
+  @override
+  String get aboutPCSource => 'Código fuente de PC';
+
+  @override
+  String get aboutReportIssue => 'Reportar un problema';
+
+  @override
+  String get aboutReportIssueSubtitle =>
+      'Reporta cualquier problema que encuentres';
+
+  @override
+  String get aboutFeatureRequest => 'Sugerir una función';
+
+  @override
+  String get aboutFeatureRequestSubtitle =>
+      'Sugerir nuevas funciones para la aplicación';
+
+  @override
+  String get aboutTelegramChannel => 'Canal de Telegram';
+
+  @override
+  String get aboutTelegramChannelSubtitle => 'Anuncios y actualizaciones';
+
+  @override
+  String get aboutTelegramChat => 'Comunidad de Telegram';
+
+  @override
+  String get aboutTelegramChatSubtitle => 'Chatear con otros usuarios';
+
+  @override
+  String get aboutSocial => 'Redes sociales';
+
+  @override
+  String get aboutSupport => 'Soporte';
+
+  @override
+  String get aboutApp => 'Aplicación';
+
+  @override
+  String get aboutVersion => 'Versión';
+
+  @override
+  String get aboutBinimumDesc =>
+      'El creador de la API QQDL & Hi-Fi. ¡Sin esta API, las descargas de Tidal no existiría!';
+
+  @override
+  String get aboutSachinsenalDesc =>
+      'El creador original del proyecto Hi-Fi. ¡La base de la integración de Tidal!';
+
+  @override
+  String get aboutSjdonadoDesc =>
+      'Creador de I No tengo Spotify (IDHS). ¡La solución de enlace de reserva que salva el día!';
+
+  @override
+  String get aboutDoubleDouble => 'DoubleDouble';
+
+  @override
+  String get aboutDoubleDoubleDesc =>
+      'API increible para descargas de Amazon Music. ¡Gracias por hacerla gratis!';
+
+  @override
+  String get aboutDabMusic => 'Música DAB';
+
+  @override
+  String get aboutDabMusicDesc =>
+      'La mejor API de streaming de Qobuz. ¡Las descargas de Hi-Res no serían posibles sin esto!';
+
+  @override
+  String get aboutSpotiSaver => 'SpotiSaver';
+
+  @override
+  String get aboutSpotiSaverDesc =>
+      'Tidal de transmisión Hi-Res FLAC. ¡Una pieza clave del rompecabezas sin pérdida!';
+
+  @override
+  String get aboutAppDescription =>
+      'Descarga pistas de Spotify con calidad sin pérdida de Tidal, Qobuz y Amazon Music.';
+
+  @override
+  String get albumTitle => 'Álbum';
+
+  @override
+  String albumTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pistas',
+      one: '1 pista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get albumDownloadAll => 'Descargar Todo';
+
+  @override
+  String get albumDownloadRemaining => 'Descargas Restantes';
+
+  @override
+  String get playlistTitle => 'Lista de reproducción';
+
+  @override
+  String get artistTitle => 'Artista';
+
+  @override
+  String get artistAlbums => 'Álbumes';
+
+  @override
+  String get artistSingles => 'Pistas y EPs';
+
+  @override
+  String get artistCompilations => 'Compilaciones';
+
+  @override
+  String artistReleases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lanzamientos',
+      one: '1 lanzamiento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get artistPopular => 'Populares';
+
+  @override
+  String artistMonthlyListeners(String count) {
+    return '$count oyentes mensuales';
+  }
+
+  @override
+  String get trackMetadataTitle => 'Información de pista';
+
+  @override
+  String get trackMetadataArtist => 'Artista';
+
+  @override
+  String get trackMetadataAlbum => 'Álbum';
+
+  @override
+  String get trackMetadataDuration => 'Duración';
+
+  @override
+  String get trackMetadataQuality => 'Calidad';
+
+  @override
+  String get trackMetadataPath => 'Ruta del archivo';
+
+  @override
+  String get trackMetadataDownloadedAt => 'Descargado';
+
+  @override
+  String get trackMetadataService => 'Servicio';
+
+  @override
+  String get trackMetadataPlay => 'Reproducir';
+
+  @override
+  String get trackMetadataShare => 'Compartir';
+
+  @override
+  String get trackMetadataDelete => 'Eliminar';
+
+  @override
+  String get trackMetadataRedownload => 'Volver a descargar';
+
+  @override
+  String get trackMetadataOpenFolder => 'Abrir carpeta';
+
+  @override
+  String get setupTitle => 'Bienvenido a SpotiFLAC';
+
+  @override
+  String get setupSubtitle => 'Comencemos';
+
+  @override
+  String get setupStoragePermission => 'Permiso de almacenamiento';
+
+  @override
+  String get setupStoragePermissionSubtitle =>
+      'Necesario para guardar los archivos descargados';
+
+  @override
+  String get setupStoragePermissionGranted => 'Permiso aprobado';
+
+  @override
+  String get setupStoragePermissionDenied => 'Permiso denegado';
+
+  @override
+  String get setupGrantPermission => 'Conceder permiso';
+
+  @override
+  String get setupDownloadLocation => 'Ubicación de descarga';
+
+  @override
+  String get setupChooseFolder => 'Seleccionar Carpeta';
+
+  @override
+  String get setupContinue => 'Continuar';
+
+  @override
+  String get setupSkip => 'Omitir por ahora';
+
+  @override
+  String get setupStorageAccessRequired => 'Acceso al almacenamiento requerido';
+
+  @override
+  String get setupStorageAccessMessage =>
+      'SpotiFLAC necesita permiso de \"Todos los archivos de acceso\" para guardar los archivos de música en la carpeta elegida.';
+
+  @override
+  String get setupStorageAccessMessageAndroid11 =>
+      'Android 11+ requiere permiso \"Todos los archivos de acceso\" para guardar los archivos en la carpeta de descargas elegida.';
+
+  @override
+  String get setupOpenSettings => 'Abrir ajustes';
+
+  @override
+  String get setupPermissionDeniedMessage =>
+      'Permiso denegado. Por favor, conceda todos los permisos para continuar.';
+
+  @override
+  String setupPermissionRequired(String permissionType) {
+    return 'Permiso de $permissionType requerido';
+  }
+
+  @override
+  String setupPermissionRequiredMessage(String permissionType) {
+    return 'Se requiere un permiso $permissionType para la mejor experiencia. Puedes cambiar esto más tarde en ajustes.';
+  }
+
+  @override
+  String get setupSelectDownloadFolder => 'Seleccionar carpeta de descarga';
+
+  @override
+  String get setupUseDefaultFolder => '¿Usar carpeta por defecto?';
+
+  @override
+  String get setupNoFolderSelected =>
+      'No se ha seleccionado ninguna carpeta. ¿Desea utilizar la carpeta por defecto?';
+
+  @override
+  String get setupUseDefault => 'Usar por defecto';
+
+  @override
+  String get setupDownloadLocationTitle => 'Ubicación de descarga';
+
+  @override
+  String get setupDownloadLocationIosMessage =>
+      'En iOS, las descargas se guardan en la carpeta de documentos de la aplicación. Puede acceder a ellas desde la aplicación Archivos.';
+
+  @override
+  String get setupAppDocumentsFolder => 'Carpeta de documentos de App';
+
+  @override
+  String get setupAppDocumentsFolderSubtitle =>
+      'Recomendado - accesible desde la aplicación Archivos';
+
+  @override
+  String get setupChooseFromFiles => 'Elegir de archivos';
+
+  @override
+  String get setupChooseFromFilesSubtitle =>
+      'Seleccione iCloud u otra ubicación';
+
+  @override
+  String get setupIosEmptyFolderWarning =>
+      'Limitación de iOS: No se pueden seleccionar carpetas vacías. Elige una carpeta con al menos un archivo.';
+
+  @override
+  String get setupIcloudNotSupported =>
+      'iCloud Drive no es compatible. Utilice la carpeta Documentos de la aplicación.';
+
+  @override
+  String get setupDownloadInFlac => 'Descargar pistas de Spotify en FLAC';
+
+  @override
+  String get setupStepStorage => 'Almacenamiento';
+
+  @override
+  String get setupStepNotification => 'Notificación';
+
+  @override
+  String get setupStepFolder => 'Carpeta';
+
+  @override
+  String get setupStepSpotify => 'Spotify';
+
+  @override
+  String get setupStepPermission => 'Permiso';
+
+  @override
+  String get setupStorageGranted => '¡Permiso de almacenamiento concedido!';
+
+  @override
+  String get setupStorageRequired => 'Permiso de almacenamiento requerido';
+
+  @override
+  String get setupStorageDescription =>
+      'SpotiFLAC necesita permiso de almacenamiento para guardar sus archivos de música descargados.';
+
+  @override
+  String get setupNotificationGranted =>
+      '¡Acceso a las notificaciones permitido!';
+
+  @override
+  String get setupNotificationEnable => 'Activar notificaciones';
+
+  @override
+  String get setupNotificationDescription =>
+      'Recibe notificaciones cuando las descargas completen o requieran atención.';
+
+  @override
+  String get setupFolderSelected => '¡Carpeta de descarga seleccionada!';
+
+  @override
+  String get setupFolderChoose => 'Cambiar carpeta de descargas';
+
+  @override
+  String get setupFolderDescription =>
+      'Seleccione una carpeta donde se guardará la música descargada.';
+
+  @override
+  String get setupChangeFolder => 'Cambiar carpeta';
+
+  @override
+  String get setupSelectFolder => 'Seleccionar Carpeta';
+
+  @override
+  String get setupSpotifyApiOptional => 'API de Spotify (opcional)';
+
+  @override
+  String get setupSpotifyApiDescription =>
+      'Añade tus credenciales de la API de Spotify para mejores resultados de búsqueda y acceso al contenido exclusivo de Spotify.';
+
+  @override
+  String get setupUseSpotifyApi => 'Usar API de Spotify';
+
+  @override
+  String get setupEnterCredentialsBelow =>
+      'Ingresa tus credenciales a continuación';
+
+  @override
+  String get setupUsingDeezer => 'Usando Deezer (no se necesita cuenta)';
+
+  @override
+  String get setupEnterClientId => 'Introduzca el ID de cliente de Spotify';
+
+  @override
+  String get setupEnterClientSecret => 'Ingresa el Client Secret de Spotify';
+
+  @override
+  String get setupGetFreeCredentials =>
+      'Obtén tus credenciales gratuitas de la API desde el Spotify Developer Dashboard.';
+
+  @override
+  String get setupEnableNotifications => 'Activar notificaciones';
+
+  @override
+  String get setupProceedToNextStep =>
+      'Ahora puedes continuar con el siguiente paso.';
+
+  @override
+  String get setupNotificationProgressDescription =>
+      'Recibirás notificaciones de progreso de descargas.';
+
+  @override
+  String get setupNotificationBackgroundDescription =>
+      'Recibe notificaciones sobre el progreso de la descarga y la finalización. Esto te ayuda a rastrear las descargas cuando la aplicación está en segundo plano.';
+
+  @override
+  String get setupSkipForNow => 'Omitir por ahora';
+
+  @override
+  String get setupBack => 'Atrás';
+
+  @override
+  String get setupNext => 'Siguiente';
+
+  @override
+  String get setupGetStarted => 'Empezar';
+
+  @override
+  String get setupSkipAndStart => 'Saltar y empezar';
+
+  @override
+  String get setupAllowAccessToManageFiles =>
+      'Por favor, activa \"Permitir el acceso para gestionar todos los archivos\" en la siguiente pantalla.';
+
+  @override
+  String get setupGetCredentialsFromSpotify =>
+      'Obtener credenciales de developer.spotify.com';
+
+  @override
+  String get dialogCancel => 'Cancelar';
+
+  @override
+  String get dialogOk => 'Aceptar';
+
+  @override
+  String get dialogSave => 'Guardar';
+
+  @override
+  String get dialogDelete => 'Eliminar';
+
+  @override
+  String get dialogRetry => 'Volver a intentar';
+
+  @override
+  String get dialogClose => 'Cerrar';
+
+  @override
+  String get dialogYes => 'Sí';
+
+  @override
+  String get dialogNo => 'No';
+
+  @override
+  String get dialogClear => 'Borrar';
+
+  @override
+  String get dialogConfirm => 'Confirmar';
+
+  @override
+  String get dialogDone => 'Hecho';
+
+  @override
+  String get dialogImport => 'Importar';
+
+  @override
+  String get dialogDiscard => 'Descartar';
+
+  @override
+  String get dialogRemove => 'Eliminar';
+
+  @override
+  String get dialogUninstall => 'Desinstalar';
+
+  @override
+  String get dialogDiscardChanges => '¿Descartar cambios?';
+
+  @override
+  String get dialogUnsavedChanges =>
+      'Tienes cambios sin guardar. ¿Quieres descartarlos?';
+
+  @override
+  String get dialogDownloadFailed => 'Descarga fallida';
+
+  @override
+  String get dialogTrackLabel => 'Pista:';
+
+  @override
+  String get dialogArtistLabel => 'Artista:';
+
+  @override
+  String get dialogErrorLabel => 'Error:';
+
+  @override
+  String get dialogClearAll => 'Eliminar todo';
+
+  @override
+  String get dialogClearAllDownloads =>
+      '¿Estás seguro de que quieres borrar todas las descargas?';
+
+  @override
+  String get dialogRemoveFromDevice => '¿Eliminar del dispositivo?';
+
+  @override
+  String get dialogRemoveExtension => 'Eliminar extensión';
+
+  @override
+  String get dialogRemoveExtensionMessage =>
+      '¿Estás seguro de que quieres eliminar esta extensión? Esto no se puede deshacer.';
+
+  @override
+  String get dialogUninstallExtension => '¿Desinstalar extensión?';
+
+  @override
+  String dialogUninstallExtensionMessage(String extensionName) {
+    return '¿Estás seguro de que quieres eliminar $extensionName?';
+  }
+
+  @override
+  String get dialogClearHistoryTitle => 'Borrar historial';
+
+  @override
+  String get dialogClearHistoryMessage =>
+      '¿Estás seguro de que quieres borrar todo el historial de descargas? Esta acción no se puede deshacer.';
+
+  @override
+  String get dialogDeleteSelectedTitle => 'Borrar Seleccionados';
+
+  @override
+  String dialogDeleteSelectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pistas',
+      one: 'pista',
+    );
+    return '¿Eliminar $count $_temp0 del historial?\n\nEsto también eliminará los archivos del almacenamiento.';
+  }
+
+  @override
+  String get dialogImportPlaylistTitle => 'Importar lista de reproducción';
+
+  @override
+  String dialogImportPlaylistMessage(int count) {
+    return 'Se han encontrado pistas $count en CSV. ¿Añadirlas para descargar la cola?';
+  }
+
+  @override
+  String csvImportTracks(int count) {
+    return '$count pistas de CSV';
+  }
+
+  @override
+  String snackbarAddedToQueue(String trackName) {
+    return 'Añadido \"$trackName\" a la cola';
+  }
+
+  @override
+  String snackbarAddedTracksToQueue(int count) {
+    return 'Añadidas pistas $count a la cola';
+  }
+
+  @override
+  String snackbarAlreadyDownloaded(String trackName) {
+    return '\"$trackName\" ya descargado';
+  }
+
+  @override
+  String snackbarAlreadyInLibrary(String trackName) {
+    return '\"$trackName\" ya existe en tu biblioteca';
+  }
+
+  @override
+  String get snackbarHistoryCleared => 'Historial borrado';
+
+  @override
+  String get snackbarCredentialsSaved => 'Credenciales guardadas';
+
+  @override
+  String get snackbarCredentialsCleared => 'Credenciales borradas';
+
+  @override
+  String snackbarDeletedTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pistas',
+      one: 'pista',
+    );
+    return 'Eliminado $count $_temp0';
+  }
+
+  @override
+  String snackbarCannotOpenFile(String error) {
+    return 'No se puede abrir el archivo: $error';
+  }
+
+  @override
+  String get snackbarFillAllFields => 'Por favor, completa todos los campos';
+
+  @override
+  String get snackbarViewQueue => 'Ver cola';
+
+  @override
+  String snackbarFailedToLoad(String error) {
+    return 'Error al cargar: $error';
+  }
+
+  @override
+  String snackbarUrlCopied(String platform) {
+    return 'URL $platform copiada al portapapeles';
+  }
+
+  @override
+  String get snackbarFileNotFound => 'Archivo no encontrado';
+
+  @override
+  String get snackbarSelectExtFile =>
+      'Por favor, seleccione un archivo .spotiflac-ext';
+
+  @override
+  String get snackbarProviderPrioritySaved => 'Prioridad de proveedor guardada';
+
+  @override
+  String get snackbarMetadataProviderSaved =>
+      'Prioridad de proveedor de metadatos guardada';
+
+  @override
+  String snackbarExtensionInstalled(String extensionName) {
+    return '$extensionName instalado.';
+  }
+
+  @override
+  String snackbarExtensionUpdated(String extensionName) {
+    return '$extensionName actualizada.';
+  }
+
+  @override
+  String get snackbarFailedToInstall => 'Fallo al instalar la extensión';
+
+  @override
+  String get snackbarFailedToUpdate => 'Error al actualizar la extensión';
+
+  @override
+  String get errorRateLimited => 'Límite Excedido';
+
+  @override
+  String get errorRateLimitedMessage =>
+      'Demasiadas solicitudes. Por favor, espere un momento antes de buscar de nuevo.';
+
+  @override
+  String errorFailedToLoad(String item) {
+    return 'Error al cargar $item';
+  }
+
+  @override
+  String get errorNoTracksFound => 'No se encontraron pistas';
+
+  @override
+  String errorMissingExtensionSource(String item) {
+    return 'No se puede cargar $item: falta una fuente de extensión';
+  }
+
+  @override
+  String get statusQueued => 'En cola';
+
+  @override
+  String get statusDownloading => 'Descargando';
+
+  @override
+  String get statusFinalizing => 'Finalizando';
+
+  @override
+  String get statusCompleted => 'Completado';
+
+  @override
+  String get statusFailed => 'Error';
+
+  @override
+  String get statusSkipped => 'Omitido';
+
+  @override
+  String get statusPaused => 'Pausado';
+
+  @override
+  String get actionPause => 'Pausar';
+
+  @override
+  String get actionResume => 'Reanudar';
+
+  @override
+  String get actionCancel => 'Cancelar';
+
+  @override
+  String get actionStop => 'Detener';
+
+  @override
+  String get actionSelect => 'Seleccionar';
+
+  @override
+  String get actionSelectAll => 'Seleccionar Todo';
+
+  @override
+  String get actionDeselect => 'Deseleccionar';
+
+  @override
+  String get actionPaste => 'Pegar';
+
+  @override
+  String get actionImportCsv => 'Importar CSV';
+
+  @override
+  String get actionRemoveCredentials => 'Eliminar credenciales';
+
+  @override
+  String get actionSaveCredentials => 'Guardar credenciales';
+
+  @override
+  String selectionSelected(int count) {
+    return '$count seleccionado';
+  }
+
+  @override
+  String get selectionAllSelected => 'Todas las pistas seleccionadas';
+
+  @override
+  String get selectionTapToSelect => 'Toca las pistas para seleccionar';
+
+  @override
+  String selectionDeleteTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pistas',
+      one: 'pista',
+    );
+    return '¡Eliminar $count $_temp0';
+  }
+
+  @override
+  String get selectionSelectToDelete => 'Seleccionar pistas a eliminar';
+
+  @override
+  String progressFetchingMetadata(int current, int total) {
+    return 'Obteniendo metadatos... $current/$total';
+  }
+
+  @override
+  String get progressReadingCsv => 'Leyendo CSV...';
+
+  @override
+  String get searchSongs => 'Canciones';
+
+  @override
+  String get searchArtists => 'Artistas';
+
+  @override
+  String get searchAlbums => 'Álbumes';
+
+  @override
+  String get searchPlaylists => 'Listas de reproducción';
+
+  @override
+  String get tooltipPlay => 'Reproducir';
+
+  @override
+  String get tooltipCancel => 'Cancelar';
+
+  @override
+  String get tooltipStop => 'Detener';
+
+  @override
+  String get tooltipRetry => 'Volver a intentar';
+
+  @override
+  String get tooltipRemove => 'Eliminar';
+
+  @override
+  String get tooltipClear => 'Borrar';
+
+  @override
+  String get tooltipPaste => 'Pegar';
+
+  @override
+  String get filenameFormat => 'Formato del nombre del archivo';
+
+  @override
+  String filenameFormatPreview(String preview) {
+    return 'Vista previa: $preview';
+  }
+
+  @override
+  String get filenameAvailablePlaceholders => 'Marcadores disponibles:';
+
+  @override
+  String filenameHint(Object artist, Object title) {
+    return '$artist - $title';
+  }
+
+  @override
+  String get folderOrganization => 'Organización de carpetas';
+
+  @override
+  String get folderOrganizationNone => 'Ninguna organización';
+
+  @override
+  String get folderOrganizationByArtist => 'Por Artista';
+
+  @override
+  String get folderOrganizationByAlbum => 'Por Álbum';
+
+  @override
+  String get folderOrganizationByArtistAlbum => 'Artista/Álbum';
+
+  @override
+  String get folderOrganizationDescription =>
+      'Organizar los archivos descargados en carpetas';
+
+  @override
+  String get folderOrganizationNoneSubtitle =>
+      'Todos los archivos de la carpeta de descargas';
+
+  @override
+  String get folderOrganizationByArtistSubtitle =>
+      'Carpeta separada para cada artista';
+
+  @override
+  String get folderOrganizationByAlbumSubtitle =>
+      'Carpeta separada para cada artista';
+
+  @override
+  String get folderOrganizationByArtistAlbumSubtitle =>
+      'Carpetas organizadas por artista y álbum';
+
+  @override
+  String get updateAvailable => 'Actualización Disponible';
+
+  @override
+  String updateNewVersion(String version) {
+    return 'Versión $version está disponible';
+  }
+
+  @override
+  String get updateDownload => 'Descargar';
+
+  @override
+  String get updateLater => 'Más tarde';
+
+  @override
+  String get updateChangelog => 'Historial de cambios';
+
+  @override
+  String get updateStartingDownload => 'Iniciando descarga...';
+
+  @override
+  String get updateDownloadFailed => 'Descarga fallida';
+
+  @override
+  String get updateFailedMessage => 'Error al descargar la actualización';
+
+  @override
+  String get updateNewVersionReady => 'Una nueva versión está lista';
+
+  @override
+  String get updateCurrent => 'Actual';
+
+  @override
+  String get updateNew => 'Nuevo';
+
+  @override
+  String get updateDownloading => 'Descargando...';
+
+  @override
+  String get updateWhatsNew => 'Novedades';
+
+  @override
+  String get updateDownloadInstall => 'Descargar & Instalar';
+
+  @override
+  String get updateDontRemind => 'No recordar';
+
+  @override
+  String get providerPriority => 'Prioridad del proveedor';
+
+  @override
+  String get providerPrioritySubtitle =>
+      'Arrastre para reordenar los proveedores de descarga';
+
+  @override
+  String get providerPriorityTitle => 'Prioridad del proveedor';
+
+  @override
+  String get providerPriorityDescription =>
+      'Arrastra para reordenar los proveedores de descarga. La aplicación intentará usar los proveedores de arriba hacia abajo al descargar las pistas.';
+
+  @override
+  String get providerPriorityInfo =>
+      'Si una pista no está disponible en el primer proveedor, la aplicación intentará automáticamente el siguiente.';
+
+  @override
+  String get providerBuiltIn => 'Integrado';
+
+  @override
+  String get providerExtension => 'Extensión';
+
+  @override
+  String get metadataProviderPriority => 'Prioridad del proveedor de metadatos';
+
+  @override
+  String get metadataProviderPrioritySubtitle =>
+      'Orden usado al recuperar metadatos de la pista';
+
+  @override
+  String get metadataProviderPriorityTitle => 'Prioridad de los metadatos';
+
+  @override
+  String get metadataProviderPriorityDescription =>
+      'Arrastra para reordenar los proveedores de metadatos. La aplicación probará los proveedores de arriba hacia abajo al buscar pistas y obtener los metadatos.';
+
+  @override
+  String get metadataProviderPriorityInfo =>
+      'Deezer no tiene límites de tasa y se recomienda como principal. Spotify puede valorar el límite después de muchas solicitudes.';
+
+  @override
+  String get metadataNoRateLimits => 'Sin límites de tasa';
+
+  @override
+  String get metadataMayRateLimit => 'Sin límites de tasa';
+
+  @override
+  String get logTitle => 'Registros';
+
+  @override
+  String get logCopy => 'Copiar Registros';
+
+  @override
+  String get logClear => 'Limpiar registros';
+
+  @override
+  String get logShare => 'Compartir Registros';
+
+  @override
+  String get logEmpty => 'No hay registros aún';
+
+  @override
+  String get logCopied => 'Registros copiados al portapapeles';
+
+  @override
+  String get logSearchHint => 'Buscar registros...';
+
+  @override
+  String get logFilterLevel => 'Nivel';
+
+  @override
+  String get logFilterSection => 'Filtrar';
+
+  @override
+  String get logShareLogs => 'Compartir registros';
+
+  @override
+  String get logClearLogs => 'Borrar registros';
+
+  @override
+  String get logClearLogsTitle => 'Limpiar registros';
+
+  @override
+  String get logClearLogsMessage =>
+      '¿Estás seguro que deseas limpiar todos los registros?';
+
+  @override
+  String get logIspBlocking => 'BLOQUEO POR EL ISP DETECTADO';
+
+  @override
+  String get logRateLimited => 'TASA LIMITADA';
+
+  @override
+  String get logNetworkError => 'ERROR DE RED';
+
+  @override
+  String get logTrackNotFound => 'PISTA NO ENCONTRADA';
+
+  @override
+  String get logFilterBySeverity => 'Filtrar los registros por gravedad';
+
+  @override
+  String get logNoLogsYet => 'No hay registros aún';
+
+  @override
+  String get logNoLogsYetSubtitle =>
+      'Los registros aparecerán aquí mientras usas la aplicación';
+
+  @override
+  String get logIssueSummary => 'Resumen de Incidencias';
+
+  @override
+  String get logIspBlockingDescription =>
+      'Tu ISP puede estar bloqueando el acceso a los servicios de descarga';
+
+  @override
+  String get logIspBlockingSuggestion =>
+      'Intente usar una VPN o cambie el DNS a 1.1.1.1 o 8.8.8.8';
+
+  @override
+  String get logRateLimitedDescription => 'Demasiadas solicitudes al servicio';
+
+  @override
+  String get logRateLimitedSuggestion =>
+      'Espere unos minutos antes de volver a intentarlo';
+
+  @override
+  String get logNetworkErrorDescription => 'Problemas de conexión detectados';
+
+  @override
+  String get logNetworkErrorSuggestion => 'Comprueba tu conexión a internet';
+
+  @override
+  String get logTrackNotFoundDescription =>
+      'No se pudieron encontrar algunas pistas en los servicios de descarga';
+
+  @override
+  String get logTrackNotFoundSuggestion =>
+      'La pista puede no estar disponible en calidad sin pérdida';
+
+  @override
+  String logTotalErrors(int count) {
+    return 'Total de errores: $count';
+  }
+
+  @override
+  String logAffected(String domains) {
+    return 'Afectado: $domains';
+  }
+
+  @override
+  String logEntriesFiltered(int count) {
+    return 'Entradas ($count filtradas)';
+  }
+
+  @override
+  String logEntries(int count) {
+    return 'Entradas ($count)';
+  }
+
+  @override
+  String get credentialsTitle => 'Credenciales de Spotify';
+
+  @override
+  String get credentialsDescription =>
+      'Introduzca su ID de cliente y secreto para utilizar su propia cuota de aplicación de Spotify.';
+
+  @override
+  String get credentialsClientId => 'ID del cliente';
+
+  @override
+  String get credentialsClientIdHint => 'Pegar ID de cliente';
+
+  @override
+  String get credentialsClientSecret => 'Client Secret';
+
+  @override
+  String get credentialsClientSecretHint => 'Pegar Client Secret';
+
+  @override
+  String get channelStable => 'Estable';
+
+  @override
+  String get channelPreview => 'Vista previa';
+
+  @override
+  String get sectionSearchSource => 'Buscar Fuente';
+
+  @override
+  String get sectionDownload => 'Descargar';
+
+  @override
+  String get sectionPerformance => 'Alto rendimiento';
+
+  @override
+  String get sectionApp => 'Aplicación';
+
+  @override
+  String get sectionData => 'Datos';
+
+  @override
+  String get sectionDebug => 'Depuración';
+
+  @override
+  String get sectionService => 'Servicio';
+
+  @override
+  String get sectionAudioQuality => 'Calidad de Sonido';
+
+  @override
+  String get sectionFileSettings => 'Ajustes del archivo';
+
+  @override
+  String get sectionLyrics => 'Letras';
+
+  @override
+  String get lyricsMode => 'Modo Letras';
+
+  @override
+  String get lyricsModeDescription =>
+      'Elige cómo se guardan las letras de tus descargas';
+
+  @override
+  String get lyricsModeEmbed => 'Insertar en archivo';
+
+  @override
+  String get lyricsModeEmbedSubtitle =>
+      'Letras almacenadas en los metadatos FLAC';
+
+  @override
+  String get lyricsModeExternal => 'Archivo .lrc externo';
+
+  @override
+  String get lyricsModeExternalSubtitle =>
+      'Archivo .lrc separado para reproductores como Samsung Music';
+
+  @override
+  String get lyricsModeBoth => 'Ambos';
+
+  @override
+  String get lyricsModeBothSubtitle => 'Insertar y guardar archivo .lrc';
+
+  @override
+  String get sectionColor => 'Colores';
+
+  @override
+  String get sectionTheme => 'Tema';
+
+  @override
+  String get sectionLayout => 'Diseño';
+
+  @override
+  String get sectionLanguage => 'Idioma';
+
+  @override
+  String get appearanceLanguage => 'Idioma de la aplicación';
+
+  @override
+  String get appearanceLanguageSubtitle => 'Elija su idioma preferido';
+
+  @override
+  String get settingsAppearanceSubtitle => 'Tema, colores, pantalla';
+
+  @override
+  String get settingsDownloadSubtitle =>
+      'Servicio, calidad, formato del nombre del archivo';
+
+  @override
+  String get settingsOptionsSubtitle =>
+      'Alternativa, letras, carátula, actualizaciones';
+
+  @override
+  String get settingsExtensionsSubtitle =>
+      'Administrar proveedores de descarga';
+
+  @override
+  String get settingsLogsSubtitle =>
+      'Ver registros de aplicaciones para depuración';
+
+  @override
+  String get loadingSharedLink => 'Cargando enlace compartido...';
+
+  @override
+  String get pressBackAgainToExit => 'Presione de nuevo para salir';
+
+  @override
+  String get tracksHeader => 'Pistas';
+
+  @override
+  String downloadAllCount(int count) {
+    return 'Descargar Todo ($count)';
+  }
+
+  @override
+  String tracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pistas',
+      one: '1 pista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trackCopyFilePath => 'Copiar ruta de archivo';
+
+  @override
+  String get trackRemoveFromDevice => 'Eliminar del dispositivo';
+
+  @override
+  String get trackLoadLyrics => 'Cargar letras';
+
+  @override
+  String get trackMetadata => 'Metadatos';
+
+  @override
+  String get trackFileInfo => 'Información de archivo';
+
+  @override
+  String get trackLyrics => 'Letras';
+
+  @override
+  String get trackFileNotFound => 'Archivo no encontrado';
+
+  @override
+  String get trackOpenInDeezer => 'Abrir en Deezer';
+
+  @override
+  String get trackOpenInSpotify => 'Abrir en Spotify';
+
+  @override
+  String get trackTrackName => 'Nombre de pista';
+
+  @override
+  String get trackArtist => 'Artista';
+
+  @override
+  String get trackAlbumArtist => 'Artista del álbum';
+
+  @override
+  String get trackAlbum => 'Álbum';
+
+  @override
+  String get trackTrackNumber => 'Número de pista';
+
+  @override
+  String get trackDiscNumber => 'Número de disco';
+
+  @override
+  String get trackDuration => 'Duración';
+
+  @override
+  String get trackAudioQuality => 'Calidad del sonido';
+
+  @override
+  String get trackReleaseDate => 'Fecha de lanzamiento';
+
+  @override
+  String get trackGenre => 'Género';
+
+  @override
+  String get trackLabel => 'Etiqueta';
+
+  @override
+  String get trackCopyright => 'Derechos de autor';
+
+  @override
+  String get trackDownloaded => 'Descargado';
+
+  @override
+  String get trackCopyLyrics => 'Copiar letras';
+
+  @override
+  String get trackLyricsNotAvailable => 'Letras no disponibles para este tema';
+
+  @override
+  String get trackLyricsTimeout =>
+      'Tiempo de espera agotado. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get trackLyricsLoadFailed => 'Error al cargar la letra';
+
+  @override
+  String get trackEmbedLyrics => 'Incrustar Letras';
+
+  @override
+  String get trackLyricsEmbedded => 'Letra incrustada con éxito';
+
+  @override
+  String get trackInstrumental => 'Pista intrumental';
+
+  @override
+  String get trackCopiedToClipboard => 'Copiado al portapapeles';
+
+  @override
+  String get trackDeleteConfirmTitle => '¿Eliminar del dispositivo?';
+
+  @override
+  String get trackDeleteConfirmMessage =>
+      'Esto eliminará permanentemente el archivo descargado y lo eliminará de tu historial.';
+
+  @override
+  String trackCannotOpen(String message) {
+    return 'No se puede abrir: $message';
+  }
+
+  @override
+  String get dateToday => 'Hoy';
+
+  @override
+  String get dateYesterday => 'Ayer';
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'Hace $count días';
+  }
+
+  @override
+  String dateWeeksAgo(int count) {
+    return '$count semanas antes';
+  }
+
+  @override
+  String dateMonthsAgo(int count) {
+    return '$count meses atrás';
+  }
+
+  @override
+  String get concurrentSequential => 'Secuencial';
+
+  @override
+  String get concurrentParallel2 => '2 simultáneamente';
+
+  @override
+  String get concurrentParallel3 => '3 simultáneamente';
+
+  @override
+  String get tapToSeeError => 'Pulse para ver los detalles del error';
+
+  @override
+  String get storeFilterAll => 'Todo';
+
+  @override
+  String get storeFilterMetadata => 'Metadatos';
+
+  @override
+  String get storeFilterDownload => 'Descargar';
+
+  @override
+  String get storeFilterUtility => 'Utilidad';
+
+  @override
+  String get storeFilterLyrics => 'Letras';
+
+  @override
+  String get storeFilterIntegration => 'Integración';
+
+  @override
+  String get storeClearFilters => 'Limpiar filtros';
+
+  @override
+  String get storeNoResults => 'No se encontraron extensiones';
+
+  @override
+  String get extensionProviderPriority => 'Prioridad del proveedor';
+
+  @override
+  String get extensionInstallButton => 'Instalar extensión';
+
+  @override
+  String get extensionDefaultProvider => 'Por defecto (Deezer/Spotify)';
+
+  @override
+  String get extensionDefaultProviderSubtitle => 'Usar búsqueda integrada';
+
+  @override
+  String get extensionAuthor => 'Autor/a';
+
+  @override
+  String get extensionId => 'ID';
+
+  @override
+  String get extensionError => 'Error';
+
+  @override
+  String get extensionCapabilities => 'Recursos';
+
+  @override
+  String get extensionMetadataProvider => 'Proveedor de metadatos';
+
+  @override
+  String get extensionDownloadProvider => 'Proveedor de descargas';
+
+  @override
+  String get extensionLyricsProvider => 'Proveedor de letras';
+
+  @override
+  String get extensionUrlHandler => 'Gestor de URL';
+
+  @override
+  String get extensionQualityOptions => 'Opciones de calidad';
+
+  @override
+  String get extensionPostProcessingHooks => 'Hooks post-procesamiento';
+
+  @override
+  String get extensionPermissions => 'Permisos';
+
+  @override
+  String get extensionSettings => 'Ajustes';
+
+  @override
+  String get extensionRemoveButton => 'Eliminar extensión';
+
+  @override
+  String get extensionUpdated => 'Actualizado';
+
+  @override
+  String get extensionMinAppVersion => 'Versión Mínima de la aplicación';
+
+  @override
+  String get extensionCustomTrackMatching =>
+      'Coincidencia de pista personalizada';
+
+  @override
+  String get extensionPostProcessing => 'Post-Procesamiento';
+
+  @override
+  String extensionHooksAvailable(int count) {
+    return '$count hook(s) disponibles';
+  }
+
+  @override
+  String extensionPatternsCount(int count) {
+    return 'Patrón(es) $count';
+  }
+
+  @override
+  String extensionStrategy(String strategy) {
+    return 'Estrategia: $strategy';
+  }
+
+  @override
+  String get extensionsProviderPrioritySection => 'Prioridad del proveedor';
+
+  @override
+  String get extensionsInstalledSection => 'Extensiones instaladas';
+
+  @override
+  String get extensionsNoExtensions => 'No hay extensiones instaladas';
+
+  @override
+  String get extensionsNoExtensionsSubtitle =>
+      'Instalar archivos .spotiflac-ext para añadir nuevos proveedores';
+
+  @override
+  String get extensionsInstallButton => 'Instalar extensión';
+
+  @override
+  String get extensionsInfoTip =>
+      'Las extensiones pueden añadir nuevos metadatos y proveedores de descargas. Sólo instalar extensiones desde fuentes confiables.';
+
+  @override
+  String get extensionsInstalledSuccess => 'Extensión instalada correctamente';
+
+  @override
+  String get extensionsDownloadPriority => 'Prioridad de descarga';
+
+  @override
+  String get extensionsDownloadPrioritySubtitle =>
+      'Establecer orden de servicio de descarga';
+
+  @override
+  String get extensionsNoDownloadProvider =>
+      'No hay extensiones con proveedor de descargas';
+
+  @override
+  String get extensionsMetadataPriority => 'Prioridad de los metadatos';
+
+  @override
+  String get extensionsMetadataPrioritySubtitle =>
+      'Establecer orden de búsqueda y metadatos';
+
+  @override
+  String get extensionsNoMetadataProvider =>
+      'No hay extensiones con el proveedor de metadatos';
+
+  @override
+  String get extensionsSearchProvider => 'Proveedor de búsqueda';
+
+  @override
+  String get extensionsNoCustomSearch =>
+      'No hay extensiones con búsqueda personalizada';
+
+  @override
+  String get extensionsSearchProviderDescription =>
+      'Elegir qué servicio usar para buscar pistas';
+
+  @override
+  String get extensionsCustomSearch => 'Búsqueda personalizada';
+
+  @override
+  String get extensionsErrorLoading => 'Error al cargar la extensión';
+
+  @override
+  String get qualityFlacLossless => 'FLAC Lossless';
+
+  @override
+  String get qualityFlacLosslessSubtitle => '16-bit / 44.1kHz';
+
+  @override
+  String get qualityHiResFlac => 'Hi-Res FLAC';
+
+  @override
+  String get qualityHiResFlacSubtitle => '24 bits/hasta 96kHz';
+
+  @override
+  String get qualityHiResFlacMax => 'Hi-Res FLAC Max';
+
+  @override
+  String get qualityHiResFlacMaxSubtitle => '24 bits / hasta 192kHz';
+
+  @override
+  String get qualityLossy => 'Con pérdidas';
+
+  @override
+  String get qualityLossyMp3Subtitle => 'MP3 320kbps (convertido desde FLAC)';
+
+  @override
+  String get qualityLossyOpusSubtitle => 'Opus 128kbps (convertido de FLAC)';
+
+  @override
+  String get enableLossyOption => 'Habilitar opción con pérdida';
+
+  @override
+  String get enableLossyOptionSubtitleOn =>
+      'La opción de calidad con pérdida está disponible';
+
+  @override
+  String get enableLossyOptionSubtitleOff =>
+      'Descargas FLAC y luego se convierten en formato con pérdida';
+
+  @override
+  String get lossyFormat => 'Formato con Perdido';
+
+  @override
+  String get lossyFormatDescription =>
+      'Elegir el formato con pérdida para la conversión';
+
+  @override
+  String get lossyFormatMp3Subtitle => '320kbps, mejor compatibilidad';
+
+  @override
+  String get lossyFormatOpusSubtitle => '128kbps, mejor calidad a menor tamaño';
+
+  @override
+  String get qualityNote =>
+      'La calidad real depende de la disponibilidad de la pista del servicio';
+
+  @override
+  String get youtubeQualityNote =>
+      'YouTube provides lossy audio only. Not part of lossless fallback.';
+
+  @override
+  String get downloadAskBeforeDownload => 'Preguntar antes de descargar';
+
+  @override
+  String get downloadDirectory => 'Carpeta de descarga';
+
+  @override
+  String get downloadSeparateSinglesFolder => 'Carpeta separada para pistas';
+
+  @override
+  String get downloadAlbumFolderStructure => 'Estructura de carpeta del álbum';
+
+  @override
+  String get downloadUseAlbumArtistForFolders => 'Use Album Artist for folders';
+
+  @override
+  String get downloadUseAlbumArtistForFoldersAlbumSubtitle =>
+      'Artist folders use Album Artist when available';
+
+  @override
+  String get downloadUseAlbumArtistForFoldersTrackSubtitle =>
+      'Artist folders use Track Artist only';
+
+  @override
+  String get downloadUsePrimaryArtistOnly => 'Primary artist only for folders';
+
+  @override
+  String get downloadUsePrimaryArtistOnlyEnabled =>
+      'Featured artists removed from folder name (e.g. Justin Bieber, Quavo → Justin Bieber)';
+
+  @override
+  String get downloadUsePrimaryArtistOnlyDisabled =>
+      'Full artist string used for folder name';
+
+  @override
+  String get downloadSaveFormat => 'Guardar Formato';
+
+  @override
+  String get downloadSelectService => 'Seleccionar Servicio';
+
+  @override
+  String get downloadSelectQuality => 'Seleccionar Calidad';
+
+  @override
+  String get downloadFrom => 'Descargar Desde';
+
+  @override
+  String get downloadDefaultQualityLabel => 'Calidad por Defecto';
+
+  @override
+  String get downloadBestAvailable => 'La mejor disponible';
+
+  @override
+  String get folderNone => 'Ninguna';
+
+  @override
+  String get folderNoneSubtitle =>
+      'Guardar todos los archivos directamente para descargar la carpeta';
+
+  @override
+  String get folderArtist => 'Artista';
+
+  @override
+  String get folderArtistSubtitle => 'Nombre del Artista/nombre de archivo';
+
+  @override
+  String get folderAlbum => 'Álbum';
+
+  @override
+  String get folderAlbumSubtitle => 'Nombre del álbum/nombre de archivo';
+
+  @override
+  String get folderArtistAlbum => 'Artista/Álbum';
+
+  @override
+  String get folderArtistAlbumSubtitle =>
+      'Nombre del Artista/Nombre del Álbum/Nombre del Archivo';
+
+  @override
+  String get serviceTidal => 'Tidal';
+
+  @override
+  String get serviceQobuz => 'Qobuz';
+
+  @override
+  String get serviceAmazon => 'Amazon';
+
+  @override
+  String get serviceDeezer => 'Deezer';
+
+  @override
+  String get serviceSpotify => 'Spotify';
+
+  @override
+  String get appearanceAmoledDark => 'AMOLED Oscuro';
+
+  @override
+  String get appearanceAmoledDarkSubtitle => 'Fondo negro puro';
+
+  @override
+  String get appearanceChooseAccentColor => 'Elegir color principal';
+
+  @override
+  String get appearanceChooseTheme => 'Modo de tema';
+
+  @override
+  String get queueTitle => 'Descargas en proceso';
+
+  @override
+  String get queueClearAll => 'Eliminar todo';
+
+  @override
+  String get queueClearAllMessage =>
+      '¿Estás seguro de que quieres borrar todas las descargas?';
+
+  @override
+  String get queueExportFailed => 'Exportar';
+
+  @override
+  String get queueExportFailedSuccess =>
+      'Descarga fallida exportada al archivo TXT';
+
+  @override
+  String get queueExportFailedClear => 'Limpieza Fallida';
+
+  @override
+  String get queueExportFailedError => 'Error al exportar descargas';
+
+  @override
+  String get settingsAutoExportFailed => 'Autoexportar descargas fallidas';
+
+  @override
+  String get settingsAutoExportFailedSubtitle =>
+      'Guardar descargas fallidas en el archivo TXT automáticamente';
+
+  @override
+  String get settingsDownloadNetwork => 'Red de descarga';
+
+  @override
+  String get settingsDownloadNetworkAny => 'WiFi + Datos móviles';
+
+  @override
+  String get settingsDownloadNetworkWifiOnly => 'Iniciar solo por Wifi';
+
+  @override
+  String get settingsDownloadNetworkSubtitle =>
+      'Elegir qué red usar para descargas. Cuando se establece en WiFi solamente, las descargas se detendrán en los datos móviles.';
+
+  @override
+  String get queueEmpty => 'No hay descargas en cola';
+
+  @override
+  String get queueEmptySubtitle => 'Añadir pistas desde la pantalla de inicio';
+
+  @override
+  String get queueClearCompleted => 'Limpiar tareas finalizadas';
+
+  @override
+  String get queueDownloadFailed => 'Descarga fallida';
+
+  @override
+  String get queueTrackLabel => 'Pista:';
+
+  @override
+  String get queueArtistLabel => 'Artista:';
+
+  @override
+  String get queueErrorLabel => 'Error:';
+
+  @override
+  String get queueUnknownError => 'Error desconocido';
+
+  @override
+  String get albumFolderArtistAlbum => 'Artista / Álbum';
+
+  @override
+  String get albumFolderArtistAlbumSubtitle =>
+      'Álbumes/Nombre del Artista/Nombre del Álbum/';
+
+  @override
+  String get albumFolderArtistYearAlbum => 'Artista / [Año] Álbum';
+
+  @override
+  String get albumFolderArtistYearAlbumSubtitle =>
+      'Álbumes/Nombre del Artista /[2005] Nombre del Álbum/';
+
+  @override
+  String get albumFolderAlbumOnly => 'Sólo álbum';
+
+  @override
+  String get albumFolderAlbumOnlySubtitle => 'Álbumes/Nombre del Álbum/';
+
+  @override
+  String get albumFolderYearAlbum => 'Álbum [Año]';
+
+  @override
+  String get albumFolderYearAlbumSubtitle => 'Álbumes/[2005] Nombre del Álbum/';
+
+  @override
+  String get albumFolderArtistAlbumSingles => 'Artista / Álbum + Pistas';
+
+  @override
+  String get albumFolderArtistAlbumSinglesSubtitle =>
+      'Artista/Álbum/ y Artista/pistas/';
+
+  @override
+  String get downloadedAlbumDeleteSelected => 'Borrar Seleccionados';
+
+  @override
+  String downloadedAlbumDeleteMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pistas',
+      one: 'pista',
+    );
+    return '¿Eliminar $count $_temp0 del historial?\n\nEsto también eliminará los archivos del almacenamiento.';
+  }
+
+  @override
+  String get downloadedAlbumTracksHeader => 'Pistas';
+
+  @override
+  String downloadedAlbumDownloadedCount(int count) {
+    return '$count descargado';
+  }
+
+  @override
+  String downloadedAlbumSelectedCount(int count) {
+    return '$count seleccionado';
+  }
+
+  @override
+  String get downloadedAlbumAllSelected => 'Todas las pistas seleccionadas';
+
+  @override
+  String get downloadedAlbumTapToSelect => 'Toca las pistas para seleccionar';
+
+  @override
+  String downloadedAlbumDeleteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pistas',
+      one: 'pista',
+    );
+    return '¡Eliminar $count $_temp0';
+  }
+
+  @override
+  String get downloadedAlbumSelectToDelete => 'Seleccionar pistas a eliminar';
+
+  @override
+  String downloadedAlbumDiscHeader(int discNumber) {
+    return 'Disco $discNumber';
+  }
+
+  @override
+  String get utilityFunctions => 'Funciones de utilidad';
+
+  @override
+  String get recentTypeArtist => 'Artista';
+
+  @override
+  String get recentTypeAlbum => 'Álbum';
+
+  @override
+  String get recentTypeSong => 'Canción';
+
+  @override
+  String get recentTypePlaylist => 'Lista de reproducción';
+
+  @override
+  String get recentEmpty => 'No recent items yet';
+
+  @override
+  String get recentShowAllDownloads => 'Show All Downloads';
+
+  @override
+  String recentPlaylistInfo(String name) {
+    return 'Lista de reproducción: $name';
+  }
+
+  @override
+  String errorGeneric(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String get discographyDownload => 'Descargar Discografía';
+
+  @override
+  String get discographyDownloadAll => 'Descargar Todo';
+
+  @override
+  String discographyDownloadAllSubtitle(int count, int albumCount) {
+    return '$count pistas de $albumCount lanzamientos';
+  }
+
+  @override
+  String get discographyAlbumsOnly => 'Sólo álbumes';
+
+  @override
+  String discographyAlbumsOnlySubtitle(int count, int albumCount) {
+    return '$count pistas de $albumCount álbumes';
+  }
+
+  @override
+  String get discographySinglesOnly => 'Solo sencillos & EPs ';
 
   @override
   String discographySinglesOnlySubtitle(int count, int albumCount) {
@@ -2855,7 +6326,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get trackSaveLyricsProgress => 'Saving lyrics...';
 
   @override
-  String get trackReEnrich => 'Re-enrich Metadata';
+  String get trackReEnrich => 'Re-enrich';
 
   @override
   String get trackReEnrichSubtitle =>
@@ -2935,2024 +6406,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trackConvertFailed => 'Conversion failed';
-}
 
-/// The translations for Spanish Castilian, as used in Spain (`es_ES`).
-class AppLocalizationsEsEs extends AppLocalizationsEs {
-  AppLocalizationsEsEs() : super('es_ES');
-
-  @override
-  String get appName => 'SpotiFLAC';
-
-  @override
-  String get appDescription =>
-      'Descargue pistas de Spotify con calidad sin pérdida de Tidal, Qobuz y Amazon Music.';
-
-  @override
-  String get navHome => 'Inicio';
-
-  @override
-  String get navHistory => 'Historial';
-
-  @override
-  String get navSettings => 'Ajustes';
-
-  @override
-  String get navStore => 'Tienda';
-
-  @override
-  String get homeTitle => 'Inicio';
-
-  @override
-  String get homeSearchHint => 'Pegar URL Spotify o buscar...';
-
-  @override
-  String homeSearchHintExtension(String extensionName) {
-    return 'Buscar con $extensionName...';
-  }
-
-  @override
-  String get homeSubtitle => 'Pegar enlace de Spotify o buscar por nombre';
-
-  @override
-  String get homeSupports =>
-      'Soportes: Pista, Álbum, Lista de reproducción, URLs de Artistas';
-
-  @override
-  String get homeRecent => 'Recientes';
-
-  @override
-  String get historyTitle => 'Historial';
-
-  @override
-  String historyDownloading(int count) {
-    return 'Descargando ($count)';
-  }
-
-  @override
-  String get historyDownloaded => 'Descargado';
-
-  @override
-  String get historyFilterAll => 'Todo';
-
-  @override
-  String get historyFilterAlbums => 'Álbumes';
-
-  @override
-  String get historyFilterSingles => 'Pistas';
-
-  @override
-  String historyTracksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pistas',
-      one: '1 pista',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String historyAlbumsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count álbumes',
-      one: '1 álbum',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get historyNoDownloads => 'No hay historial de descargas';
-
-  @override
-  String get historyNoDownloadsSubtitle =>
-      'Las pistas descargadas aparecerán aquí';
-
-  @override
-  String get historyNoAlbums => 'No hay descargas de álbum';
-
-  @override
-  String get historyNoAlbumsSubtitle =>
-      'Descargar múltiples pistas de un álbum para verlas aquí';
-
-  @override
-  String get historyNoSingles => 'No hay descargas';
-
-  @override
-  String get historyNoSinglesSubtitle =>
-      'Las descargas de una sola pista aparecerán aquí';
-
-  @override
-  String get settingsTitle => 'Ajustes';
-
-  @override
-  String get settingsDownload => 'Descargar';
-
-  @override
-  String get settingsAppearance => 'Apariencia';
-
-  @override
-  String get settingsOptions => 'Opciones';
-
-  @override
-  String get settingsExtensions => 'Extensiones';
-
-  @override
-  String get settingsAbout => 'Acerca de';
-
-  @override
-  String get downloadTitle => 'Descargar';
-
-  @override
-  String get downloadLocation => 'Ubicación de descarga';
-
-  @override
-  String get downloadLocationSubtitle => 'Elija dónde guardar los archivos';
-
-  @override
-  String get downloadLocationDefault => 'Ubicación predeterminada';
-
-  @override
-  String get downloadDefaultService => 'Servicio por defecto';
-
-  @override
-  String get downloadDefaultServiceSubtitle => 'Servicio usado para descargas';
-
-  @override
-  String get downloadDefaultQuality => 'Calidad por defecto';
-
-  @override
-  String get downloadAskQuality => 'Preguntar calidad antes de descargar';
-
-  @override
-  String get downloadAskQualitySubtitle =>
-      'Mostrar selector de calidad para cada descarga';
-
-  @override
-  String get downloadFilenameFormat => 'Formato del nombre del archivo';
-
-  @override
-  String get downloadFolderOrganization => 'Organización de carpetas';
-
-  @override
-  String get downloadSeparateSingles => 'Separar Pistas';
-
-  @override
-  String get downloadSeparateSinglesSubtitle =>
-      'Colocar pistas individuales en una carpeta separada';
-
-  @override
-  String get qualityBest => 'Mejor disponible';
-
-  @override
-  String get qualityFlac => 'FLAC';
-
-  @override
-  String get quality320 => '320 kbps';
-
-  @override
-  String get quality128 => '128 kbps';
-
-  @override
-  String get appearanceTitle => 'Apariencia';
-
-  @override
-  String get appearanceTheme => 'Tema';
-
-  @override
-  String get appearanceThemeSystem => 'Sistema';
-
-  @override
-  String get appearanceThemeLight => 'Claro';
-
-  @override
-  String get appearanceThemeDark => 'Oscuro';
-
-  @override
-  String get appearanceDynamicColor => 'Color dinámico';
-
-  @override
-  String get appearanceDynamicColorSubtitle =>
-      'Usar colores de tu fondo de pantalla';
-
-  @override
-  String get appearanceAccentColor => 'Color Secundario';
-
-  @override
-  String get appearanceHistoryView => 'Vista de Historial';
-
-  @override
-  String get appearanceHistoryViewList => 'Lista';
-
-  @override
-  String get appearanceHistoryViewGrid => 'Cuadrícula';
-
-  @override
-  String get optionsTitle => 'Opciones';
-
-  @override
-  String get optionsSearchSource => 'Buscar Fuente';
-
-  @override
-  String get optionsPrimaryProvider => 'Proveedor Principal';
-
-  @override
-  String get optionsPrimaryProviderSubtitle =>
-      'Servicio usado al buscar por nombre de la pista.';
-
-  @override
-  String optionsUsingExtension(String extensionName) {
-    return 'Usando la extensión: $extensionName';
-  }
-
-  @override
-  String get optionsSwitchBack =>
-      'Toque Deezer o Spotify para volver desde la extensión';
-
-  @override
-  String get optionsAutoFallback => 'Alternativa automática';
-
-  @override
-  String get optionsAutoFallbackSubtitle =>
-      'Pruebe otros servicios si falla la descarga';
-
-  @override
-  String get optionsUseExtensionProviders => 'Usar proveedores de extensiones';
-
-  @override
-  String get optionsUseExtensionProvidersOn =>
-      'Las extensiones serán probadas primero';
-
-  @override
-  String get optionsUseExtensionProvidersOff =>
-      'Utilizando sólo proveedores integrados';
-
-  @override
-  String get optionsEmbedLyrics => 'Incrustar Letras';
-
-  @override
-  String get optionsEmbedLyricsSubtitle =>
-      'Insertar letras sincronizadas en archivos FLAC';
-
-  @override
-  String get optionsMaxQualityCover => 'Carátula de calidad máxima';
-
-  @override
-  String get optionsMaxQualityCoverSubtitle =>
-      'Descargar carátula de resolución máxima';
-
-  @override
-  String get optionsConcurrentDownloads => 'Descargas Simultáneas';
-
-  @override
-  String get optionsConcurrentSequential => 'Secuencial (1 a la vez)';
-
-  @override
-  String optionsConcurrentParallel(int count) {
-    return '$count descargas paralelas';
-  }
-
-  @override
-  String get optionsConcurrentWarning =>
-      'Las descargas paralelas pueden activar la limitación de velocidad';
-
-  @override
-  String get optionsExtensionStore => 'Tienda de extensiones';
-
-  @override
-  String get optionsExtensionStoreSubtitle =>
-      'Mostrar pestaña de tienda en la navegación';
-
-  @override
-  String get optionsCheckUpdates => 'Comprobar actualizaciones';
-
-  @override
-  String get optionsCheckUpdatesSubtitle =>
-      'Notificar cuando una nueva versión esté disponible';
-
-  @override
-  String get optionsUpdateChannel => 'Tipo de actualizaciones';
-
-  @override
-  String get optionsUpdateChannelStable => 'Sólo versiones estables';
-
-  @override
-  String get optionsUpdateChannelPreview => 'Versión preliminar';
-
-  @override
-  String get optionsUpdateChannelWarning =>
-      'La Versión preliminar puede contener errores o características incompletas';
-
-  @override
-  String get optionsClearHistory => 'Borrar el historial de descargas';
-
-  @override
-  String get optionsClearHistorySubtitle =>
-      'Eliminar todas las pistas descargadas del historial';
-
-  @override
-  String get optionsDetailedLogging => 'Registro detallado';
-
-  @override
-  String get optionsDetailedLoggingOn =>
-      'Registros detallados están siendo registrados';
-
-  @override
-  String get optionsDetailedLoggingOff => 'Habilitar para informes de errores';
-
-  @override
-  String get optionsSpotifyCredentials => 'Credenciales de Spotify';
-
-  @override
-  String optionsSpotifyCredentialsConfigured(String clientId) {
-    return 'ID de cliente: $clientId...';
-  }
-
-  @override
-  String get optionsSpotifyCredentialsRequired =>
-      'Requerido - toque para configurar';
-
-  @override
-  String get optionsSpotifyWarning =>
-      'Spotify requiere tus propias credenciales API. Obténgalas gratis de developer.spotify.com';
-
-  @override
-  String get extensionsTitle => 'Extensiones';
-
-  @override
-  String get extensionsInstalled => 'Extensiones instaladas';
-
-  @override
-  String get extensionsNone => 'No hay extensiones instaladas';
-
-  @override
-  String get extensionsNoneSubtitle =>
-      'Instalar extensiones desde la pestaña Tienda';
-
-  @override
-  String get extensionsEnabled => 'Habilitado';
-
-  @override
-  String get extensionsDisabled => 'Deshabilitado';
-
-  @override
-  String extensionsVersion(String version) {
-    return 'Versión $version';
-  }
-
-  @override
-  String extensionsAuthor(String author) {
-    return 'por $author';
-  }
-
-  @override
-  String get extensionsUninstall => 'Desinstalar';
-
-  @override
-  String get extensionsSetAsSearch => 'Establecer como proveedor de búsqueda';
-
-  @override
-  String get storeTitle => 'Tienda de extensiones';
-
-  @override
-  String get storeSearch => 'Buscar extensiones...';
-
-  @override
-  String get storeInstall => 'Instalar';
-
-  @override
-  String get storeInstalled => 'Instalada';
-
-  @override
-  String get storeUpdate => 'Actualizar';
-
-  @override
-  String get aboutTitle => 'Acerca de';
-
-  @override
-  String get aboutContributors => 'Colaboradores';
-
-  @override
-  String get aboutMobileDeveloper => 'Desarrollador de versiones móviles';
-
-  @override
-  String get aboutOriginalCreator => 'Creador original de SpotiFLAC';
-
-  @override
-  String get aboutLogoArtist =>
-      '¡El talentoso artista que creó nuestro hermoso logo!';
-
-  @override
-  String get aboutSpecialThanks => 'Agradecimientos especiales';
-
-  @override
-  String get aboutLinks => 'Enlaces';
-
-  @override
-  String get aboutMobileSource => 'Código fuente móvil';
-
-  @override
-  String get aboutPCSource => 'Código fuente de PC';
-
-  @override
-  String get aboutReportIssue => 'Reportar un problema';
-
-  @override
-  String get aboutReportIssueSubtitle =>
-      'Reporta cualquier problema que encuentres';
-
-  @override
-  String get aboutFeatureRequest => 'Sugerir una función';
-
-  @override
-  String get aboutFeatureRequestSubtitle =>
-      'Sugerir nuevas funciones para la aplicación';
-
-  @override
-  String get aboutSupport => 'Soporte';
-
-  @override
-  String get aboutApp => 'Aplicación';
-
-  @override
-  String get aboutVersion => 'Versión';
-
-  @override
-  String get aboutBinimumDesc =>
-      'El creador de la API QQDL & Hi-Fi. ¡Sin esta API, las descargas de Tidal no existiría!';
-
-  @override
-  String get aboutSachinsenalDesc =>
-      'El creador original del proyecto Hi-Fi. ¡La base de la integración de Tidal!';
-
-  @override
-  String get aboutDoubleDouble => 'DoubleDouble';
-
-  @override
-  String get aboutDoubleDoubleDesc =>
-      'API increible para descargas de Amazon Music. ¡Gracias por hacerla gratis!';
-
-  @override
-  String get aboutDabMusic => 'Música DAB';
-
-  @override
-  String get aboutDabMusicDesc =>
-      'La mejor API de streaming de Qobuz. ¡Las descargas de Hi-Res no serían posibles sin esto!';
-
-  @override
-  String get aboutAppDescription =>
-      'Descarga pistas de Spotify con calidad sin pérdida de Tidal, Qobuz y Amazon Music.';
-
-  @override
-  String get albumTitle => 'Álbum';
-
-  @override
-  String albumTracks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pistas',
-      one: '1 pista',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get albumDownloadAll => 'Descargar Todo';
-
-  @override
-  String get albumDownloadRemaining => 'Descargas Restantes';
-
-  @override
-  String get playlistTitle => 'Lista de reproducción';
-
-  @override
-  String get artistTitle => 'Artista';
-
-  @override
-  String get artistAlbums => 'Álbumes';
-
-  @override
-  String get artistSingles => 'Pistas y EPs';
-
-  @override
-  String get artistCompilations => 'Compilaciones';
-
-  @override
-  String artistReleases(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lanzamientos',
-      one: '1 lanzamiento',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get artistPopular => 'Populares';
-
-  @override
-  String artistMonthlyListeners(String count) {
-    return '$count oyentes mensuales';
-  }
-
-  @override
-  String get trackMetadataTitle => 'Información de pista';
-
-  @override
-  String get trackMetadataArtist => 'Artista';
-
-  @override
-  String get trackMetadataAlbum => 'Álbum';
-
-  @override
-  String get trackMetadataDuration => 'Duración';
-
-  @override
-  String get trackMetadataQuality => 'Calidad';
-
-  @override
-  String get trackMetadataPath => 'Ruta del archivo';
-
-  @override
-  String get trackMetadataDownloadedAt => 'Descargado';
-
-  @override
-  String get trackMetadataService => 'Servicio';
-
-  @override
-  String get trackMetadataPlay => 'Reproducir';
-
-  @override
-  String get trackMetadataShare => 'Compartir';
-
-  @override
-  String get trackMetadataDelete => 'Eliminar';
-
-  @override
-  String get trackMetadataRedownload => 'Volver a descargar';
-
-  @override
-  String get trackMetadataOpenFolder => 'Abrir carpeta';
-
-  @override
-  String get setupTitle => 'Bienvenido a SpotiFLAC';
-
-  @override
-  String get setupSubtitle => 'Comencemos';
-
-  @override
-  String get setupStoragePermission => 'Permiso de almacenamiento';
-
-  @override
-  String get setupStoragePermissionSubtitle =>
-      'Necesario para guardar los archivos descargados';
-
-  @override
-  String get setupStoragePermissionGranted => 'Permiso aprobado';
-
-  @override
-  String get setupStoragePermissionDenied => 'Permiso denegado';
-
-  @override
-  String get setupGrantPermission => 'Conceder permiso';
-
-  @override
-  String get setupDownloadLocation => 'Ubicación de descarga';
-
-  @override
-  String get setupChooseFolder => 'Seleccionar Carpeta';
-
-  @override
-  String get setupContinue => 'Continuar';
-
-  @override
-  String get setupSkip => 'Omitir por ahora';
-
-  @override
-  String get setupStorageAccessRequired => 'Acceso al almacenamiento requerido';
-
-  @override
-  String get setupStorageAccessMessage =>
-      'SpotiFLAC necesita permiso de \"Todos los archivos de acceso\" para guardar los archivos de música en la carpeta elegida.';
-
-  @override
-  String get setupStorageAccessMessageAndroid11 =>
-      'Android 11+ requiere permiso \"Todos los archivos de acceso\" para guardar los archivos en la carpeta de descargas elegida.';
-
-  @override
-  String get setupOpenSettings => 'Abrir ajustes';
-
-  @override
-  String get setupPermissionDeniedMessage =>
-      'Permiso denegado. Por favor, conceda todos los permisos para continuar.';
-
-  @override
-  String setupPermissionRequired(String permissionType) {
-    return 'Permiso de $permissionType requerido';
-  }
-
-  @override
-  String setupPermissionRequiredMessage(String permissionType) {
-    return 'Se requiere un permiso $permissionType para la mejor experiencia. Puedes cambiar esto más tarde en ajustes.';
-  }
-
-  @override
-  String get setupSelectDownloadFolder => 'Seleccionar carpeta de descarga';
-
-  @override
-  String get setupUseDefaultFolder => '¿Usar carpeta por defecto?';
-
-  @override
-  String get setupNoFolderSelected =>
-      'No se ha seleccionado ninguna carpeta. ¿Desea utilizar la carpeta por defecto?';
-
-  @override
-  String get setupUseDefault => 'Usar por defecto';
-
-  @override
-  String get setupDownloadLocationTitle => 'Ubicación de descarga';
-
-  @override
-  String get setupDownloadLocationIosMessage =>
-      'En iOS, las descargas se guardan en la carpeta de documentos de la aplicación. Puede acceder a ellas desde la aplicación Archivos.';
-
-  @override
-  String get setupAppDocumentsFolder => 'Carpeta de documentos de App';
-
-  @override
-  String get setupAppDocumentsFolderSubtitle =>
-      'Recomendado - accesible desde la aplicación Archivos';
-
-  @override
-  String get setupChooseFromFiles => 'Elegir de archivos';
-
-  @override
-  String get setupChooseFromFilesSubtitle =>
-      'Seleccione iCloud u otra ubicación';
-
-  @override
-  String get setupIosEmptyFolderWarning =>
-      'Limitación de iOS: No se pueden seleccionar carpetas vacías. Elige una carpeta con al menos un archivo.';
-
-  @override
-  String get setupDownloadInFlac => 'Descargar pistas de Spotify en FLAC';
-
-  @override
-  String get setupStepStorage => 'Almacenamiento';
-
-  @override
-  String get setupStepNotification => 'Notificación';
-
-  @override
-  String get setupStepFolder => 'Carpeta';
-
-  @override
-  String get setupStepSpotify => 'Spotify';
-
-  @override
-  String get setupStepPermission => 'Permiso';
-
-  @override
-  String get setupStorageGranted => '¡Permiso de almacenamiento concedido!';
-
-  @override
-  String get setupStorageRequired => 'Permiso de almacenamiento requerido';
-
-  @override
-  String get setupStorageDescription =>
-      'SpotiFLAC necesita permiso de almacenamiento para guardar sus archivos de música descargados.';
-
-  @override
-  String get setupNotificationGranted =>
-      '¡Acceso a las notificaciones permitido!';
-
-  @override
-  String get setupNotificationEnable => 'Activar notificaciones';
-
-  @override
-  String get setupNotificationDescription =>
-      'Recibe notificaciones cuando las descargas completen o requieran atención.';
-
-  @override
-  String get setupFolderSelected => '¡Carpeta de descarga seleccionada!';
-
-  @override
-  String get setupFolderChoose => 'Cambiar carpeta de descargas';
-
-  @override
-  String get setupFolderDescription =>
-      'Seleccione una carpeta donde se guardará la música descargada.';
-
-  @override
-  String get setupChangeFolder => 'Cambiar carpeta';
-
-  @override
-  String get setupSelectFolder => 'Seleccionar Carpeta';
-
-  @override
-  String get setupSpotifyApiOptional => 'API de Spotify (opcional)';
-
-  @override
-  String get setupSpotifyApiDescription =>
-      'Añade tus credenciales de la API de Spotify para mejores resultados de búsqueda y acceso al contenido exclusivo de Spotify.';
-
-  @override
-  String get setupUseSpotifyApi => 'Usar API de Spotify';
-
-  @override
-  String get setupEnterCredentialsBelow =>
-      'Ingresa tus credenciales a continuación';
-
-  @override
-  String get setupUsingDeezer => 'Usando Deezer (no se necesita cuenta)';
-
-  @override
-  String get setupEnterClientId => 'Introduzca el ID de cliente de Spotify';
-
-  @override
-  String get setupEnterClientSecret => 'Ingresa el Client Secret de Spotify';
-
-  @override
-  String get setupGetFreeCredentials =>
-      'Obtén tus credenciales gratuitas de la API desde el Spotify Developer Dashboard.';
-
-  @override
-  String get setupEnableNotifications => 'Activar notificaciones';
-
-  @override
-  String get setupProceedToNextStep =>
-      'Ahora puedes continuar con el siguiente paso.';
-
-  @override
-  String get setupNotificationProgressDescription =>
-      'Recibirás notificaciones de progreso de descargas.';
-
-  @override
-  String get setupNotificationBackgroundDescription =>
-      'Recibe notificaciones sobre el progreso de la descarga y la finalización. Esto te ayuda a rastrear las descargas cuando la aplicación está en segundo plano.';
-
-  @override
-  String get setupSkipForNow => 'Omitir por ahora';
-
-  @override
-  String get setupBack => 'Atrás';
-
-  @override
-  String get setupNext => 'Siguiente';
-
-  @override
-  String get setupGetStarted => 'Empezar';
-
-  @override
-  String get setupSkipAndStart => 'Saltar y empezar';
-
-  @override
-  String get setupAllowAccessToManageFiles =>
-      'Por favor, activa \"Permitir el acceso para gestionar todos los archivos\" en la siguiente pantalla.';
-
-  @override
-  String get setupGetCredentialsFromSpotify =>
-      'Obtener credenciales de developer.spotify.com';
-
-  @override
-  String get dialogCancel => 'Cancelar';
-
-  @override
-  String get dialogOk => 'Aceptar';
-
-  @override
-  String get dialogSave => 'Guardar';
-
-  @override
-  String get dialogDelete => 'Eliminar';
-
-  @override
-  String get dialogRetry => 'Volver a intentar';
-
-  @override
-  String get dialogClose => 'Cerrar';
-
-  @override
-  String get dialogYes => 'Sí';
-
-  @override
-  String get dialogNo => 'No';
-
-  @override
-  String get dialogClear => 'Borrar';
-
-  @override
-  String get dialogConfirm => 'Confirmar';
-
-  @override
-  String get dialogDone => 'Hecho';
-
-  @override
-  String get dialogImport => 'Importar';
-
-  @override
-  String get dialogDiscard => 'Descartar';
-
-  @override
-  String get dialogRemove => 'Eliminar';
-
-  @override
-  String get dialogUninstall => 'Desinstalar';
-
-  @override
-  String get dialogDiscardChanges => '¿Descartar cambios?';
-
-  @override
-  String get dialogUnsavedChanges =>
-      'Tienes cambios sin guardar. ¿Quieres descartarlos?';
-
-  @override
-  String get dialogDownloadFailed => 'Descarga fallida';
-
-  @override
-  String get dialogTrackLabel => 'Pista:';
-
-  @override
-  String get dialogArtistLabel => 'Artista:';
-
-  @override
-  String get dialogErrorLabel => 'Error:';
-
-  @override
-  String get dialogClearAll => 'Eliminar todo';
-
-  @override
-  String get dialogClearAllDownloads =>
-      '¿Estás seguro de que quieres borrar todas las descargas?';
-
-  @override
-  String get dialogRemoveFromDevice => '¿Eliminar del dispositivo?';
-
-  @override
-  String get dialogRemoveExtension => 'Eliminar extensión';
-
-  @override
-  String get dialogRemoveExtensionMessage =>
-      '¿Estás seguro de que quieres eliminar esta extensión? Esto no se puede deshacer.';
-
-  @override
-  String get dialogUninstallExtension => '¿Desinstalar extensión?';
-
-  @override
-  String dialogUninstallExtensionMessage(String extensionName) {
-    return '¿Estás seguro de que quieres eliminar $extensionName?';
-  }
-
-  @override
-  String get dialogClearHistoryTitle => 'Borrar historial';
-
-  @override
-  String get dialogClearHistoryMessage =>
-      '¿Estás seguro de que quieres borrar todo el historial de descargas? Esta acción no se puede deshacer.';
-
-  @override
-  String get dialogDeleteSelectedTitle => 'Borrar Seleccionados';
-
-  @override
-  String dialogDeleteSelectedMessage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'pistas',
-      one: 'pista',
-    );
-    return '¿Eliminar $count $_temp0 del historial?\n\nEsto también eliminará los archivos del almacenamiento.';
-  }
-
-  @override
-  String get dialogImportPlaylistTitle => 'Importar lista de reproducción';
-
-  @override
-  String dialogImportPlaylistMessage(int count) {
-    return 'Se han encontrado pistas $count en CSV. ¿Añadirlas para descargar la cola?';
-  }
-
-  @override
-  String snackbarAddedToQueue(String trackName) {
-    return 'Añadido \"$trackName\" a la cola';
-  }
-
-  @override
-  String snackbarAddedTracksToQueue(int count) {
-    return 'Añadidas pistas $count a la cola';
-  }
-
-  @override
-  String snackbarAlreadyDownloaded(String trackName) {
-    return '\"$trackName\" ya descargado';
-  }
-
-  @override
-  String get snackbarHistoryCleared => 'Historial borrado';
-
-  @override
-  String get snackbarCredentialsSaved => 'Credenciales guardadas';
-
-  @override
-  String get snackbarCredentialsCleared => 'Credenciales borradas';
-
-  @override
-  String snackbarDeletedTracks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'pistas',
-      one: 'pista',
-    );
-    return 'Eliminado $count $_temp0';
-  }
-
-  @override
-  String snackbarCannotOpenFile(String error) {
-    return 'No se puede abrir el archivo: $error';
-  }
-
-  @override
-  String get snackbarFillAllFields => 'Por favor, completa todos los campos';
-
-  @override
-  String get snackbarViewQueue => 'Ver cola';
-
-  @override
-  String snackbarFailedToLoad(String error) {
-    return 'Error al cargar: $error';
-  }
-
-  @override
-  String snackbarUrlCopied(String platform) {
-    return 'URL $platform copiada al portapapeles';
-  }
-
-  @override
-  String get snackbarFileNotFound => 'Archivo no encontrado';
-
-  @override
-  String get snackbarSelectExtFile =>
-      'Por favor, seleccione un archivo .spotiflac-ext';
-
-  @override
-  String get snackbarProviderPrioritySaved => 'Prioridad de proveedor guardada';
-
-  @override
-  String get snackbarMetadataProviderSaved =>
-      'Prioridad de proveedor de metadatos guardada';
-
-  @override
-  String snackbarExtensionInstalled(String extensionName) {
-    return '$extensionName instalado.';
-  }
-
-  @override
-  String snackbarExtensionUpdated(String extensionName) {
-    return '$extensionName actualizada.';
-  }
-
-  @override
-  String get snackbarFailedToInstall => 'Fallo al instalar la extensión';
-
-  @override
-  String get snackbarFailedToUpdate => 'Error al actualizar la extensión';
-
-  @override
-  String get errorRateLimited => 'Límite Excedido';
-
-  @override
-  String get errorRateLimitedMessage =>
-      'Demasiadas solicitudes. Por favor, espere un momento antes de buscar de nuevo.';
-
-  @override
-  String errorFailedToLoad(String item) {
-    return 'Error al cargar $item';
-  }
-
-  @override
-  String get errorNoTracksFound => 'No se encontraron pistas';
-
-  @override
-  String errorMissingExtensionSource(String item) {
-    return 'No se puede cargar $item: falta una fuente de extensión';
-  }
-
-  @override
-  String get statusQueued => 'En cola';
-
-  @override
-  String get statusDownloading => 'Descargando';
-
-  @override
-  String get statusFinalizing => 'Finalizando';
-
-  @override
-  String get statusCompleted => 'Completado';
-
-  @override
-  String get statusFailed => 'Error';
-
-  @override
-  String get statusSkipped => 'Omitido';
-
-  @override
-  String get statusPaused => 'Pausado';
-
-  @override
-  String get actionPause => 'Pausar';
-
-  @override
-  String get actionResume => 'Reanudar';
-
-  @override
-  String get actionCancel => 'Cancelar';
-
-  @override
-  String get actionStop => 'Detener';
-
-  @override
-  String get actionSelect => 'Seleccionar';
-
-  @override
-  String get actionSelectAll => 'Seleccionar Todo';
-
-  @override
-  String get actionDeselect => 'Deseleccionar';
-
-  @override
-  String get actionPaste => 'Pegar';
-
-  @override
-  String get actionImportCsv => 'Importar CSV';
-
-  @override
-  String get actionRemoveCredentials => 'Eliminar credenciales';
-
-  @override
-  String get actionSaveCredentials => 'Guardar credenciales';
-
-  @override
-  String selectionSelected(int count) {
-    return '$count seleccionado';
-  }
-
-  @override
-  String get selectionAllSelected => 'Todas las pistas seleccionadas';
-
-  @override
-  String get selectionTapToSelect => 'Toca las pistas para seleccionar';
-
-  @override
-  String selectionDeleteTracks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'pistas',
-      one: 'pista',
-    );
-    return '¡Eliminar $count $_temp0';
-  }
-
-  @override
-  String get selectionSelectToDelete => 'Seleccionar pistas a eliminar';
-
-  @override
-  String progressFetchingMetadata(int current, int total) {
-    return 'Obteniendo metadatos... $current/$total';
-  }
-
-  @override
-  String get progressReadingCsv => 'Leyendo CSV...';
-
-  @override
-  String get searchSongs => 'Canciones';
-
-  @override
-  String get searchArtists => 'Artistas';
-
-  @override
-  String get searchAlbums => 'Álbumes';
-
-  @override
-  String get searchPlaylists => 'Listas de reproducción';
-
-  @override
-  String get tooltipPlay => 'Reproducir';
-
-  @override
-  String get tooltipCancel => 'Cancelar';
-
-  @override
-  String get tooltipStop => 'Detener';
-
-  @override
-  String get tooltipRetry => 'Volver a intentar';
-
-  @override
-  String get tooltipRemove => 'Eliminar';
-
-  @override
-  String get tooltipClear => 'Borrar';
-
-  @override
-  String get tooltipPaste => 'Pegar';
-
-  @override
-  String get filenameFormat => 'Formato del nombre del archivo';
-
-  @override
-  String filenameFormatPreview(String preview) {
-    return 'Vista previa: $preview';
-  }
-
-  @override
-  String get filenameAvailablePlaceholders => 'Marcadores disponibles:';
-
-  @override
-  String filenameHint(Object artist, Object title) {
-    return '$artist - $title';
-  }
-
-  @override
-  String get folderOrganization => 'Organización de carpetas';
-
-  @override
-  String get folderOrganizationNone => 'Ninguna organización';
-
-  @override
-  String get folderOrganizationByArtist => 'Por Artista';
-
-  @override
-  String get folderOrganizationByAlbum => 'Por Álbum';
-
-  @override
-  String get folderOrganizationByArtistAlbum => 'Artista/Álbum';
-
-  @override
-  String get folderOrganizationDescription =>
-      'Organizar los archivos descargados en carpetas';
-
-  @override
-  String get folderOrganizationNoneSubtitle =>
-      'Todos los archivos de la carpeta de descargas';
-
-  @override
-  String get folderOrganizationByArtistSubtitle =>
-      'Carpeta separada para cada artista';
-
-  @override
-  String get folderOrganizationByAlbumSubtitle =>
-      'Carpeta separada para cada artista';
-
-  @override
-  String get folderOrganizationByArtistAlbumSubtitle =>
-      'Carpetas organizadas por artista y álbum';
-
-  @override
-  String get updateAvailable => 'Actualización Disponible';
-
-  @override
-  String updateNewVersion(String version) {
-    return 'Versión $version está disponible';
-  }
-
-  @override
-  String get updateDownload => 'Descargar';
-
-  @override
-  String get updateLater => 'Más tarde';
-
-  @override
-  String get updateChangelog => 'Historial de cambios';
-
-  @override
-  String get updateStartingDownload => 'Iniciando descarga...';
-
-  @override
-  String get updateDownloadFailed => 'Descarga fallida';
-
-  @override
-  String get updateFailedMessage => 'Error al descargar la actualización';
-
-  @override
-  String get updateNewVersionReady => 'Una nueva versión está lista';
-
-  @override
-  String get updateCurrent => 'Actual';
-
-  @override
-  String get updateNew => 'Nuevo';
-
-  @override
-  String get updateDownloading => 'Descargando...';
-
-  @override
-  String get updateWhatsNew => 'Novedades';
-
-  @override
-  String get updateDownloadInstall => 'Descargar & Instalar';
-
-  @override
-  String get updateDontRemind => 'No recordar';
-
-  @override
-  String get providerPriority => 'Prioridad del proveedor';
-
-  @override
-  String get providerPrioritySubtitle =>
-      'Arrastre para reordenar los proveedores de descarga';
-
-  @override
-  String get providerPriorityTitle => 'Prioridad del proveedor';
-
-  @override
-  String get providerPriorityDescription =>
-      'Arrastra para reordenar los proveedores de descarga. La aplicación intentará usar los proveedores de arriba hacia abajo al descargar las pistas.';
-
-  @override
-  String get providerPriorityInfo =>
-      'Si una pista no está disponible en el primer proveedor, la aplicación intentará automáticamente el siguiente.';
-
-  @override
-  String get providerBuiltIn => 'Integrado';
-
-  @override
-  String get providerExtension => 'Extensión';
-
-  @override
-  String get metadataProviderPriority => 'Prioridad del proveedor de metadatos';
-
-  @override
-  String get metadataProviderPrioritySubtitle =>
-      'Orden usado al recuperar metadatos de la pista';
-
-  @override
-  String get metadataProviderPriorityTitle => 'Prioridad de los metadatos';
-
-  @override
-  String get metadataProviderPriorityDescription =>
-      'Arrastra para reordenar los proveedores de metadatos. La aplicación probará los proveedores de arriba hacia abajo al buscar pistas y obtener los metadatos.';
-
-  @override
-  String get metadataProviderPriorityInfo =>
-      'Deezer no tiene límites de tasa y se recomienda como principal. Spotify puede valorar el límite después de muchas solicitudes.';
-
-  @override
-  String get metadataNoRateLimits => 'Sin límites de tasa';
-
-  @override
-  String get metadataMayRateLimit => 'Sin límites de tasa';
-
-  @override
-  String get logTitle => 'Registros';
-
-  @override
-  String get logCopy => 'Copiar Registros';
-
-  @override
-  String get logClear => 'Limpiar registros';
-
-  @override
-  String get logShare => 'Compartir Registros';
-
-  @override
-  String get logEmpty => 'No hay registros aún';
-
-  @override
-  String get logCopied => 'Registros copiados al portapapeles';
-
-  @override
-  String get logSearchHint => 'Buscar registros...';
-
-  @override
-  String get logFilterLevel => 'Nivel';
-
-  @override
-  String get logFilterSection => 'Filtrar';
-
-  @override
-  String get logShareLogs => 'Compartir registros';
-
-  @override
-  String get logClearLogs => 'Borrar registros';
-
-  @override
-  String get logClearLogsTitle => 'Limpiar registros';
-
-  @override
-  String get logClearLogsMessage =>
-      '¿Estás seguro que deseas limpiar todos los registros?';
-
-  @override
-  String get logIspBlocking => 'BLOQUEO POR EL ISP DETECTADO';
-
-  @override
-  String get logRateLimited => 'TASA LIMITADA';
-
-  @override
-  String get logNetworkError => 'ERROR DE RED';
-
-  @override
-  String get logTrackNotFound => 'PISTA NO ENCONTRADA';
-
-  @override
-  String get logFilterBySeverity => 'Filtrar los registros por gravedad';
-
-  @override
-  String get logNoLogsYet => 'No hay registros aún';
-
-  @override
-  String get logNoLogsYetSubtitle =>
-      'Los registros aparecerán aquí mientras usas la aplicación';
-
-  @override
-  String get logIssueSummary => 'Resumen de Incidencias';
-
-  @override
-  String get logIspBlockingDescription =>
-      'Tu ISP puede estar bloqueando el acceso a los servicios de descarga';
-
-  @override
-  String get logIspBlockingSuggestion =>
-      'Intente usar una VPN o cambie el DNS a 1.1.1.1 o 8.8.8.8';
-
-  @override
-  String get logRateLimitedDescription => 'Demasiadas solicitudes al servicio';
-
-  @override
-  String get logRateLimitedSuggestion =>
-      'Espere unos minutos antes de volver a intentarlo';
-
-  @override
-  String get logNetworkErrorDescription => 'Problemas de conexión detectados';
-
-  @override
-  String get logNetworkErrorSuggestion => 'Comprueba tu conexión a internet';
-
-  @override
-  String get logTrackNotFoundDescription =>
-      'No se pudieron encontrar algunas pistas en los servicios de descarga';
-
-  @override
-  String get logTrackNotFoundSuggestion =>
-      'La pista puede no estar disponible en calidad sin pérdida';
-
-  @override
-  String logTotalErrors(int count) {
-    return 'Total de errores: $count';
-  }
-
-  @override
-  String logAffected(String domains) {
-    return 'Afectado: $domains';
-  }
-
-  @override
-  String logEntriesFiltered(int count) {
-    return 'Entradas ($count filtradas)';
-  }
-
-  @override
-  String logEntries(int count) {
-    return 'Entradas ($count)';
-  }
-
-  @override
-  String get credentialsTitle => 'Credenciales de Spotify';
-
-  @override
-  String get credentialsDescription =>
-      'Introduzca su ID de cliente y secreto para utilizar su propia cuota de aplicación de Spotify.';
-
-  @override
-  String get credentialsClientId => 'ID del cliente';
-
-  @override
-  String get credentialsClientIdHint => 'Pegar ID de cliente';
-
-  @override
-  String get credentialsClientSecret => 'Client Secret';
-
-  @override
-  String get credentialsClientSecretHint => 'Pegar Client Secret';
-
-  @override
-  String get channelStable => 'Estable';
-
-  @override
-  String get channelPreview => 'Vista previa';
-
-  @override
-  String get sectionSearchSource => 'Buscar Fuente';
-
-  @override
-  String get sectionDownload => 'Descargar';
-
-  @override
-  String get sectionPerformance => 'Alto rendimiento';
-
-  @override
-  String get sectionApp => 'Aplicación';
-
-  @override
-  String get sectionData => 'Datos';
-
-  @override
-  String get sectionDebug => 'Depuración';
-
-  @override
-  String get sectionService => 'Servicio';
-
-  @override
-  String get sectionAudioQuality => 'Calidad de Sonido';
-
-  @override
-  String get sectionFileSettings => 'Ajustes del archivo';
-
-  @override
-  String get sectionColor => 'Colores';
-
-  @override
-  String get sectionTheme => 'Tema';
-
-  @override
-  String get sectionLayout => 'Diseño';
-
-  @override
-  String get sectionLanguage => 'Idioma';
-
-  @override
-  String get appearanceLanguage => 'Idioma de la aplicación';
-
-  @override
-  String get appearanceLanguageSubtitle => 'Elija su idioma preferido';
-
-  @override
-  String get settingsAppearanceSubtitle => 'Tema, colores, pantalla';
-
-  @override
-  String get settingsDownloadSubtitle =>
-      'Servicio, calidad, formato del nombre del archivo';
-
-  @override
-  String get settingsOptionsSubtitle =>
-      'Alternativa, letras, carátula, actualizaciones';
-
-  @override
-  String get settingsExtensionsSubtitle =>
-      'Administrar proveedores de descarga';
-
-  @override
-  String get settingsLogsSubtitle =>
-      'Ver registros de aplicaciones para depuración';
-
-  @override
-  String get loadingSharedLink => 'Cargando enlace compartido...';
-
-  @override
-  String get pressBackAgainToExit => 'Presione de nuevo para salir';
-
-  @override
-  String get tracksHeader => 'Pistas';
-
-  @override
-  String downloadAllCount(int count) {
-    return 'Descargar Todo ($count)';
-  }
-
-  @override
-  String tracksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pistas',
-      one: '1 pista',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get trackCopyFilePath => 'Copiar ruta de archivo';
-
-  @override
-  String get trackRemoveFromDevice => 'Eliminar del dispositivo';
-
-  @override
-  String get trackLoadLyrics => 'Cargar letras';
-
-  @override
-  String get trackMetadata => 'Metadatos';
-
-  @override
-  String get trackFileInfo => 'Información de archivo';
-
-  @override
-  String get trackLyrics => 'Letras';
-
-  @override
-  String get trackFileNotFound => 'Archivo no encontrado';
-
-  @override
-  String get trackOpenInDeezer => 'Abrir en Deezer';
-
-  @override
-  String get trackOpenInSpotify => 'Abrir en Spotify';
-
-  @override
-  String get trackTrackName => 'Nombre de pista';
-
-  @override
-  String get trackArtist => 'Artista';
-
-  @override
-  String get trackAlbumArtist => 'Artista del álbum';
-
-  @override
-  String get trackAlbum => 'Álbum';
-
-  @override
-  String get trackTrackNumber => 'Número de pista';
-
-  @override
-  String get trackDiscNumber => 'Número de disco';
-
-  @override
-  String get trackDuration => 'Duración';
-
-  @override
-  String get trackAudioQuality => 'Calidad del sonido';
-
-  @override
-  String get trackReleaseDate => 'Fecha de lanzamiento';
-
-  @override
-  String get trackDownloaded => 'Descargado';
-
-  @override
-  String get trackCopyLyrics => 'Copiar letras';
-
-  @override
-  String get trackLyricsNotAvailable => 'Letras no disponibles para este tema';
-
-  @override
-  String get trackLyricsTimeout =>
-      'Tiempo de espera agotado. Inténtalo de nuevo más tarde.';
-
-  @override
-  String get trackLyricsLoadFailed => 'Error al cargar la letra';
-
-  @override
-  String get trackCopiedToClipboard => 'Copiado al portapapeles';
-
-  @override
-  String get trackDeleteConfirmTitle => '¿Eliminar del dispositivo?';
-
-  @override
-  String get trackDeleteConfirmMessage =>
-      'Esto eliminará permanentemente el archivo descargado y lo eliminará de tu historial.';
-
-  @override
-  String trackCannotOpen(String message) {
-    return 'No se puede abrir: $message';
-  }
-
-  @override
-  String get dateToday => 'Hoy';
-
-  @override
-  String get dateYesterday => 'Ayer';
-
-  @override
-  String dateDaysAgo(int count) {
-    return 'Hace $count días';
-  }
-
-  @override
-  String dateWeeksAgo(int count) {
-    return '$count semanas antes';
-  }
-
-  @override
-  String dateMonthsAgo(int count) {
-    return '$count meses atrás';
-  }
-
-  @override
-  String get concurrentSequential => 'Secuencial';
-
-  @override
-  String get concurrentParallel2 => '2 simultáneamente';
-
-  @override
-  String get concurrentParallel3 => '3 simultáneamente';
-
-  @override
-  String get tapToSeeError => 'Pulse para ver los detalles del error';
-
-  @override
-  String get storeFilterAll => 'Todo';
-
-  @override
-  String get storeFilterMetadata => 'Metadatos';
-
-  @override
-  String get storeFilterDownload => 'Descargar';
-
-  @override
-  String get storeFilterUtility => 'Utilidad';
-
-  @override
-  String get storeFilterLyrics => 'Letras';
-
-  @override
-  String get storeFilterIntegration => 'Integración';
-
-  @override
-  String get storeClearFilters => 'Limpiar filtros';
-
-  @override
-  String get storeNoResults => 'No se encontraron extensiones';
-
-  @override
-  String get extensionProviderPriority => 'Prioridad del proveedor';
-
-  @override
-  String get extensionInstallButton => 'Instalar extensión';
-
-  @override
-  String get extensionDefaultProvider => 'Por defecto (Deezer/Spotify)';
-
-  @override
-  String get extensionDefaultProviderSubtitle => 'Usar búsqueda integrada';
-
-  @override
-  String get extensionAuthor => 'Autor/a';
-
-  @override
-  String get extensionId => 'ID';
-
-  @override
-  String get extensionError => 'Error';
-
-  @override
-  String get extensionCapabilities => 'Recursos';
-
-  @override
-  String get extensionMetadataProvider => 'Proveedor de metadatos';
-
-  @override
-  String get extensionDownloadProvider => 'Proveedor de descargas';
-
-  @override
-  String get extensionLyricsProvider => 'Proveedor de letras';
-
-  @override
-  String get extensionUrlHandler => 'Gestor de URL';
-
-  @override
-  String get extensionQualityOptions => 'Opciones de calidad';
-
-  @override
-  String get extensionPostProcessingHooks => 'Hooks post-procesamiento';
-
-  @override
-  String get extensionPermissions => 'Permisos';
-
-  @override
-  String get extensionSettings => 'Ajustes';
-
-  @override
-  String get extensionRemoveButton => 'Eliminar extensión';
-
-  @override
-  String get extensionUpdated => 'Actualizado';
-
-  @override
-  String get extensionMinAppVersion => 'Versión Mínima de la aplicación';
-
-  @override
-  String get extensionCustomTrackMatching =>
-      'Coincidencia de pista personalizada';
-
-  @override
-  String get extensionPostProcessing => 'Post-Procesamiento';
-
-  @override
-  String extensionHooksAvailable(int count) {
-    return '$count hook(s) disponibles';
-  }
-
-  @override
-  String extensionPatternsCount(int count) {
-    return 'Patrón(es) $count';
-  }
-
-  @override
-  String extensionStrategy(String strategy) {
-    return 'Estrategia: $strategy';
-  }
-
-  @override
-  String get extensionsProviderPrioritySection => 'Prioridad del proveedor';
-
-  @override
-  String get extensionsInstalledSection => 'Extensiones instaladas';
-
-  @override
-  String get extensionsNoExtensions => 'No hay extensiones instaladas';
-
-  @override
-  String get extensionsNoExtensionsSubtitle =>
-      'Instalar archivos .spotiflac-ext para añadir nuevos proveedores';
-
-  @override
-  String get extensionsInstallButton => 'Instalar extensión';
-
-  @override
-  String get extensionsInfoTip =>
-      'Las extensiones pueden añadir nuevos metadatos y proveedores de descargas. Sólo instalar extensiones desde fuentes confiables.';
-
-  @override
-  String get extensionsInstalledSuccess => 'Extensión instalada correctamente';
-
-  @override
-  String get extensionsDownloadPriority => 'Prioridad de descarga';
-
-  @override
-  String get extensionsDownloadPrioritySubtitle =>
-      'Establecer orden de servicio de descarga';
-
-  @override
-  String get extensionsNoDownloadProvider =>
-      'No hay extensiones con proveedor de descargas';
-
-  @override
-  String get extensionsMetadataPriority => 'Prioridad de los metadatos';
-
-  @override
-  String get extensionsMetadataPrioritySubtitle =>
-      'Establecer orden de búsqueda y metadatos';
-
-  @override
-  String get extensionsNoMetadataProvider =>
-      'No hay extensiones con el proveedor de metadatos';
-
-  @override
-  String get extensionsSearchProvider => 'Proveedor de búsqueda';
-
-  @override
-  String get extensionsNoCustomSearch =>
-      'No hay extensiones con búsqueda personalizada';
-
-  @override
-  String get extensionsSearchProviderDescription =>
-      'Elegir qué servicio usar para buscar pistas';
-
-  @override
-  String get extensionsCustomSearch => 'Búsqueda personalizada';
-
-  @override
-  String get extensionsErrorLoading => 'Error al cargar la extensión';
-
-  @override
-  String get qualityFlacLossless => 'FLAC Lossless';
-
-  @override
-  String get qualityFlacLosslessSubtitle => '16-bit / 44.1kHz';
-
-  @override
-  String get qualityHiResFlac => 'Hi-Res FLAC';
-
-  @override
-  String get qualityHiResFlacSubtitle => '24 bits/hasta 96kHz';
-
-  @override
-  String get qualityHiResFlacMax => 'Hi-Res FLAC Max';
-
-  @override
-  String get qualityHiResFlacMaxSubtitle => '24 bits / hasta 192kHz';
-
-  @override
-  String get qualityNote =>
-      'La calidad real depende de la disponibilidad de la pista del servicio';
-
-  @override
-  String get downloadAskBeforeDownload => 'Preguntar antes de descargar';
-
-  @override
-  String get downloadDirectory => 'Carpeta de descarga';
-
-  @override
-  String get downloadSeparateSinglesFolder => 'Carpeta separada para pistas';
-
-  @override
-  String get downloadAlbumFolderStructure => 'Estructura de carpeta del álbum';
-
-  @override
-  String get downloadSaveFormat => 'Guardar Formato';
-
-  @override
-  String get downloadSelectService => 'Seleccionar Servicio';
-
-  @override
-  String get downloadSelectQuality => 'Seleccionar Calidad';
-
-  @override
-  String get downloadFrom => 'Descargar Desde';
-
-  @override
-  String get downloadDefaultQualityLabel => 'Calidad por Defecto';
-
-  @override
-  String get downloadBestAvailable => 'La mejor disponible';
-
-  @override
-  String get folderNone => 'Ninguna';
-
-  @override
-  String get folderNoneSubtitle =>
-      'Guardar todos los archivos directamente para descargar la carpeta';
-
-  @override
-  String get folderArtist => 'Artista';
-
-  @override
-  String get folderArtistSubtitle => 'Nombre del Artista/nombre de archivo';
-
-  @override
-  String get folderAlbum => 'Álbum';
-
-  @override
-  String get folderAlbumSubtitle => 'Nombre del álbum/nombre de archivo';
-
-  @override
-  String get folderArtistAlbum => 'Artista/Álbum';
-
-  @override
-  String get folderArtistAlbumSubtitle =>
-      'Nombre del Artista/Nombre del Álbum/Nombre del Archivo';
-
-  @override
-  String get serviceTidal => 'Tidal';
-
-  @override
-  String get serviceQobuz => 'Qobuz';
-
-  @override
-  String get serviceAmazon => 'Amazon';
-
-  @override
-  String get serviceDeezer => 'Deezer';
-
-  @override
-  String get serviceSpotify => 'Spotify';
-
-  @override
-  String get appearanceAmoledDark => 'AMOLED Oscuro';
-
-  @override
-  String get appearanceAmoledDarkSubtitle => 'Fondo negro puro';
-
-  @override
-  String get appearanceChooseAccentColor => 'Elegir color principal';
-
-  @override
-  String get appearanceChooseTheme => 'Modo de tema';
-
-  @override
-  String get queueTitle => 'Descargas en proceso';
-
-  @override
-  String get queueClearAll => 'Eliminar todo';
-
-  @override
-  String get queueClearAllMessage =>
-      '¿Estás seguro de que quieres borrar todas las descargas?';
-
-  @override
-  String get queueEmpty => 'No hay descargas en cola';
-
-  @override
-  String get queueEmptySubtitle => 'Añadir pistas desde la pantalla de inicio';
-
-  @override
-  String get queueClearCompleted => 'Limpiar tareas finalizadas';
-
-  @override
-  String get queueDownloadFailed => 'Descarga fallida';
-
-  @override
-  String get queueTrackLabel => 'Pista:';
-
-  @override
-  String get queueArtistLabel => 'Artista:';
-
-  @override
-  String get queueErrorLabel => 'Error:';
-
-  @override
-  String get queueUnknownError => 'Error desconocido';
-
-  @override
-  String get albumFolderArtistAlbum => 'Artista / Álbum';
-
-  @override
-  String get albumFolderArtistAlbumSubtitle =>
-      'Álbumes/Nombre del Artista/Nombre del Álbum/';
-
-  @override
-  String get albumFolderArtistYearAlbum => 'Artista / [Año] Álbum';
-
-  @override
-  String get albumFolderArtistYearAlbumSubtitle =>
-      'Álbumes/Nombre del Artista /[2005] Nombre del Álbum/';
-
-  @override
-  String get albumFolderAlbumOnly => 'Sólo álbum';
-
-  @override
-  String get albumFolderAlbumOnlySubtitle => 'Álbumes/Nombre del Álbum/';
-
-  @override
-  String get albumFolderYearAlbum => 'Álbum [Año]';
-
-  @override
-  String get albumFolderYearAlbumSubtitle => 'Álbumes/[2005] Nombre del Álbum/';
-
-  @override
-  String get downloadedAlbumDeleteSelected => 'Borrar Seleccionados';
-
-  @override
-  String downloadedAlbumDeleteMessage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'pistas',
-      one: 'pista',
-    );
-    return '¿Eliminar $count $_temp0 del historial?\n\nEsto también eliminará los archivos del almacenamiento.';
-  }
-
-  @override
-  String get downloadedAlbumTracksHeader => 'Pistas';
-
   @override
-  String downloadedAlbumDownloadedCount(int count) {
-    return '$count descargado';
-  }
+  String get setupModeSelectionTitle => 'Elige tu modo';
 
   @override
-  String downloadedAlbumSelectedCount(int count) {
-    return '$count seleccionado';
-  }
+  String get setupModeSelectionDescription =>
+      '¿Cómo te gustaría usar SpotiFLAC? Puedes cambiarlo más tarde en Ajustes.';
 
   @override
-  String get downloadedAlbumAllSelected => 'Todas las pistas seleccionadas';
+  String get setupModeDownloaderTitle => 'Descargador';
 
   @override
-  String get downloadedAlbumTapToSelect => 'Toca las pistas para seleccionar';
+  String get setupModeDownloaderFeature1 =>
+      'Descarga pistas en calidad FLAC sin pérdida';
 
   @override
-  String downloadedAlbumDeleteCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'pistas',
-      one: 'pista',
-    );
-    return '¡Eliminar $count $_temp0';
-  }
+  String get setupModeDownloaderFeature2 =>
+      'Guarda música en tu dispositivo para escuchar sin conexión';
 
   @override
-  String get downloadedAlbumSelectToDelete => 'Seleccionar pistas a eliminar';
+  String get setupModeDownloaderFeature3 =>
+      'Gestiona tu biblioteca de música local';
 
   @override
-  String get utilityFunctions => 'Funciones de utilidad';
+  String get setupModeStreamingTitle => 'Streaming';
 
   @override
-  String get recentTypeArtist => 'Artista';
+  String get setupModeStreamingFeature1 =>
+      'Transmite pistas al instante sin descargar';
 
   @override
-  String get recentTypeAlbum => 'Álbum';
+  String get setupModeStreamingFeature2 =>
+      'Smart Queue descubre automáticamente nueva música para ti';
 
   @override
-  String get recentTypeSong => 'Canción';
+  String get setupModeStreamingFeature3 =>
+      'Reproduce cualquier pista bajo demanda con controles de reproducción';
 
   @override
-  String get recentTypePlaylist => 'Lista de reproducción';
+  String get setupModeChangeableLater =>
+      'Puedes cambiar entre modos en cualquier momento en Ajustes.';
 
   @override
-  String recentPlaylistInfo(String name) {
-    return 'Lista de reproducción: $name';
-  }
+  String get settingsSmartQueueTitle => 'Smart Queue';
 
   @override
-  String errorGeneric(String message) {
-    return 'Error: $message';
-  }
+  String get settingsSmartQueueSubtitle =>
+      'Descubre y añade automáticamente pistas similares a tu cola de reproducción';
 }

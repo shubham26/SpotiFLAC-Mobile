@@ -14,6 +14,7 @@ import 'package:spotiflac_android/providers/extension_provider.dart';
 import 'package:spotiflac_android/providers/recent_access_provider.dart';
 import 'package:spotiflac_android/providers/explore_provider.dart';
 import 'package:spotiflac_android/providers/local_library_provider.dart';
+import 'package:spotiflac_android/providers/playback_provider.dart';
 import 'package:spotiflac_android/screens/track_metadata_screen.dart';
 import 'package:spotiflac_android/screens/album_screen.dart';
 import 'package:spotiflac_android/screens/artist_screen.dart';
@@ -24,8 +25,8 @@ import 'package:spotiflac_android/utils/app_bar_layout.dart';
 import 'package:spotiflac_android/utils/file_access.dart';
 import 'package:spotiflac_android/screens/playlist_screen.dart';
 import 'package:spotiflac_android/screens/downloaded_album_screen.dart';
-import 'package:spotiflac_android/models/download_item.dart';
 import 'package:spotiflac_android/widgets/download_service_picker.dart';
+import 'package:spotiflac_android/widgets/track_collection_quick_actions.dart';
 
 class HomeTab extends ConsumerStatefulWidget {
   const HomeTab({super.key});
@@ -64,6 +65,121 @@ class _CsvImportOptions {
   });
 }
 
+class _SearchResultBuckets {
+  final List<Track> realTracks;
+  final List<int> realTrackIndexes;
+  final List<Track> albumItems;
+  final List<Track> playlistItems;
+  final List<Track> artistItems;
+
+  const _SearchResultBuckets({
+    required this.realTracks,
+    required this.realTrackIndexes,
+    required this.albumItems,
+    required this.playlistItems,
+    required this.artistItems,
+  });
+}
+
+_RecentAccessView _buildRecentAccessViewData(
+  List<RecentAccessItem> items,
+  List<DownloadHistoryItem> historyItems,
+  Set<String> hiddenIds,
+) {
+  final albumGroups = <String, _RecentAlbumAggregate>{};
+  for (final h in historyItems) {
+    final artistForKey = (h.albumArtist != null && h.albumArtist!.isNotEmpty)
+        ? h.albumArtist!
+        : h.artistName;
+    final albumKey = '${h.albumName}|$artistForKey';
+    final existing = albumGroups[albumKey];
+    if (existing == null) {
+      albumGroups[albumKey] = _RecentAlbumAggregate(count: 1, mostRecent: h);
+    } else {
+      existing.count++;
+      if (h.downloadedAt.isAfter(existing.mostRecent.downloadedAt)) {
+        existing.mostRecent = h;
+      }
+    }
+  }
+
+  final downloadIds = <String>[];
+  final visibleDownloads = <RecentAccessItem>[];
+  final downloadFilePathByRecentKey = <String, String>{};
+  for (final aggregate in albumGroups.values) {
+    final mostRecent = aggregate.mostRecent;
+    final artistForKey =
+        (mostRecent.albumArtist != null && mostRecent.albumArtist!.isNotEmpty)
+        ? mostRecent.albumArtist!
+        : mostRecent.artistName;
+
+    final isSingleTrack = aggregate.count == 1;
+    final recentId = isSingleTrack
+        ? (mostRecent.spotifyId ?? mostRecent.id)
+        : '${mostRecent.albumName}|$artistForKey';
+    final recent = RecentAccessItem(
+      id: recentId,
+      name: isSingleTrack ? mostRecent.trackName : mostRecent.albumName,
+      subtitle: isSingleTrack ? mostRecent.artistName : artistForKey,
+      imageUrl: mostRecent.coverUrl,
+      type: isSingleTrack ? RecentAccessType.track : RecentAccessType.album,
+      accessedAt: mostRecent.downloadedAt,
+      providerId: 'download',
+    );
+
+    downloadIds.add(recentId);
+    downloadFilePathByRecentKey['${recent.type.name}:${recent.id}'] =
+        mostRecent.filePath;
+    if (!hiddenIds.contains(recentId)) {
+      visibleDownloads.add(recent);
+    }
+  }
+
+  visibleDownloads.sort((a, b) => b.accessedAt.compareTo(a.accessedAt));
+  if (visibleDownloads.length > 10) {
+    visibleDownloads.removeRange(10, visibleDownloads.length);
+  }
+
+  final allItems = <RecentAccessItem>[...items, ...visibleDownloads];
+  allItems.sort((a, b) => b.accessedAt.compareTo(a.accessedAt));
+
+  final seen = <String>{};
+  final uniqueItems = <RecentAccessItem>[];
+  for (final item in allItems) {
+    final key = '${item.type.name}:${item.id}';
+    if (seen.add(key)) {
+      uniqueItems.add(item);
+      if (uniqueItems.length >= 10) {
+        break;
+      }
+    }
+  }
+
+  return _RecentAccessView(
+    uniqueItems: uniqueItems,
+    downloadIds: downloadIds,
+    downloadFilePathByRecentKey: downloadFilePathByRecentKey,
+    hasHiddenDownloads: hiddenIds.isNotEmpty,
+  );
+}
+
+final recentAccessViewProvider = Provider<_RecentAccessView>((ref) {
+  final historyItems = ref.watch(
+    downloadHistoryProvider.select((s) => s.items),
+  );
+  final recentAccessItems = ref.watch(
+    recentAccessProvider.select((s) => s.items),
+  );
+  final hiddenDownloadIds = ref.watch(
+    recentAccessProvider.select((s) => s.hiddenDownloadIds),
+  );
+  return _buildRecentAccessViewData(
+    recentAccessItems,
+    historyItems,
+    hiddenDownloadIds,
+  );
+});
+
 class _HomeTabState extends ConsumerState<HomeTab>
     with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
   final _urlController = TextEditingController();
@@ -79,13 +195,11 @@ class _HomeTabState extends ConsumerState<HomeTab>
   static const int _minLiveSearchChars = 3;
   static const Duration _liveSearchDelay = Duration(milliseconds: 800);
 
-  List<DownloadHistoryItem>? _recentAccessHistoryCache;
-  List<RecentAccessItem>? _recentAccessItemsCache;
-  Set<String>? _recentAccessHiddenIdsCache;
-  _RecentAccessView? _recentAccessViewCache;
   bool _embeddedCoverRefreshScheduled = false;
   List<Extension>? _thumbnailSizesExtensionsCache;
   Map<String, (double, double)>? _thumbnailSizesCache;
+  List<Track>? _searchBucketsSourceTracks;
+  _SearchResultBuckets? _searchBucketsCache;
 
   double _responsiveScale({
     required BuildContext context,
@@ -139,6 +253,12 @@ class _HomeTabState extends ConsumerState<HomeTab>
     super.initState();
     _urlController.addListener(_onSearchChanged);
     _searchFocusNode.addListener(_onSearchFocusChanged);
+
+    // Run an initial fetch check in case extensions were already initialized
+    // before HomeTab was mounted (e.g. auto-installed during first setup).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _fetchExploreIfNeeded();
+    });
 
     _trackStateSub = ref.listenManual<TrackState>(trackProvider, (
       previous,
@@ -228,6 +348,74 @@ class _HomeTabState extends ConsumerState<HomeTab>
     _thumbnailSizesExtensionsCache = extensions;
     _thumbnailSizesCache = map;
     return map;
+  }
+
+  List<SearchFilter> _resolveSearchFilters(
+    String? currentSearchProvider,
+    List<Extension> extensions,
+  ) {
+    final isUsingExtensionSearch =
+        currentSearchProvider != null &&
+        currentSearchProvider.isNotEmpty &&
+        extensions.any((e) => e.id == currentSearchProvider && e.enabled);
+
+    if (isUsingExtensionSearch) {
+      final currentSearchExtension = extensions
+          .where((e) => e.id == currentSearchProvider && e.enabled)
+          .firstOrNull;
+      final filters = currentSearchExtension?.searchBehavior?.filters;
+      if (filters != null && filters.isNotEmpty) {
+        return filters;
+      }
+    }
+
+    return const [
+      SearchFilter(id: 'track', label: 'Tracks', icon: 'music'),
+      SearchFilter(id: 'artist', label: 'Artists', icon: 'artist'),
+      SearchFilter(id: 'album', label: 'Albums', icon: 'album'),
+      SearchFilter(id: 'playlist', label: 'Playlists', icon: 'playlist'),
+    ];
+  }
+
+  _SearchResultBuckets _getSearchResultBuckets(List<Track> tracks) {
+    final cached = _searchBucketsCache;
+    if (cached != null && identical(tracks, _searchBucketsSourceTracks)) {
+      return cached;
+    }
+
+    final realTracks = <Track>[];
+    final realTrackIndexes = <int>[];
+    final albumItems = <Track>[];
+    final playlistItems = <Track>[];
+    final artistItems = <Track>[];
+
+    for (int i = 0; i < tracks.length; i++) {
+      final track = tracks[i];
+      if (!track.isCollection) {
+        realTracks.add(track);
+        realTrackIndexes.add(i);
+      }
+      if (track.isAlbumItem) {
+        albumItems.add(track);
+      }
+      if (track.isPlaylistItem) {
+        playlistItems.add(track);
+      }
+      if (track.isArtistItem) {
+        artistItems.add(track);
+      }
+    }
+
+    final buckets = _SearchResultBuckets(
+      realTracks: realTracks,
+      realTrackIndexes: realTrackIndexes,
+      albumItems: albumItems,
+      playlistItems: playlistItems,
+      artistItems: artistItems,
+    );
+    _searchBucketsSourceTracks = tracks;
+    _searchBucketsCache = buckets;
+    return buckets;
   }
 
   void _onSearchFocusChanged() {
@@ -471,6 +659,20 @@ class _HomeTabState extends ConsumerState<HomeTab>
       final track = trackState.tracks[index];
       final settings = ref.read(settingsProvider);
 
+      if (settings.isStreamingMode) {
+        ref.read(settingsProvider.notifier).setHasSearchedBefore();
+        ref
+            .read(playbackProvider.notifier)
+            .playTrackStreamAndSetQueue(track, trackState.tracks)
+            .catchError((e) {
+              if (!mounted) return;
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text('Cannot play stream: $e')));
+            });
+        return;
+      }
+
       if (settings.askQualityBeforeDownload) {
         DownloadServicePicker.show(
           context,
@@ -706,25 +908,22 @@ class _HomeTabState extends ConsumerState<HomeTab>
   Widget build(BuildContext context) {
     super.build(context);
 
-    final tracks = ref.watch(trackProvider.select((s) => s.tracks));
-    final searchArtists = ref.watch(
-      trackProvider.select((s) => s.searchArtists),
-    );
-    final searchAlbums = ref.watch(trackProvider.select((s) => s.searchAlbums));
-    final searchPlaylists = ref.watch(
-      trackProvider.select((s) => s.searchPlaylists),
+    final hasActualResults = ref.watch(
+      trackProvider.select(
+        (s) =>
+            s.tracks.isNotEmpty ||
+            (s.searchArtists != null && s.searchArtists!.isNotEmpty) ||
+            (s.searchAlbums != null && s.searchAlbums!.isNotEmpty) ||
+            (s.searchPlaylists != null && s.searchPlaylists!.isNotEmpty),
+      ),
     );
     final isLoading = ref.watch(trackProvider.select((s) => s.isLoading));
-    final error = ref.watch(trackProvider.select((s) => s.error));
     final hasSearchedBefore = ref.watch(
       settingsProvider.select((s) => s.hasSearchedBefore),
     );
 
-    final exploreSections = ref.watch(
-      exploreProvider.select((s) => s.sections),
-    );
-    final exploreGreeting = ref.watch(
-      exploreProvider.select((s) => s.greeting),
+    final hasExploreContent = ref.watch(
+      exploreProvider.select((s) => s.sections.isNotEmpty),
     );
     final exploreLoading = ref.watch(
       exploreProvider.select((s) => s.isLoading),
@@ -736,11 +935,6 @@ class _HomeTabState extends ConsumerState<HomeTab>
     );
 
     final colorScheme = Theme.of(context).colorScheme;
-    final hasActualResults =
-        tracks.isNotEmpty ||
-        (searchArtists != null && searchArtists.isNotEmpty) ||
-        (searchAlbums != null && searchAlbums.isNotEmpty) ||
-        (searchPlaylists != null && searchPlaylists.isNotEmpty);
     final searchText = _urlController.text.trim();
     final hasSearchInput = searchText.isNotEmpty;
     final isSearchFocused = _searchFocusNode.hasFocus;
@@ -755,12 +949,6 @@ class _HomeTabState extends ConsumerState<HomeTab>
     final historyItems = ref.watch(
       downloadHistoryProvider.select((s) => s.items),
     );
-    final recentAccessItems = ref.watch(
-      recentAccessProvider.select((s) => s.items),
-    );
-    final hiddenDownloadIds = ref.watch(
-      recentAccessProvider.select((s) => s.hiddenDownloadIds),
-    );
 
     final recentModeRequested = isShowingRecentAccess || isSearchFocused;
     final showRecentAccess =
@@ -769,67 +957,12 @@ class _HomeTabState extends ConsumerState<HomeTab>
         !isLoading;
     final hasResults =
         hasSearchInput || hasActualResults || isLoading || showRecentAccess;
-    final recentAccessView = showRecentAccess
-        ? _getRecentAccessView(
-            recentAccessItems,
-            historyItems,
-            hiddenDownloadIds,
-          )
-        : null;
-
-    final hasExploreContent = exploreSections.isNotEmpty;
     final showExplore =
         !hasActualResults &&
         !isLoading &&
         !showRecentAccess &&
         (hasHomeFeedExtension || hasExploreContent) &&
         hasExploreContent;
-
-    // Get current search extension and its filters
-    final currentSearchProvider = ref.watch(
-      settingsProvider.select((s) => s.searchProvider),
-    );
-    final extensions = ref.watch(extensionProvider.select((s) => s.extensions));
-    final selectedSearchFilter = ref.watch(
-      trackProvider.select((s) => s.selectedSearchFilter),
-    );
-    final searchExtensionId = ref.watch(
-      trackProvider.select((s) => s.searchExtensionId),
-    );
-    final localLibrarySettings = ref.watch(
-      settingsProvider.select(
-        (s) => (s.localLibraryEnabled, s.localLibraryShowDuplicates),
-      ),
-    );
-    final showLocalLibraryIndicator =
-        localLibrarySettings.$1 && localLibrarySettings.$2;
-    final thumbnailSizesByExtensionId = _getThumbnailSizesByExtensionId(
-      extensions,
-    );
-    Extension? currentSearchExtension;
-    List<SearchFilter> searchFilters = [];
-
-    final isUsingExtensionSearch =
-        currentSearchProvider != null &&
-        currentSearchProvider.isNotEmpty &&
-        extensions.any((e) => e.id == currentSearchProvider && e.enabled);
-
-    if (isUsingExtensionSearch) {
-      currentSearchExtension = extensions
-          .where((e) => e.id == currentSearchProvider && e.enabled)
-          .firstOrNull;
-      if (currentSearchExtension?.searchBehavior?.filters.isNotEmpty == true) {
-        searchFilters = currentSearchExtension!.searchBehavior!.filters;
-      }
-    } else {
-      // Default Deezer filters
-      searchFilters = const [
-        SearchFilter(id: 'track', label: 'Tracks', icon: 'music'),
-        SearchFilter(id: 'artist', label: 'Artists', icon: 'artist'),
-        SearchFilter(id: 'album', label: 'Albums', icon: 'album'),
-        SearchFilter(id: 'playlist', label: 'Playlists', icon: 'playlist'),
-      ];
-    }
 
     if (hasActualResults &&
         isShowingRecentAccess &&
@@ -953,20 +1086,45 @@ class _HomeTabState extends ConsumerState<HomeTab>
               ),
 
               // Search filter bar (only shown when has search results)
-              if (searchFilters.isNotEmpty &&
-                  hasActualResults &&
-                  !showRecentAccess)
-                SliverToBoxAdapter(
-                  child: _buildSearchFilterBar(
-                    searchFilters,
-                    selectedSearchFilter,
-                    colorScheme,
-                  ),
+              if (hasActualResults && !showRecentAccess)
+                Consumer(
+                  builder: (context, ref, _) {
+                    final currentSearchProvider = ref.watch(
+                      settingsProvider.select((s) => s.searchProvider),
+                    );
+                    final extensions = ref.watch(
+                      extensionProvider.select((s) => s.extensions),
+                    );
+                    final selectedSearchFilter = ref.watch(
+                      trackProvider.select((s) => s.selectedSearchFilter),
+                    );
+                    final searchFilters = _resolveSearchFilters(
+                      currentSearchProvider,
+                      extensions,
+                    );
+                    if (searchFilters.isEmpty) {
+                      return const SliverToBoxAdapter(child: SizedBox.shrink());
+                    }
+                    return SliverToBoxAdapter(
+                      child: _buildSearchFilterBar(
+                        searchFilters,
+                        selectedSearchFilter,
+                        colorScheme,
+                      ),
+                    );
+                  },
                 ),
 
               if (showRecentAccess)
-                SliverToBoxAdapter(
-                  child: _buildRecentAccess(recentAccessView!, colorScheme),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final recentAccessView = ref.watch(
+                      recentAccessViewProvider,
+                    );
+                    return SliverToBoxAdapter(
+                      child: _buildRecentAccess(recentAccessView, colorScheme),
+                    );
+                  },
                 ),
 
               SliverToBoxAdapter(
@@ -1008,10 +1166,22 @@ class _HomeTabState extends ConsumerState<HomeTab>
               ),
 
               if (showExplore)
-                ..._buildExploreSections(
-                  exploreSections,
-                  exploreGreeting,
-                  colorScheme,
+                Consumer(
+                  builder: (context, ref, _) {
+                    final exploreSections = ref.watch(
+                      exploreProvider.select((s) => s.sections),
+                    );
+                    final exploreGreeting = ref.watch(
+                      exploreProvider.select((s) => s.greeting),
+                    );
+                    return SliverMainAxisGroup(
+                      slivers: _buildExploreSections(
+                        exploreSections,
+                        exploreGreeting,
+                        colorScheme,
+                      ),
+                    );
+                  },
                 ),
 
               if (hasHomeFeedExtension &&
@@ -1025,18 +1195,63 @@ class _HomeTabState extends ConsumerState<HomeTab>
                   ),
                 ),
 
-              ..._buildSearchResults(
-                tracks: tracks,
-                searchArtists: searchArtists,
-                searchAlbums: searchAlbums,
-                searchPlaylists: searchPlaylists,
-                isLoading: isLoading,
-                error: error,
-                colorScheme: colorScheme,
-                hasResults: hasActualResults || isLoading,
-                searchExtensionId: searchExtensionId,
-                showLocalLibraryIndicator: showLocalLibraryIndicator,
-                thumbnailSizesByExtensionId: thumbnailSizesByExtensionId,
+              Consumer(
+                builder: (context, ref, _) {
+                  final tracks = ref.watch(
+                    trackProvider.select((s) => s.tracks),
+                  );
+                  final searchArtists = ref.watch(
+                    trackProvider.select((s) => s.searchArtists),
+                  );
+                  final searchAlbums = ref.watch(
+                    trackProvider.select((s) => s.searchAlbums),
+                  );
+                  final searchPlaylists = ref.watch(
+                    trackProvider.select((s) => s.searchPlaylists),
+                  );
+                  final isLoading = ref.watch(
+                    trackProvider.select((s) => s.isLoading),
+                  );
+                  final error = ref.watch(trackProvider.select((s) => s.error));
+                  final searchExtensionId = ref.watch(
+                    trackProvider.select((s) => s.searchExtensionId),
+                  );
+                  final localLibrarySettings = ref.watch(
+                    settingsProvider.select(
+                      (s) =>
+                          (s.localLibraryEnabled, s.localLibraryShowDuplicates),
+                    ),
+                  );
+                  final extensions = ref.watch(
+                    extensionProvider.select((s) => s.extensions),
+                  );
+                  final showLocalLibraryIndicator =
+                      localLibrarySettings.$1 && localLibrarySettings.$2;
+                  final thumbnailSizesByExtensionId =
+                      _getThumbnailSizesByExtensionId(extensions);
+                  final hasResults =
+                      tracks.isNotEmpty ||
+                      (searchArtists != null && searchArtists.isNotEmpty) ||
+                      (searchAlbums != null && searchAlbums.isNotEmpty) ||
+                      (searchPlaylists != null && searchPlaylists.isNotEmpty) ||
+                      isLoading;
+
+                  return SliverMainAxisGroup(
+                    slivers: _buildSearchResults(
+                      tracks: tracks,
+                      searchArtists: searchArtists,
+                      searchAlbums: searchAlbums,
+                      searchPlaylists: searchPlaylists,
+                      isLoading: isLoading,
+                      error: error,
+                      colorScheme: colorScheme,
+                      hasResults: hasResults,
+                      searchExtensionId: searchExtensionId,
+                      showLocalLibraryIndicator: showLocalLibraryIndicator,
+                      thumbnailSizesByExtensionId: thumbnailSizesByExtensionId,
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -1157,103 +1372,6 @@ class _HomeTabState extends ConsumerState<HomeTab>
         ),
       ],
     );
-  }
-
-  _RecentAccessView _getRecentAccessView(
-    List<RecentAccessItem> items,
-    List<DownloadHistoryItem> historyItems,
-    Set<String> hiddenIds,
-  ) {
-    final cached = _recentAccessViewCache;
-    if (cached != null &&
-        identical(historyItems, _recentAccessHistoryCache) &&
-        identical(items, _recentAccessItemsCache) &&
-        identical(hiddenIds, _recentAccessHiddenIdsCache)) {
-      return cached;
-    }
-
-    final albumGroups = <String, _RecentAlbumAggregate>{};
-    for (final h in historyItems) {
-      final artistForKey = (h.albumArtist != null && h.albumArtist!.isNotEmpty)
-          ? h.albumArtist!
-          : h.artistName;
-      final albumKey = '${h.albumName}|$artistForKey';
-      final existing = albumGroups[albumKey];
-      if (existing == null) {
-        albumGroups[albumKey] = _RecentAlbumAggregate(count: 1, mostRecent: h);
-      } else {
-        existing.count++;
-        if (h.downloadedAt.isAfter(existing.mostRecent.downloadedAt)) {
-          existing.mostRecent = h;
-        }
-      }
-    }
-
-    final downloadIds = <String>[];
-    final visibleDownloads = <RecentAccessItem>[];
-    final downloadFilePathByRecentKey = <String, String>{};
-    for (final aggregate in albumGroups.values) {
-      final mostRecent = aggregate.mostRecent;
-      final artistForKey =
-          (mostRecent.albumArtist != null && mostRecent.albumArtist!.isNotEmpty)
-          ? mostRecent.albumArtist!
-          : mostRecent.artistName;
-
-      final isSingleTrack = aggregate.count == 1;
-      final recentId = isSingleTrack
-          ? (mostRecent.spotifyId ?? mostRecent.id)
-          : '${mostRecent.albumName}|$artistForKey';
-      final recent = RecentAccessItem(
-        id: recentId,
-        name: isSingleTrack ? mostRecent.trackName : mostRecent.albumName,
-        subtitle: isSingleTrack ? mostRecent.artistName : artistForKey,
-        imageUrl: mostRecent.coverUrl,
-        type: isSingleTrack ? RecentAccessType.track : RecentAccessType.album,
-        accessedAt: mostRecent.downloadedAt,
-        providerId: 'download',
-      );
-
-      downloadIds.add(recentId);
-      downloadFilePathByRecentKey['${recent.type.name}:${recent.id}'] =
-          mostRecent.filePath;
-      if (!hiddenIds.contains(recentId)) {
-        visibleDownloads.add(recent);
-      }
-    }
-
-    visibleDownloads.sort((a, b) => b.accessedAt.compareTo(a.accessedAt));
-    if (visibleDownloads.length > 10) {
-      visibleDownloads.removeRange(10, visibleDownloads.length);
-    }
-
-    final allItems = <RecentAccessItem>[...items, ...visibleDownloads];
-    allItems.sort((a, b) => b.accessedAt.compareTo(a.accessedAt));
-
-    final seen = <String>{};
-    final uniqueItems = <RecentAccessItem>[];
-    for (final item in allItems) {
-      final key = '${item.type.name}:${item.id}';
-      if (seen.add(key)) {
-        uniqueItems.add(item);
-        if (uniqueItems.length >= 10) {
-          break;
-        }
-      }
-    }
-
-    final view = _RecentAccessView(
-      uniqueItems: uniqueItems,
-      downloadIds: downloadIds,
-      downloadFilePathByRecentKey: downloadFilePathByRecentKey,
-      hasHiddenDownloads: hiddenIds.isNotEmpty,
-    );
-
-    _recentAccessHistoryCache = historyItems;
-    _recentAccessItemsCache = items;
-    _recentAccessHiddenIdsCache = hiddenIds;
-    _recentAccessViewCache = view;
-
-    return view;
   }
 
   List<Widget> _buildExploreSections(
@@ -1496,9 +1614,11 @@ class _HomeTabState extends ConsumerState<HomeTab>
 
   void _showTrackBottomSheet(ExploreItem item) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isStreamingMode = ref.read(settingsProvider).isStreamingMode;
 
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       backgroundColor: colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -1569,11 +1689,16 @@ class _HomeTabState extends ConsumerState<HomeTab>
             ),
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.download, color: colorScheme.primary),
-              title: Text(context.l10n.downloadTitle),
+              leading: Icon(
+                isStreamingMode ? Icons.play_arrow : Icons.download,
+                color: colorScheme.primary,
+              ),
+              title: Text(
+                isStreamingMode ? 'Play Stream' : context.l10n.downloadTitle,
+              ),
               onTap: () {
                 Navigator.pop(context);
-                _downloadExploreTrack(item);
+                _handleExploreTrackPrimaryAction(item);
               },
             ),
             ListTile(
@@ -1591,7 +1716,7 @@ class _HomeTabState extends ConsumerState<HomeTab>
     );
   }
 
-  Future<void> _downloadExploreTrack(ExploreItem item) async {
+  Future<void> _handleExploreTrackPrimaryAction(ExploreItem item) async {
     final settings = ref.read(settingsProvider);
 
     final track = Track(
@@ -1607,6 +1732,18 @@ class _HomeTabState extends ConsumerState<HomeTab>
       coverUrl: item.coverUrl,
       source: item.providerId ?? 'spotify-web',
     );
+
+    if (settings.isStreamingMode) {
+      try {
+        await ref.read(playbackProvider.notifier).playTrackStream(track);
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Cannot play stream: $e')));
+      }
+      return;
+    }
 
     if (settings.askQualityBeforeDownload) {
       DownloadServicePicker.show(
@@ -1921,6 +2058,7 @@ class _HomeTabState extends ConsumerState<HomeTab>
             ),
           );
         }
+        return;
       case RecentAccessType.album:
         if (item.providerId == 'download') {
           Navigator.push(
@@ -1960,6 +2098,7 @@ class _HomeTabState extends ConsumerState<HomeTab>
             ),
           );
         }
+        return;
       case RecentAccessType.track:
         final historyItem = ref
             .read(downloadHistoryProvider.notifier)
@@ -1971,10 +2110,44 @@ class _HomeTabState extends ConsumerState<HomeTab>
             context,
           ).showSnackBar(SnackBar(content: Text(item.name)));
         }
+        return;
       case RecentAccessType.playlist:
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.recentPlaylistInfo(item.name))),
-        );
+        if (item.id.trim().isEmpty) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.recentPlaylistInfo(item.name))),
+          );
+          return;
+        }
+
+        if (item.providerId != null &&
+            item.providerId!.isNotEmpty &&
+            item.providerId != 'deezer' &&
+            item.providerId != 'spotify') {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ExtensionPlaylistScreen(
+                extensionId: item.providerId!,
+                playlistId: item.id,
+                playlistName: item.name,
+                coverUrl: item.imageUrl,
+              ),
+            ),
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => PlaylistScreen(
+                playlistName: item.name,
+                coverUrl: item.imageUrl,
+                tracks: const [],
+                playlistId: item.id,
+              ),
+            ),
+          );
+        }
+        return;
     }
   }
 
@@ -2107,28 +2280,12 @@ class _HomeTabState extends ConsumerState<HomeTab>
       return [const SliverToBoxAdapter(child: SizedBox.shrink())];
     }
 
-    final realTracks = <Track>[];
-    final realTrackIndexes = <int>[];
-    final albumItems = <Track>[];
-    final playlistItems = <Track>[];
-    final artistItems = <Track>[];
-
-    for (int i = 0; i < tracks.length; i++) {
-      final track = tracks[i];
-      if (!track.isCollection) {
-        realTracks.add(track);
-        realTrackIndexes.add(i);
-      }
-      if (track.isAlbumItem) {
-        albumItems.add(track);
-      }
-      if (track.isPlaylistItem) {
-        playlistItems.add(track);
-      }
-      if (track.isArtistItem) {
-        artistItems.add(track);
-      }
-    }
+    final buckets = _getSearchResultBuckets(tracks);
+    final realTracks = buckets.realTracks;
+    final realTrackIndexes = buckets.realTrackIndexes;
+    final albumItems = buckets.albumItems;
+    final playlistItems = buckets.playlistItems;
+    final artistItems = buckets.artistItems;
 
     final slivers = <Widget>[
       if (error != null)
@@ -2957,13 +3114,6 @@ class _TrackItemWithStatus extends ConsumerWidget {
     }
 
     final isQueued = queueItem != null;
-    final isDownloading = queueItem?.status == DownloadStatus.downloading;
-    final isFinalizing = queueItem?.status == DownloadStatus.finalizing;
-    final isCompleted = queueItem?.status == DownloadStatus.completed;
-    final progress = queueItem?.progress ?? 0.0;
-
-    final showAsDownloaded =
-        isCompleted || (!isQueued && isInHistory) || isInLocalLibrary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -2975,6 +3125,11 @@ class _TrackItemWithStatus extends ConsumerWidget {
             isQueued: isQueued,
             isInHistory: isInHistory,
             isInLocalLibrary: isInLocalLibrary,
+          ),
+          onLongPress: () => TrackCollectionQuickActions.showTrackOptionsSheet(
+            context,
+            ref,
+            track,
           ),
           splashColor: colorScheme.primary.withValues(alpha: 0.12),
           highlightColor: colorScheme.primary.withValues(alpha: 0.08),
@@ -3068,18 +3223,7 @@ class _TrackItemWithStatus extends ConsumerWidget {
                     ],
                   ),
                 ),
-                _buildDownloadButton(
-                  context,
-                  ref,
-                  colorScheme,
-                  isQueued: isQueued,
-                  isDownloading: isDownloading,
-                  isFinalizing: isFinalizing,
-                  showAsDownloaded: showAsDownloaded,
-                  isInHistory: isInHistory,
-                  isInLocalLibrary: isInLocalLibrary,
-                  progress: progress,
-                ),
+                TrackCollectionQuickActions(track: track),
               ],
             ),
           ),
@@ -3105,6 +3249,12 @@ class _TrackItemWithStatus extends ConsumerWidget {
     required bool isInHistory,
     required bool isInLocalLibrary,
   }) async {
+    final isStreamingMode = ref.read(settingsProvider).isStreamingMode;
+    if (isStreamingMode) {
+      onDownload();
+      return;
+    }
+
     if (isQueued) return;
 
     if (isInLocalLibrary) {
@@ -3144,119 +3294,6 @@ class _TrackItemWithStatus extends ConsumerWidget {
     }
 
     onDownload();
-  }
-
-  Widget _buildDownloadButton(
-    BuildContext context,
-    WidgetRef ref,
-    ColorScheme colorScheme, {
-    required bool isQueued,
-    required bool isDownloading,
-    required bool isFinalizing,
-    required bool showAsDownloaded,
-    required bool isInHistory,
-    required bool isInLocalLibrary,
-    required double progress,
-  }) {
-    const double size = 44.0;
-    const double iconSize = 20.0;
-
-    if (showAsDownloaded) {
-      return GestureDetector(
-        onTap: () => _handleTap(
-          context,
-          ref,
-          isQueued: isQueued,
-          isInHistory: isInHistory,
-          isInLocalLibrary: isInLocalLibrary,
-        ),
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.check,
-            color: colorScheme.onPrimaryContainer,
-            size: iconSize,
-          ),
-        ),
-      );
-    } else if (isFinalizing) {
-      return SizedBox(
-        width: size,
-        height: size,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            CircularProgressIndicator(
-              strokeWidth: 3,
-              color: colorScheme.tertiary,
-              backgroundColor: colorScheme.surfaceContainerHighest,
-            ),
-            Icon(Icons.edit_note, color: colorScheme.tertiary, size: 16),
-          ],
-        ),
-      );
-    } else if (isDownloading) {
-      return SizedBox(
-        width: size,
-        height: size,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            CircularProgressIndicator(
-              value: progress > 0 ? progress : null,
-              strokeWidth: 3,
-              color: colorScheme.primary,
-              backgroundColor: colorScheme.surfaceContainerHighest,
-            ),
-            if (progress > 0)
-              Text(
-                '${(progress * 100).toInt()}',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.primary,
-                ),
-              ),
-          ],
-        ),
-      );
-    } else if (isQueued) {
-      return Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHighest,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(
-          Icons.hourglass_empty,
-          color: colorScheme.onSurfaceVariant,
-          size: iconSize,
-        ),
-      );
-    } else {
-      return GestureDetector(
-        onTap: onDownload,
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: colorScheme.secondaryContainer,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.download,
-            color: colorScheme.onSecondaryContainer,
-            size: iconSize,
-          ),
-        ),
-      );
-    }
   }
 }
 

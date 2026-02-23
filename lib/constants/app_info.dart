@@ -1,8 +1,8 @@
 /// App version and info constants
 /// Update version here only - all other files will reference this
 class AppInfo {
-  static const String version = '3.6.6';
-  static const String buildNumber = '80';
+  static const String version = '4.0.0';
+  static const String buildNumber = '101';
   static const String fullVersion = '$version+$buildNumber';
   
   
