@@ -89,7 +89,7 @@
   "@historyFilterSingles": {
     "description": "Filter chip - show singles only"
   },
-  "historyTracksCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}}",
+  "historyTracksCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}}",
   "@historyTracksCount": {
     "description": "Track count with plural form",
     "placeholders": {
@@ -98,7 +98,7 @@
       }
     }
   },
-  "historyAlbumsCount": "{count, plural, one {{count} альбом} few {{count} альбома} many {{count} альбомов} =1 {1 альбом} other {{count} альбомов}}",
+  "historyAlbumsCount": "{count, plural, one {{count} альбом} few {{count} альбома} many {{count} альбомов} other {{count} альбомов}}",
   "@historyAlbumsCount": {
     "description": "Album count with plural form",
     "placeholders": {
@@ -308,38 +308,6 @@
   "@optionsAutoFallbackSubtitle": {
     "description": "Subtitle for auto fallback"
   },
-  "optionsAutoSkipUnavailableTracks": "Auto Skip Unavailable Tracks",
-  "@optionsAutoSkipUnavailableTracks": {
-    "description": "Toggle to skip to the next queue track when current track stream resolution fails"
-  },
-  "optionsAutoSkipUnavailableTracksSubtitleOn": "Automatically skip to the next queue track when a stream cannot be resolved.",
-  "@optionsAutoSkipUnavailableTracksSubtitleOn": {
-    "description": "Subtitle when auto skip on resolve failure is enabled"
-  },
-  "optionsAutoSkipUnavailableTracksSubtitleOff": "Stop on failed track resolution and show an error.",
-  "@optionsAutoSkipUnavailableTracksSubtitleOff": {
-    "description": "Subtitle when auto skip on resolve failure is disabled"
-  },
-  "optionsInteractionMode": "Interaction Mode",
-  "@optionsInteractionMode": {
-    "description": "Tap behavior mode for track lists"
-  },
-  "modeDownloader": "Downloader Mode",
-  "@modeDownloader": {
-    "description": "Interaction mode where taps queue downloads"
-  },
-  "modeDownloaderSubtitle": "Tap tracks to add them to download queue",
-  "@modeDownloaderSubtitle": {
-    "description": "Subtitle for downloader interaction mode"
-  },
-  "modeStreaming": "Streaming Mode",
-  "@modeStreaming": {
-    "description": "Interaction mode where taps start playback"
-  },
-  "modeStreamingSubtitle": "Tap tracks to play instantly",
-  "@modeStreamingSubtitle": {
-    "description": "Subtitle for streaming interaction mode"
-  },
   "optionsUseExtensionProviders": "Использовать провайдера расширений",
   "@optionsUseExtensionProviders": {
     "description": "Enable extension download providers"
@@ -352,11 +320,11 @@
   "@optionsUseExtensionProvidersOff": {
     "description": "Status when extension providers disabled"
   },
-  "optionsEmbedLyrics": "Вписать текст песни",
+  "optionsEmbedLyrics": "Вставить текст песни",
   "@optionsEmbedLyrics": {
     "description": "Embed lyrics in audio files"
   },
-  "optionsEmbedLyricsSubtitle": "Вписать синхронизированные тексты во FLAC файлы",
+  "optionsEmbedLyricsSubtitle": "Вставить синхронизированные тексты в FLAC файлы",
   "@optionsEmbedLyricsSubtitle": {
     "description": "Subtitle for embed lyrics"
   },
@@ -624,7 +592,7 @@
   "@aboutVersion": {
     "description": "Version info label"
   },
-  "aboutBinimumDesc": "Создатель QQDL & HiFi API. Без него API загрузки Tidal не существовали бы!",
+  "aboutBinimumDesc": "Создатель QQDL & HiFi API. Без этого API загрузки Tidal не существовали бы!",
   "@aboutBinimumDesc": {
     "description": "Credit description for binimum"
   },
@@ -668,7 +636,7 @@
   "@albumTitle": {
     "description": "Album screen title"
   },
-  "albumTracks": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}}",
+  "albumTracks": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}}",
   "@albumTracks": {
     "description": "Album track count",
     "placeholders": {
@@ -705,7 +673,7 @@
   "@artistCompilations": {
     "description": "Section header for compilations"
   },
-  "artistReleases": "{count, plural, one {{count} релиз} few {{count} релиза} many {{count} релизов} =1 {1 релиз} other {{count} релизов}}",
+  "artistReleases": "{count, plural, one {{count} релиз} few {{count} релиза} many {{count} релизов} other {{count} релизов}}",
   "@artistReleases": {
     "description": "Artist release count",
     "placeholders": {
@@ -1184,7 +1152,7 @@
   "@dialogDeleteSelectedTitle": {
     "description": "Dialog title - delete selected items"
   },
-  "dialogDeleteSelectedMessage": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} =1{трек} other{треков}} из истории?\n\nЭто также удалит файлы из хранилища.",
+  "dialogDeleteSelectedMessage": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} other {треков}} из истории?\n\nЭто также удалит файлы из хранилища.",
   "@dialogDeleteSelectedMessage": {
     "description": "Dialog message - delete selected tracks",
     "placeholders": {
@@ -1198,7 +1166,7 @@
     "description": "Dialog title - import CSV playlist"
   },
   "dialogImportPlaylistMessage": "Найдено {count} треков в CSV. Добавить их в очередь загрузки?",
-  "csvImportTracks": "{count} трек(-ов) из CSV",
+  "csvImportTracks": "{count} треков из CSV",
   "@csvImportTracks": {
     "description": "Label shown in quality picker for CSV import",
     "placeholders": {
@@ -1263,7 +1231,7 @@
   "@snackbarCredentialsCleared": {
     "description": "Snackbar - Spotify credentials removed"
   },
-  "snackbarDeletedTracks": "Удалено {count} {count, plural, one {трек} few {трека} many {треков} =1{трек} other{треков}}",
+  "snackbarDeletedTracks": "Удалено {count} {count, plural, one {трек} few {трека} many {треков} other {треков}}",
   "@snackbarDeletedTracks": {
     "description": "Snackbar - tracks deleted",
     "placeholders": {
@@ -1372,10 +1340,6 @@
   "@errorNoTracksFound": {
     "description": "Error - search returned no results"
   },
-  "errorSeekNotSupported": "Seeking is not supported for this live stream",
-  "@errorSeekNotSupported": {
-    "description": "Error - seek disabled for live decrypted stream"
-  },
   "errorMissingExtensionSource": "Невозможно загрузить {item}: отсутствует источник расширения",
   "@errorMissingExtensionSource": {
     "description": "Error - extension source not available",
@@ -1474,7 +1438,7 @@
   "@selectionTapToSelect": {
     "description": "Hint - how to select items"
   },
-  "selectionDeleteTracks": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} =1{трек} other{треков}}",
+  "selectionDeleteTracks": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} other {треков}}",
   "@selectionDeleteTracks": {
     "description": "Delete button with count",
     "placeholders": {
@@ -1567,14 +1531,6 @@
   "filenameHint": "{artist} - {title}",
   "@filenameHint": {
     "description": "Default filename format hint"
-  },
-  "filenameShowAdvancedTags": "Показать расширенные теги",
-  "@filenameShowAdvancedTags": {
-    "description": "Toggle label for showing advanced filename tags"
-  },
-  "filenameShowAdvancedTagsDescription": "Enable formatted tags for track padding and date patterns",
-  "@filenameShowAdvancedTagsDescription": {
-    "description": "Description for advanced filename tag toggle"
   },
   "folderOrganization": "Организация папок",
   "@folderOrganization": {
@@ -1969,7 +1925,7 @@
   "@lyricsModeDescription": {
     "description": "Lyrics mode picker description"
   },
-  "lyricsModeEmbed": "Вписать в файл",
+  "lyricsModeEmbed": "Вставить в файл",
   "@lyricsModeEmbed": {
     "description": "Lyrics mode option - embed in audio file"
   },
@@ -1989,7 +1945,7 @@
   "@lyricsModeBoth": {
     "description": "Lyrics mode option - embed and external"
   },
-  "lyricsModeBothSubtitle": "Вписать и сохранить .lrc файл",
+  "lyricsModeBothSubtitle": "Вставить и сохранить файл .lrc",
   "@lyricsModeBothSubtitle": {
     "description": "Subtitle for both option"
   },
@@ -2058,16 +2014,7 @@
       }
     }
   },
-  "playAllCount": "Play All ({count})",
-  "@playAllCount": {
-    "description": "Play all button with count",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tracksCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}}",
+  "tracksCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}}",
   "@tracksCount": {
     "description": "Track count display",
     "placeholders": {
@@ -2180,7 +2127,7 @@
   "@trackLyricsLoadFailed": {
     "description": "Message when lyrics loading fails"
   },
-  "trackEmbedLyrics": "Вписать текст песни",
+  "trackEmbedLyrics": "Вставить текст песни",
   "@trackEmbedLyrics": {
     "description": "Action - embed lyrics into audio file"
   },
@@ -2535,7 +2482,7 @@
   "@lossyFormatDescription": {
     "description": "Description for lossy format picker"
   },
-  "lossyFormatMp3Subtitle": "320 кбит/с, лучшая совместимость",
+  "lossyFormatMp3Subtitle": "320Кбит/с, лучшая совместимость",
   "@lossyFormatMp3Subtitle": {
     "description": "MP3 format description"
   },
@@ -2550,57 +2497,6 @@
   "youtubeQualityNote": "YouTube обеспечивает только звук с потерями(Lossy).",
   "@youtubeQualityNote": {
     "description": "Note for YouTube service explaining lossy-only quality"
-  },
-  "youtubeOpusBitrateTitle": "Битрейт YouTube Opus",
-  "@youtubeOpusBitrateTitle": {
-    "description": "Title for YouTube Opus bitrate setting"
-  },
-  "youtubeMp3BitrateTitle": "Битрейт YouTube MP3",
-  "@youtubeMp3BitrateTitle": {
-    "description": "Title for YouTube MP3 bitrate setting"
-  },
-  "youtubeBitrateSubtitle": "{bitrate}кбит/с ({min}-{max})",
-  "@youtubeBitrateSubtitle": {
-    "description": "Subtitle showing current bitrate and valid range",
-    "placeholders": {
-      "bitrate": {
-        "type": "int"
-      },
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "youtubeBitrateInputHelp": "Введите битрейт ({min}-{max} кбит/с)",
-  "@youtubeBitrateInputHelp": {
-    "description": "Helper text for manual YouTube bitrate input",
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "youtubeBitrateFieldLabel": "Битрейт (кбит/с)",
-  "@youtubeBitrateFieldLabel": {
-    "description": "Label for YouTube bitrate input field"
-  },
-  "youtubeBitrateValidationError": "Битрейт должен быть между {min} и {max} кбит/с",
-  "@youtubeBitrateValidationError": {
-    "description": "Validation error for invalid YouTube bitrate input",
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
   },
   "downloadAskBeforeDownload": "Спрашивать перед скачиванием",
   "@downloadAskBeforeDownload": {
@@ -2622,7 +2518,7 @@
   "@downloadUseAlbumArtistForFolders": {
     "description": "Setting - choose whether artist folders use Album Artist or Track Artist"
   },
-  "downloadUseAlbumArtistForFoldersAlbumSubtitle": "Для папок исполнителей используется исполнитель альбома, если он указан",
+  "downloadUseAlbumArtistForFoldersAlbumSubtitle": "Artist folders use Album Artist when available",
   "@downloadUseAlbumArtistForFoldersAlbumSubtitle": {
     "description": "Subtitle when Album Artist is used for folder naming"
   },
@@ -2630,7 +2526,7 @@
   "@downloadUseAlbumArtistForFoldersTrackSubtitle": {
     "description": "Subtitle when Track Artist is used for folder naming"
   },
-  "downloadUsePrimaryArtistOnly": "Основной исполнитель только для папок",
+  "downloadUsePrimaryArtistOnly": "Primary artist only for folders",
   "@downloadUsePrimaryArtistOnly": {
     "description": "Setting - strip featured artists from folder name"
   },
@@ -2638,7 +2534,7 @@
   "@downloadUsePrimaryArtistOnlyEnabled": {
     "description": "Subtitle when primary artist only is enabled"
   },
-  "downloadUsePrimaryArtistOnlyDisabled": "Полная строка исполнителя, используемая для имени папки",
+  "downloadUsePrimaryArtistOnlyDisabled": "Full artist string used for folder name",
   "@downloadUsePrimaryArtistOnlyDisabled": {
     "description": "Subtitle when primary artist only is disabled"
   },
@@ -2774,7 +2670,7 @@
   "@settingsDownloadNetwork": {
     "description": "Setting for network type preference"
   },
-  "settingsDownloadNetworkAny": "WiFi и Мобильная сеть",
+  "settingsDownloadNetworkAny": "WiFi и мобильная сеть",
   "@settingsDownloadNetworkAny": {
     "description": "Network option - use any connection"
   },
@@ -2862,7 +2758,7 @@
   "@downloadedAlbumDeleteSelected": {
     "description": "Button - delete selected tracks"
   },
-  "downloadedAlbumDeleteMessage": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} =1{трек} other{треков}} из этого альбома?\n\nЭто также удалит файлы из хранилища.",
+  "downloadedAlbumDeleteMessage": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} other {треков}} из этого альбома?\n\nЭто также удалит файлы из хранилища.",
   "@downloadedAlbumDeleteMessage": {
     "description": "Delete confirmation with count",
     "placeholders": {
@@ -2901,7 +2797,7 @@
   "@downloadedAlbumTapToSelect": {
     "description": "Selection hint"
   },
-  "downloadedAlbumDeleteCount": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} =1{трек} other{треков}}",
+  "downloadedAlbumDeleteCount": "Удалить {count} {count, plural, one {трек} few {трека} many {треков} other {треков}}",
   "@downloadedAlbumDeleteCount": {
     "description": "Delete button text with count",
     "placeholders": {
@@ -2976,17 +2872,9 @@
   "@discographyDownload": {
     "description": "Button - download artist discography"
   },
-  "discographyPlay": "Play Discography",
-  "@discographyPlay": {
-    "description": "Button - play artist discography"
-  },
   "discographyDownloadAll": "Скачать всё",
   "@discographyDownloadAll": {
     "description": "Option - download entire discography"
-  },
-  "discographyPlayAll": "Play All",
-  "@discographyPlayAll": {
-    "description": "Option - play entire discography"
   },
   "discographyDownloadAllSubtitle": "{count} треков из {albumCount} релизов",
   "@discographyDownloadAllSubtitle": {
@@ -3068,10 +2956,6 @@
   "discographyDownloadSelected": "Скачать выбранное",
   "@discographyDownloadSelected": {
     "description": "Button - download selected albums"
-  },
-  "discographyPlaySelected": "Play Selected",
-  "@discographyPlaySelected": {
-    "description": "Button - play selected albums"
   },
   "discographyAddedToQueue": "Добавлено {count} треков в очередь",
   "@discographyAddedToQueue": {
@@ -3230,18 +3114,9 @@
   "@libraryAboutDescription": {
     "description": "Description of local library feature"
   },
-  "libraryTracksCount": "{count} {count, plural, one {Трек} few {Трека} many {Треков} other{Треков}}",
+  "libraryTracksCount": "{count} {count, plural, one {трек} few {трека} many {треков} other{треков}}",
   "@libraryTracksCount": {
     "description": "Track count in library",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "libraryTracksUnit": "{count, plural, =1{track} other{tracks}}",
-  "@libraryTracksUnit": {
-    "description": "Unit label for tracks count (without the number itself)",
     "placeholders": {
       "count": {
         "type": "int"
@@ -3354,7 +3229,7 @@
   "@libraryFilterQualityCD": {
     "description": "Filter option - CD quality audio"
   },
-  "libraryFilterQualityLossy": "Lossy",
+  "libraryFilterQualityLossy": "С потерями",
   "@libraryFilterQualityLossy": {
     "description": "Filter option - lossy compressed audio"
   },
@@ -3407,7 +3282,7 @@
   "@timeJustNow": {
     "description": "Relative time - less than a minute ago"
   },
-  "timeMinutesAgo": "{count, plural, one {{count} минуту} few {{count} минуты} many {{count} минут} =1 {1 минуту} other {{count} минут}} назад",
+  "timeMinutesAgo": "{count, plural, one {{count} минуту} few {{count} минуты} many {{count} минут} other {{count} минут}} назад",
   "@timeMinutesAgo": {
     "description": "Relative time - minutes ago",
     "placeholders": {
@@ -3416,7 +3291,7 @@
       }
     }
   },
-  "timeHoursAgo": "{count, plural, one {{count} час} few {{count} часа} many {{count} часов} =1 {1 час} other {{count} часов}} назад",
+  "timeHoursAgo": "{count, plural, one {{count} час} few {{count} часа} many {{count} часов} other {{count} часов}} назад",
   "@timeHoursAgo": {
     "description": "Relative time - hours ago",
     "placeholders": {
@@ -3449,7 +3324,7 @@
   "@storageSwitchExistingDownloads": {
     "description": "Section header for existing downloads info"
   },
-  "storageSwitchExistingDownloadsInfo": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}} в {mode} хранилище",
+  "storageSwitchExistingDownloadsInfo": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}} в {mode} хранилище",
   "@storageSwitchExistingDownloadsInfo": {
     "description": "Info about existing downloads count",
     "placeholders": {
@@ -3503,7 +3378,7 @@
   "@storageStatsTitle": {
     "description": "Section title for storage stats"
   },
-  "storageStatsAppCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}} в хранилище приложения",
+  "storageStatsAppCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}} в хранилище приложения",
   "@storageStatsAppCount": {
     "description": "Count of tracks in app storage",
     "placeholders": {
@@ -3512,7 +3387,7 @@
       }
     }
   },
-  "storageStatsSafCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} =1 {1 трек} other {{count} треков}} в вашей папке в SAF",
+  "storageStatsSafCount": "{count, plural, one {{count} трек} few {{count} трека} many {{count} треков} other {{count} треков}} в вашей папке в SAF",
   "@storageStatsSafCount": {
     "description": "Count of tracks in SAF storage",
     "placeholders": {
@@ -3621,7 +3496,7 @@
   "@tutorialExtensionsTip2": {
     "description": "Tutorial extensions tip 2"
   },
-  "tutorialExtensionsTip3": "Получайте тексты песен, улучшенные метаданные и другие возможности",
+  "tutorialExtensionsTip3": "Get lyrics, enhanced metadata, and more features",
   "@tutorialExtensionsTip3": {
     "description": "Tutorial extensions tip 3"
   },
@@ -3629,7 +3504,7 @@
   "@tutorialSettingsTitle": {
     "description": "Tutorial settings page title"
   },
-  "tutorialSettingsDesc": "Персонализируйте приложение в Настройках, чтобы оно соответствовало вашим предпочтениям.",
+  "tutorialSettingsDesc": "Personalize the app in Settings to match your preferences.",
   "@tutorialSettingsDesc": {
     "description": "Tutorial settings page description"
   },
@@ -3661,11 +3536,11 @@
   "@libraryForceFullScanSubtitle": {
     "description": "Subtitle for force full scan button"
   },
-  "cleanupOrphanedDownloads": "Очистка отложенных скачиваний",
+  "cleanupOrphanedDownloads": "Cleanup Orphaned Downloads",
   "@cleanupOrphanedDownloads": {
     "description": "Button to remove history entries for deleted files"
   },
-  "cleanupOrphanedDownloadsSubtitle": "Удалить историю записи для файлов, которых больше не существует",
+  "cleanupOrphanedDownloadsSubtitle": "Remove history entries for files that no longer exist",
   "@cleanupOrphanedDownloadsSubtitle": {
     "description": "Subtitle for orphaned cleanup button"
   },
@@ -3678,7 +3553,7 @@
       }
     }
   },
-  "cleanupOrphanedDownloadsNone": "Записей без описания не найдено",
+  "cleanupOrphanedDownloadsNone": "No orphaned entries found",
   "@cleanupOrphanedDownloadsNone": {
     "description": "Snackbar when no orphans found"
   },
@@ -3690,11 +3565,11 @@
   "@cacheSummaryTitle": {
     "description": "Heading for cache summary card"
   },
-  "cacheSummarySubtitle": "Очистка кэша не приведет к удалению загруженных музыкальных файлов.",
+  "cacheSummarySubtitle": "Clearing cache will not remove downloaded music files.",
   "@cacheSummarySubtitle": {
     "description": "Helper text for cache summary card"
   },
-  "cacheEstimatedTotal": "Приблизительное использование кэша: {size}",
+  "cacheEstimatedTotal": "Estimated cache usage: {size}",
   "@cacheEstimatedTotal": {
     "description": "Total cache size shown in summary",
     "placeholders": {
@@ -3719,31 +3594,31 @@
   "@cacheAppDirectoryDesc": {
     "description": "Description of what app cache directory contains"
   },
-  "cacheTempDirectory": "Временная директория",
+  "cacheTempDirectory": "Temporary directory",
   "@cacheTempDirectory": {
     "description": "Cache item title for temporary files directory"
   },
-  "cacheTempDirectoryDesc": "Временные файлы из загрузок и аудио конвертации.",
+  "cacheTempDirectoryDesc": "Temporary files from downloads and audio conversion.",
   "@cacheTempDirectoryDesc": {
     "description": "Description of what temporary directory contains"
   },
-  "cacheCoverImage": "Кэш обложек",
+  "cacheCoverImage": "Cover image cache",
   "@cacheCoverImage": {
     "description": "Cache item title for persistent cover images"
   },
-  "cacheCoverImageDesc": "Скачанный альбом и трек обложки. Будет заново скачан после просмотра.",
+  "cacheCoverImageDesc": "Downloaded album and track cover art. Will re-download when viewed.",
   "@cacheCoverImageDesc": {
     "description": "Description of what cover image cache contains"
   },
-  "cacheLibraryCover": "Кэш обложек библиотеки",
+  "cacheLibraryCover": "Library cover cache",
   "@cacheLibraryCover": {
     "description": "Cache item title for local library cover art images"
   },
-  "cacheLibraryCoverDesc": "Обложка извлечена из локальных музыкальных файлов. Будет повторно извлечено при следующем сканировании.",
+  "cacheLibraryCoverDesc": "Cover art extracted from local music files. Will re-extract on next scan.",
   "@cacheLibraryCoverDesc": {
     "description": "Description of what library cover cache contains"
   },
-  "cacheExploreFeed": "Просмотреть кэш ленты",
+  "cacheExploreFeed": "Explore feed cache",
   "@cacheExploreFeed": {
     "description": "Cache item title for explore home feed cache"
   },
@@ -3751,7 +3626,7 @@
   "@cacheExploreFeedDesc": {
     "description": "Description of what explore feed cache contains"
   },
-  "cacheTrackLookup": "Отслеживать кэш поиска",
+  "cacheTrackLookup": "Track lookup cache",
   "@cacheTrackLookup": {
     "description": "Cache item title for track ID lookup cache"
   },
@@ -3788,7 +3663,7 @@
       }
     }
   },
-  "cacheEntries": "{count} записей",
+  "cacheEntries": "{count} entries",
   "@cacheEntries": {
     "description": "Track cache entry count",
     "placeholders": {
@@ -3810,7 +3685,7 @@
   "@cacheClearConfirmTitle": {
     "description": "Dialog title before clearing one cache category"
   },
-  "cacheClearConfirmMessage": "Это очистит кэш для {target}. Загруженные музыкальные файлы не будут удалены.",
+  "cacheClearConfirmMessage": "This will clear cached data for {target}. Downloaded music files will not be deleted.",
   "@cacheClearConfirmMessage": {
     "description": "Dialog message before clearing selected cache",
     "placeholders": {
@@ -3839,7 +3714,7 @@
   "@cacheCleanupUnusedSubtitle": {
     "description": "Subtitle for cleanup unused data action"
   },
-  "cacheCleanupResult": "Очистка завершена: {downloadCount} потерянных загрузок, {libraryCount} отсутствующих записей в библиотеке",
+  "cacheCleanupResult": "Cleanup completed: {downloadCount} orphaned downloads, {libraryCount} missing library entries",
   "@cacheCleanupResult": {
     "description": "Snackbar after unused data cleanup",
     "placeholders": {
@@ -3871,7 +3746,7 @@
   "@trackSaveLyricsSubtitle": {
     "description": "Subtitle for save lyrics action"
   },
-  "trackSaveLyricsProgress": "Сохранение текста...",
+  "trackSaveLyricsProgress": "Saving lyrics...",
   "@trackSaveLyricsProgress": {
     "description": "Snackbar while saving lyrics to file"
   },
@@ -3938,31 +3813,31 @@
       }
     }
   },
-  "trackConvertFormat": "Переконвертировать формат",
+  "trackConvertFormat": "Convert Format",
   "@trackConvertFormat": {
     "description": "Menu item - convert audio format"
   },
-  "trackConvertFormatSubtitle": "Конвертировать в MP3 или Opus",
+  "trackConvertFormatSubtitle": "Convert to MP3 or Opus",
   "@trackConvertFormatSubtitle": {
     "description": "Subtitle for convert format menu item"
   },
-  "trackConvertTitle": "Конвертировать аудио",
+  "trackConvertTitle": "Convert Audio",
   "@trackConvertTitle": {
     "description": "Title of convert bottom sheet"
   },
-  "trackConvertTargetFormat": "Целевой формат",
+  "trackConvertTargetFormat": "Target Format",
   "@trackConvertTargetFormat": {
     "description": "Label for format selection"
   },
-  "trackConvertBitrate": "Битрейт",
+  "trackConvertBitrate": "Bitrate",
   "@trackConvertBitrate": {
     "description": "Label for bitrate selection"
   },
-  "trackConvertConfirmTitle": "Подтвердить конвертацию",
+  "trackConvertConfirmTitle": "Confirm Conversion",
   "@trackConvertConfirmTitle": {
     "description": "Confirmation dialog title"
   },
-  "trackConvertConfirmMessage": "Конвертировать из {sourceFormat} в {targetFormat} {bitrate}?\n\nОригинальный файл будет удален после конвертации.",
+  "trackConvertConfirmMessage": "Convert from {sourceFormat} to {targetFormat} at {bitrate}?\n\nThe original file will be deleted after conversion.",
   "@trackConvertConfirmMessage": {
     "description": "Confirmation dialog message",
     "placeholders": {
@@ -3977,11 +3852,11 @@
       }
     }
   },
-  "trackConvertConverting": "Конвертация аудио...",
+  "trackConvertConverting": "Converting audio...",
   "@trackConvertConverting": {
     "description": "Snackbar while converting"
   },
-  "trackConvertSuccess": "Успешно конвертировано в {format}",
+  "trackConvertSuccess": "Converted to {format} successfully",
   "@trackConvertSuccess": {
     "description": "Snackbar after successful conversion",
     "placeholders": {
@@ -3990,545 +3865,21 @@
       }
     }
   },
-  "trackConvertFailed": "Ошибка конвертации",
+  "trackConvertFailed": "Conversion failed",
   "@trackConvertFailed": {
     "description": "Snackbar when conversion fails"
   },
-  "actionCreate": "Create",
-  "@actionCreate": {
-    "description": "Generic action button - create"
-  },
-  "collectionFoldersTitle": "My folders",
-  "@collectionFoldersTitle": {
-    "description": "Library section title for custom folders"
-  },
-  "collectionWishlist": "Wishlist",
-  "@collectionWishlist": {
-    "description": "Custom folder for saved tracks to download later"
-  },
-  "collectionLoved": "Loved",
-  "@collectionLoved": {
-    "description": "Custom folder for favorite tracks"
-  },
-  "collectionPlaylists": "Playlists",
-  "@collectionPlaylists": {
-    "description": "Custom user playlists folder"
-  },
-  "collectionPlaylist": "Playlist",
-  "@collectionPlaylist": {
-    "description": "Single playlist label"
-  },
-  "collectionAddToPlaylist": "Add to playlist",
-  "@collectionAddToPlaylist": {
-    "description": "Action to add a track to user playlist"
-  },
-  "collectionCreatePlaylist": "Create playlist",
-  "@collectionCreatePlaylist": {
-    "description": "Action to create a new playlist"
-  },
-  "collectionNoPlaylistsYet": "No playlists yet",
-  "@collectionNoPlaylistsYet": {
-    "description": "Empty state title when user has no playlists"
-  },
-  "collectionNoPlaylistsSubtitle": "Create a playlist to start categorizing tracks",
-  "@collectionNoPlaylistsSubtitle": {
-    "description": "Empty state subtitle when user has no playlists"
-  },
-  "collectionPlaylistTracks": "{count, plural, =1{1 track} other{{count} tracks}}",
-  "@collectionPlaylistTracks": {
-    "description": "Track count label for custom playlists",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "collectionAddedToPlaylist": "Added to \"{playlistName}\"",
-  "@collectionAddedToPlaylist": {
-    "description": "Snackbar after adding track to playlist",
-    "placeholders": {
-      "playlistName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionAlreadyInPlaylist": "Already in \"{playlistName}\"",
-  "@collectionAlreadyInPlaylist": {
-    "description": "Snackbar when track already exists in playlist",
-    "placeholders": {
-      "playlistName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionPlaylistCreated": "Playlist created",
-  "@collectionPlaylistCreated": {
-    "description": "Snackbar after creating playlist"
-  },
-  "collectionPlaylistNameHint": "Playlist name",
-  "@collectionPlaylistNameHint": {
-    "description": "Hint text for playlist name input"
-  },
-  "collectionPlaylistNameRequired": "Playlist name is required",
-  "@collectionPlaylistNameRequired": {
-    "description": "Validation error for empty playlist name"
-  },
-  "collectionRenamePlaylist": "Rename playlist",
-  "@collectionRenamePlaylist": {
-    "description": "Action to rename playlist"
-  },
-  "collectionDeletePlaylist": "Delete playlist",
-  "@collectionDeletePlaylist": {
-    "description": "Action to delete playlist"
-  },
-  "collectionDeletePlaylistMessage": "Delete \"{playlistName}\" and all tracks inside it?",
-  "@collectionDeletePlaylistMessage": {
-    "description": "Confirmation message for deleting playlist",
-    "placeholders": {
-      "playlistName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionPlaylistDeleted": "Playlist deleted",
-  "@collectionPlaylistDeleted": {
-    "description": "Snackbar after deleting playlist"
-  },
-  "collectionPlaylistRenamed": "Playlist renamed",
-  "@collectionPlaylistRenamed": {
-    "description": "Snackbar after renaming playlist"
-  },
-  "collectionWishlistEmptyTitle": "Wishlist is empty",
-  "@collectionWishlistEmptyTitle": {
-    "description": "Wishlist empty state title"
-  },
-  "collectionWishlistEmptySubtitle": "Tap + on tracks to save what you want to download later",
-  "@collectionWishlistEmptySubtitle": {
-    "description": "Wishlist empty state subtitle"
-  },
-  "collectionLovedEmptyTitle": "Loved folder is empty",
-  "@collectionLovedEmptyTitle": {
-    "description": "Loved empty state title"
-  },
-  "collectionLovedEmptySubtitle": "Tap love on tracks to keep your favorites",
-  "@collectionLovedEmptySubtitle": {
-    "description": "Loved empty state subtitle"
-  },
-  "collectionPlaylistEmptyTitle": "Playlist is empty",
-  "@collectionPlaylistEmptyTitle": {
-    "description": "Playlist empty state title"
-  },
-  "collectionPlaylistEmptySubtitle": "Long-press + on any track to add it here",
-  "@collectionPlaylistEmptySubtitle": {
-    "description": "Playlist empty state subtitle"
-  },
-  "collectionRemoveFromPlaylist": "Remove from playlist",
-  "@collectionRemoveFromPlaylist": {
-    "description": "Tooltip for removing track from playlist"
-  },
-  "collectionRemoveFromFolder": "Remove from folder",
-  "@collectionRemoveFromFolder": {
-    "description": "Tooltip for removing track from wishlist/loved folder"
-  },
-  "collectionRemoved": "\"{trackName}\" removed",
-  "@collectionRemoved": {
-    "description": "Snackbar after removing a track from a collection",
-    "placeholders": {
-      "trackName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionAddedToLoved": "\"{trackName}\" added to Loved",
-  "@collectionAddedToLoved": {
-    "description": "Snackbar after adding track to loved folder",
-    "placeholders": {
-      "trackName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionRemovedFromLoved": "\"{trackName}\" removed from Loved",
-  "@collectionRemovedFromLoved": {
-    "description": "Snackbar after removing track from loved folder",
-    "placeholders": {
-      "trackName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionAddedToWishlist": "\"{trackName}\" added to Wishlist",
-  "@collectionAddedToWishlist": {
-    "description": "Snackbar after adding track to wishlist",
-    "placeholders": {
-      "trackName": {
-        "type": "String"
-      }
-    }
-  },
-  "collectionRemovedFromWishlist": "\"{trackName}\" removed from Wishlist",
-  "@collectionRemovedFromWishlist": {
-    "description": "Snackbar after removing track from wishlist",
-    "placeholders": {
-      "trackName": {
-        "type": "String"
-      }
-    }
-  },
-  "trackOptionAddToLoved": "Add to Loved",
-  "@trackOptionAddToLoved": {
-    "description": "Bottom sheet action label - add track to loved folder"
-  },
-  "trackOptionRemoveFromLoved": "Remove from Loved",
-  "@trackOptionRemoveFromLoved": {
-    "description": "Bottom sheet action label - remove track from loved folder"
-  },
-  "trackOptionAddToWishlist": "Add to Wishlist",
-  "@trackOptionAddToWishlist": {
-    "description": "Bottom sheet action label - add track to wishlist"
-  },
-  "trackOptionRemoveFromWishlist": "Remove from Wishlist",
-  "@trackOptionRemoveFromWishlist": {
-    "description": "Bottom sheet action label - remove track from wishlist"
-  },
-  "collectionPlaylistChangeCover": "Change cover image",
-  "@collectionPlaylistChangeCover": {
-    "description": "Bottom sheet action to pick a custom cover image for a playlist"
-  },
-  "collectionPlaylistRemoveCover": "Remove cover image",
-  "@collectionPlaylistRemoveCover": {
-    "description": "Bottom sheet action to remove custom cover image from a playlist"
-  },
-  "selectionShareCount": "Share {count} {count, plural, =1{track} other{tracks}}",
-  "@selectionShareCount": {
-    "description": "Share button text with count in selection mode",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "selectionShareNoFiles": "No shareable files found",
-  "@selectionShareNoFiles": {
-    "description": "Snackbar when no selected files exist on disk"
-  },
-  "selectionConvertCount": "Convert {count} {count, plural, =1{track} other{tracks}}",
-  "@selectionConvertCount": {
-    "description": "Convert button text with count in selection mode",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "selectionConvertNoConvertible": "No convertible tracks selected",
-  "@selectionConvertNoConvertible": {
-    "description": "Snackbar when no selected tracks support conversion"
-  },
-  "selectionBatchConvertConfirmTitle": "Batch Convert",
-  "@selectionBatchConvertConfirmTitle": {
-    "description": "Confirmation dialog title for batch conversion"
-  },
-  "selectionBatchConvertConfirmMessage": "Convert {count} {count, plural, =1{track} other{tracks}} to {format} at {bitrate}?\n\nOriginal files will be deleted after conversion.",
-  "@selectionBatchConvertConfirmMessage": {
-    "description": "Confirmation dialog message for batch conversion",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "format": {
-        "type": "String"
-      },
-      "bitrate": {
-        "type": "String"
-      }
-    }
-  },
-  "selectionBatchConvertProgress": "Converting {current} of {total}...",
-  "@selectionBatchConvertProgress": {
-    "description": "Snackbar during batch conversion progress",
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "selectionBatchConvertSuccess": "Converted {success} of {total} tracks to {format}",
-  "@selectionBatchConvertSuccess": {
-    "description": "Snackbar after batch conversion completes",
-    "placeholders": {
-      "success": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "format": {
-        "type": "String"
-      }
-    }
-  },
-  "setupModeSelectionTitle": "Choose Your Mode",
-  "@setupModeSelectionTitle": {
-    "description": "Title for mode selection step in setup wizard"
-  },
-  "setupModeSelectionDescription": "How would you like to use SpotiFLAC? You can always change this later in Settings.",
-  "@setupModeSelectionDescription": {
-    "description": "Description for mode selection step"
-  },
-  "setupModeDownloaderTitle": "Downloader",
-  "@setupModeDownloaderTitle": {
-    "description": "Title for downloader mode option"
-  },
-  "setupModeDownloaderFeature1": "Download tracks in lossless FLAC quality",
-  "@setupModeDownloaderFeature1": {
-    "description": "Downloader mode feature 1"
-  },
-  "setupModeDownloaderFeature2": "Save music to your device for offline listening",
-  "@setupModeDownloaderFeature2": {
-    "description": "Downloader mode feature 2"
-  },
-  "setupModeDownloaderFeature3": "Manage your local music library",
-  "@setupModeDownloaderFeature3": {
-    "description": "Downloader mode feature 3"
-  },
-  "setupModeStreamingTitle": "Streaming",
-  "@setupModeStreamingTitle": {
-    "description": "Title for streaming mode option"
-  },
-  "setupModeStreamingFeature1": "Stream tracks instantly without downloading",
-  "@setupModeStreamingFeature1": {
-    "description": "Streaming mode feature 1"
-  },
-  "setupModeStreamingFeature2": "Smart Queue auto-discovers new music for you",
-  "@setupModeStreamingFeature2": {
-    "description": "Streaming mode feature 2"
-  },
-  "setupModeStreamingFeature3": "Play any track on demand with playback controls",
-  "@setupModeStreamingFeature3": {
-    "description": "Streaming mode feature 3"
-  },
-  "setupModeChangeableLater": "You can switch between modes anytime in Settings.",
-  "@setupModeChangeableLater": {
-    "description": "Hint that mode can be changed later"
-  },
+  "setupModeSelectionTitle": "Выберите режим",
+  "setupModeSelectionDescription": "Как вы хотите использовать SpotiFLAC? Вы всегда можете изменить это позже в Настройках.",
+  "setupModeDownloaderTitle": "Загрузчик",
+  "setupModeDownloaderFeature1": "Скачивайте треки в качестве FLAC без потерь",
+  "setupModeDownloaderFeature2": "Сохраняйте музыку на устройство для прослушивания офлайн",
+  "setupModeDownloaderFeature3": "Управляйте своей локальной музыкальной библиотекой",
+  "setupModeStreamingTitle": "Стриминг",
+  "setupModeStreamingFeature1": "Слушайте треки мгновенно без скачивания",
+  "setupModeStreamingFeature2": "Smart Queue автоматически подбирает новую музыку для вас",
+  "setupModeStreamingFeature3": "Воспроизводите любой трек по запросу с элементами управления",
+  "setupModeChangeableLater": "Вы можете переключаться между режимами в любое время в Настройках.",
   "settingsSmartQueueTitle": "Smart Queue",
-  "@settingsSmartQueueTitle": {
-    "description": "Title for Smart Queue toggle in settings"
-  },
-  "settingsSmartQueueSubtitle": "Automatically discover and add similar tracks to your queue",
-  "@settingsSmartQueueSubtitle": {
-    "description": "Subtitle for Smart Queue toggle in settings"
-  },
-  "whatsNewTitle": "What's New in 4.0",
-  "@whatsNewTitle": {
-    "description": "Title for the What's New screen"
-  },
-  "whatsNewSubtitle": "SpotiFLAC has evolved — here's what changed since 3.x",
-  "@whatsNewSubtitle": {
-    "description": "Subtitle for the What's New screen"
-  },
-  "whatsNewWelcomeTitle": "SpotiFLAC Mobile 4.0",
-  "@whatsNewWelcomeTitle": {
-    "description": "Welcome page title in What's New screen"
-  },
-  "whatsNewWelcomeDesc": "Welcome back! This is a major update packed with new features. Swipe through to see what's changed.",
-  "@whatsNewWelcomeDesc": {
-    "description": "Welcome page description in What's New screen"
-  },
-  "whatsNewWelcomeTip1": "New streaming mode with instant playback",
-  "@whatsNewWelcomeTip1": {
-    "description": "Welcome page tip 1"
-  },
-  "whatsNewWelcomeTip2": "Redesigned library and full-screen player",
-  "@whatsNewWelcomeTip2": {
-    "description": "Welcome page tip 2"
-  },
-  "whatsNewWelcomeTip3": "Batch tools, performance boosts, and more",
-  "@whatsNewWelcomeTip3": {
-    "description": "Welcome page tip 3"
-  },
-  "whatsNewStreamingTitle": "Streaming Mode",
-  "@whatsNewStreamingTitle": {
-    "description": "What's New feature: Streaming Mode title"
-  },
-  "whatsNewStreamingDesc": "Tap any track to play instantly — no download needed. Full-screen player with synced lyrics and media controls.",
-  "@whatsNewStreamingDesc": {
-    "description": "What's New feature: Streaming Mode description"
-  },
-  "whatsNewSmartQueueTitle": "Smart Queue",
-  "@whatsNewSmartQueueTitle": {
-    "description": "What's New feature: Smart Queue title"
-  },
-  "whatsNewSmartQueueDesc": "Your queue auto-curates with related tracks and artist discovery. Never run out of music.",
-  "@whatsNewSmartQueueDesc": {
-    "description": "What's New feature: Smart Queue description"
-  },
-  "whatsNewDualModeTitle": "Dual Mode",
-  "@whatsNewDualModeTitle": {
-    "description": "What's New feature: Dual Mode title"
-  },
-  "whatsNewDualModeDesc": "Switch between Downloader and Streaming modes anytime. All buttons adapt automatically.",
-  "@whatsNewDualModeDesc": {
-    "description": "What's New feature: Dual Mode description"
-  },
-  "whatsNewLibraryTitle": "Redesigned Library",
-  "@whatsNewLibraryTitle": {
-    "description": "What's New feature: Library redesign title"
-  },
-  "whatsNewLibraryDesc": "Playlist-first layout with drag-and-drop categorization, custom covers, and multi-select batch actions.",
-  "@whatsNewLibraryDesc": {
-    "description": "What's New feature: Library redesign description"
-  },
-  "whatsNewPlayerTitle": "Full-Screen Player",
-  "@whatsNewPlayerTitle": {
-    "description": "What's New feature: Full-Screen Player title"
-  },
-  "whatsNewPlayerDesc": "Cover art parallax, synced lyrics, playback persistence across restarts, and download button in player.",
-  "@whatsNewPlayerDesc": {
-    "description": "What's New feature: Full-Screen Player description"
-  },
-  "whatsNewContextMenuTitle": "Long-Press Menus",
-  "@whatsNewContextMenuTitle": {
-    "description": "What's New feature: Context Menus title"
-  },
-  "whatsNewContextMenuDesc": "Long-press any track for quick actions — add to playlist, share, convert, or re-enrich metadata.",
-  "@whatsNewContextMenuDesc": {
-    "description": "What's New feature: Context Menus description"
-  },
-  "whatsNewPerformanceTitle": "Performance",
-  "@whatsNewPerformanceTitle": {
-    "description": "What's New feature: Performance title"
-  },
-  "whatsNewPerformanceDesc": "Faster startup, reduced memory usage, SQLite-backed persistence, and granular UI updates.",
-  "@whatsNewPerformanceDesc": {
-    "description": "What's New feature: Performance description"
-  },
-  "whatsNewBatchToolsTitle": "Batch Tools",
-  "@whatsNewBatchToolsTitle": {
-    "description": "What's New feature: Batch Tools title"
-  },
-  "whatsNewBatchToolsDesc": "Multi-select share, batch convert to MP3/Opus, and batch re-enrich metadata across your library.",
-  "@whatsNewBatchToolsDesc": {
-    "description": "What's New feature: Batch Tools description"
-  },
-  "whatsNewStreamingTip1": "Tap any track to start playing instantly",
-  "@whatsNewStreamingTip1": {
-    "description": "What's New tip: streaming instant play"
-  },
-  "whatsNewStreamingTip2": "Synced lyrics in the full-screen player",
-  "@whatsNewStreamingTip2": {
-    "description": "What's New tip: streaming synced lyrics"
-  },
-  "whatsNewStreamingTip3": "Download tracks directly from the player",
-  "@whatsNewStreamingTip3": {
-    "description": "What's New tip: streaming download from player"
-  },
-  "whatsNewSmartQueueTip1": "Queue auto-fills with related tracks",
-  "@whatsNewSmartQueueTip1": {
-    "description": "What's New tip: smart queue auto-fill"
-  },
-  "whatsNewSmartQueueTip2": "Discover new artists as you listen",
-  "@whatsNewSmartQueueTip2": {
-    "description": "What's New tip: smart queue artist discovery"
-  },
-  "whatsNewSmartQueueTip3": "Never run out of music to play",
-  "@whatsNewSmartQueueTip3": {
-    "description": "What's New tip: smart queue endless"
-  },
-  "whatsNewDualModeTip1": "Switch modes anytime in Settings",
-  "@whatsNewDualModeTip1": {
-    "description": "What's New tip: dual mode switch"
-  },
-  "whatsNewDualModeTip2": "UI buttons adapt to your current mode",
-  "@whatsNewDualModeTip2": {
-    "description": "What's New tip: dual mode adaptive UI"
-  },
-  "whatsNewDualModeTip3": "Download for offline, stream for instant play",
-  "@whatsNewDualModeTip3": {
-    "description": "What's New tip: dual mode use cases"
-  },
-  "whatsNewLibraryTip1": "Drag and drop to organize playlists",
-  "@whatsNewLibraryTip1": {
-    "description": "What's New tip: library drag and drop"
-  },
-  "whatsNewLibraryTip2": "Set custom cover images for playlists",
-  "@whatsNewLibraryTip2": {
-    "description": "What's New tip: library custom covers"
-  },
-  "whatsNewLibraryTip3": "Multi-select tracks for batch actions",
-  "@whatsNewLibraryTip3": {
-    "description": "What's New tip: library multi-select"
-  },
-  "whatsNewPlayerTip1": "Cover art with parallax scrolling effect",
-  "@whatsNewPlayerTip1": {
-    "description": "What's New tip: player parallax"
-  },
-  "whatsNewPlayerTip2": "Playback persists across app restarts",
-  "@whatsNewPlayerTip2": {
-    "description": "What's New tip: player persistence"
-  },
-  "whatsNewPlayerTip3": "Synced lyrics while you listen",
-  "@whatsNewPlayerTip3": {
-    "description": "What's New tip: player lyrics"
-  },
-  "whatsNewContextMenuTip1": "Add tracks to any playlist instantly",
-  "@whatsNewContextMenuTip1": {
-    "description": "What's New tip: context menu add to playlist"
-  },
-  "whatsNewContextMenuTip2": "Share or convert with one tap",
-  "@whatsNewContextMenuTip2": {
-    "description": "What's New tip: context menu share/convert"
-  },
-  "whatsNewContextMenuTip3": "Re-enrich metadata when needed",
-  "@whatsNewContextMenuTip3": {
-    "description": "What's New tip: context menu re-enrich"
-  },
-  "whatsNewBatchToolsTip1": "Share multiple tracks at once",
-  "@whatsNewBatchToolsTip1": {
-    "description": "What's New tip: batch share"
-  },
-  "whatsNewBatchToolsTip2": "Batch convert to MP3 or Opus format",
-  "@whatsNewBatchToolsTip2": {
-    "description": "What's New tip: batch convert"
-  },
-  "whatsNewBatchToolsTip3": "Re-enrich metadata across your library",
-  "@whatsNewBatchToolsTip3": {
-    "description": "What's New tip: batch re-enrich"
-  },
-  "whatsNewPerformanceTip1": "Faster app startup time",
-  "@whatsNewPerformanceTip1": {
-    "description": "What's New tip: performance startup"
-  },
-  "whatsNewPerformanceTip2": "Reduced memory usage during playback",
-  "@whatsNewPerformanceTip2": {
-    "description": "What's New tip: performance memory"
-  },
-  "whatsNewPerformanceTip3": "SQLite-backed storage for reliability",
-  "@whatsNewPerformanceTip3": {
-    "description": "What's New tip: performance SQLite"
-  },
-  "whatsNewReadyMessage": "You're all set — enjoy the new SpotiFLAC!",
-  "@whatsNewReadyMessage": {
-    "description": "Ready card message on last What's New page"
-  },
-  "whatsNewGetStarted": "Let's Go",
-  "@whatsNewGetStarted": {
-    "description": "Button text to dismiss What's New screen"
-  },
-  "whatsNewPageIndicator": "{current} of {total}",
-  "@whatsNewPageIndicator": {
-    "description": "Page indicator text in What's New screen",
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  }
+  "settingsSmartQueueSubtitle": "Автоматически находите и добавляйте похожие треки в очередь воспроизведения"
 }
